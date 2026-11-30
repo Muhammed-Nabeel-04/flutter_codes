@@ -7,7 +7,7 @@ class QouteCart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final qouteCart = context.watch<QouteCartProvider>().qouteCart;
+    final qouteCart = context.watch<QouteCartProvider>().qouteCartModelList;
 
     return Scaffold(
       appBar: AppBar(
@@ -28,7 +28,7 @@ class QouteCart extends StatelessWidget {
           itemCount: qouteCart.length,
           separatorBuilder: (context, index) => const SizedBox(height: 15),
           itemBuilder: (context, i) {
-            final item = qouteCart.entries.toList();
+            final item = qouteCart[i];
 
             return  ListTile(
               
@@ -38,16 +38,16 @@ class QouteCart extends StatelessWidget {
                 ),
                             
                 title: Text(
-                  item[i].key.name,
+                  item.product.name,
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.black),
                 ),
-                subtitle: Text(item[i].key.brand.toString(), style: TextStyle(color: Colors.black),),
+                subtitle: Text(item.product.brand.toString(), style: TextStyle(color: Colors.black),),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     ElevatedButton(
                       onPressed: () {
-                        context.read<QouteCartProvider>().decrese(item[i].key);
+                        context.read<QouteCartProvider>().decrese(item.product);
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.grey,
@@ -57,7 +57,7 @@ class QouteCart extends StatelessWidget {
                       child: Icon(Icons.remove, fontWeight: FontWeight.bold, color: Colors.black),
                     ),
                     Text(
-                      '${item[i].value}',
+                      '${item.count}',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 30,
@@ -67,8 +67,8 @@ class QouteCart extends StatelessWidget {
                             
                     ElevatedButton(
                       onPressed: () {
-                        context.read<QouteCartProvider>().addorIncrese(
-                          item[i].key,
+                        context.read<QouteCartProvider>().increse(
+                          item.product,
                         );
                       },
                       style: ElevatedButton.styleFrom(

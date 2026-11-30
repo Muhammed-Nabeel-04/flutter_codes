@@ -13,9 +13,9 @@ class DrawerFilter extends StatefulWidget {
 final FilterModel filterdetails = FilterModel();
 
 class _DrawerFilterState extends State<DrawerFilter> {
-   bool stockFilterWidget = filterdetails.stockFilterWidget;
-   double priceRangeWidget = filterdetails.priceRangeWidget;
-   String? brandfilterWidget = filterdetails.brandfilterWidget;
+  bool stockFilterWidget = filterdetails.stockFilterWidget;
+  double priceRangeWidget = filterdetails.priceRangeWidget;
+  String? brandfilterWidget = filterdetails.brandfilterWidget;
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +92,12 @@ class _DrawerFilterState extends State<DrawerFilter> {
             SizedBox(height: 20),
 
             // Text(priceRange.toStringAsFixed(2)),
-            Center(child: Text('Price: ${priceRangeWidget.round()} ₹', style: TextStyle(fontWeight: FontWeight.bold),)),
+            Center(
+              child: Text(
+                'Price: ${priceRangeWidget.round()} ₹',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
             Slider(
               value: priceRangeWidget,
               min: 0,
@@ -133,8 +138,8 @@ class _DrawerFilterState extends State<DrawerFilter> {
                   priceRangeWidget = 1000;
                   brandfilterWidget = null;
                   filterdetails.stockFilterWidget = stockFilterWidget;
-                filterdetails.priceRangeWidget = priceRangeWidget;
-                filterdetails.brandfilterWidget = brandfilterWidget;
+                  filterdetails.priceRangeWidget = priceRangeWidget;
+                  filterdetails.brandfilterWidget = brandfilterWidget;
                 });
               },
               child: Text('Reset'),

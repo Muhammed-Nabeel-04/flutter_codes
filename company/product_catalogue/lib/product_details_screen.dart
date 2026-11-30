@@ -59,6 +59,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     bottom: 250,
                     left: 16,
                     right: 16,
+                    // top: 15,
                     child: Container(
                       decoration: BoxDecoration(
                         color: Colors.white70,

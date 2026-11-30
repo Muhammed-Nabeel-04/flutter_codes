@@ -22,6 +22,8 @@ class _FormFillScreenState extends State<FormFillScreen> {
     // });
   }
 
+  bool isLoading = false;
+
   @override
   Widget build(BuildContext context) {
     final formWatch = context.watch<FormFillProvider>();
@@ -81,15 +83,14 @@ class _FormFillScreenState extends State<FormFillScreen> {
 
                 builder: (field) => InkWell(
                   onTap: () =>
-                     context.read<FormFillProvider>().datepicker(context),
+                      context.read<FormFillProvider>().datepicker(context),
 
                   child: InputDecorator(
                     decoration: InputDecoration(
-                     
                       labelText: "leave From - To",
                       border: OutlineInputBorder(),
                       suffixIcon: Icon(Icons.calendar_month),
-                      errorText: field.errorText
+                      errorText: field.errorText,
                     ),
 
                     child: Text(
@@ -159,19 +160,33 @@ class _FormFillScreenState extends State<FormFillScreen> {
                     //     null;
                     //   }
                     // },
-                    onPressed: () async{
-                      if (!formKey.currentState!.validate()) return;
-                      try{
-                        await LeaveRepository().addRequest(formRead.apply());
-                        if (!mounted) return;
-                        context.pop(true);
-                      }
-                      catch (e){
-                        if(!mounted) return;
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not save. Try again')));
-                      }
-                    },
-                    child: Text('Apply'),
+                    onPressed: isLoading
+                        ? null
+                        : () async {
+                            if (!formKey.currentState!.validate()) return;
+                            try {
+                              setState(() {
+                                isLoading = true;
+                              });
+                              await LeaveRepository().addRequest(
+                                formRead.apply(),
+                              );
+                              if (context.mounted) {
+                                context.pop(true);
+                              }
+                            } catch (e) {
+                              if (!context.mounted) return;
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text('Could not save. Try again'),
+                                ),
+                              );
+                            }
+                          },
+
+                    child: !isLoading
+                        ? Text('Apply')
+                        : CircularProgressIndicator(),
                   ),
                 ],
               ),

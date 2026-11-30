@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:product_catalogue/wishlist.dart';
 
 class ListTileWidget extends StatefulWidget {
   final item;
@@ -48,15 +47,10 @@ class _ListTileWidgetState extends State<ListTileWidget> {
           ],
         ),
         minVerticalPadding: 30,
-        
-
         onTap: () {
           context.push('/product/${widget.item.id}');
         },
       ),
-      
-        
-
     );
   }
 }

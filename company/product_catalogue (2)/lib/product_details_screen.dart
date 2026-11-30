@@ -43,7 +43,7 @@ class ProductDetailsScreen extends StatelessWidget {
             builder: (context, cart, _) => IconButton(
               onPressed: () {
                 cart.isCarted(item) ? cart.delete(item) :
-                context.read<QouteCartProvider>().addorIncrese(item);
+                context.read<QouteCartProvider>().add(item);
               },
               icon: Icon(Icons.card_travel, size: 27,),
               color: cart.isCarted(item) ? Colors.black : Colors.grey,

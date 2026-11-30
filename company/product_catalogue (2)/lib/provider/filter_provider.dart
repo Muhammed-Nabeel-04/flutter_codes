@@ -8,7 +8,9 @@ class FilterProvider extends ChangeNotifier{
   String? _brand;
   
 
-
+ // the _ is added to make the varible private. 
+ // and used get to acces it, a getter doesnt have setter so cannot modify it like this :- 
+ // context.read<Filterprovider>().inStock = false;
 
   bool get inStockOnly => _inStockOnly;
   double get maxPrice => _maxPrice;

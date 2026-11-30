@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:profile_app/models.dart';
 import 'package:profile_app/profile_show_screen.dart';
 import 'settings_screen.dart';
 
 class NavigationScreen extends StatefulWidget {
   final VoidCallback toggle;
+  final Function(SettingDetailsModel data) onEdit;
   const new({super.key,
-  required this.toggle
+  required this.toggle,
+  required this.onEdit
   });
 
   @override
@@ -28,6 +31,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
 
 
     return Scaffold(
+  
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: currentIndex,
         onTap: (value) {
@@ -40,7 +44,9 @@ class _NavigationScreenState extends State<NavigationScreen> {
         BottomNavigationBarItem(icon: Icon(Icons.settings), label: 'Settings'),
 
       ]),
-      body: pages[currentIndex],
+      body: 
+      pages[currentIndex],
+      
     );
   }
 }

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:profile_app/models.dart';
 import 'package:profile_app/models_data.dart';
 
 class SettingsScreen extends StatefulWidget {
   final VoidCallback toggle;
-  const new({super.key, required this.toggle});
+
+  const new({super.key, required this.toggle,   
+});
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -19,6 +22,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     bool isNotifications = settings.notifications;
 
     void notificationSnackbar() {
+
       !isNotifications
           ? ScaffoldMessenger.of(context)
                 .showSnackBar(SnackBar(content: Text("Notification Enabled")))
@@ -41,6 +45,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
 
       body: SingleChildScrollView(
+        
         padding: EdgeInsets.all(16),
         child: Column(
           children: [
@@ -63,7 +68,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     isDark = value;
                     settings.isDark = isDark;
                     widget.toggle();
+                   
                   });
+
                 },
               ),
             ),
@@ -111,6 +118,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   setState(() {
                     selectedLang = value!;
                     settings.lang = selectedLang;
+                    
                   });
                 },
                 child: Column(

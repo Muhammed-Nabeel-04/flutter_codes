@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:profile_app/models.dart';
 import 'package:profile_app/models_data.dart';
 import 'package:profile_app/navigation_screen.dart';
 
@@ -15,6 +16,7 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   ThemeMode thememode = ThemeMode.light;
+  SettingDetailsModel settingsdata = SettingDetailsModel();
 
   void themeToggle(){
     setState(() {
@@ -62,7 +64,12 @@ class _MyAppState extends State<MyApp> {
       // home: ProfileScreen(),
       // home: ProfileShowScreen(),
       // home: SettingsScreen(),
-      home : NavigationScreen(toggle: themeToggle,)
+      home : NavigationScreen(toggle: themeToggle,onEdit: (data) {
+        setState(() {
+          settingsdata=data;
+          
+        });
+      },)
     );
   }
 }

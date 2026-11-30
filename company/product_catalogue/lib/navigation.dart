@@ -11,7 +11,7 @@ class Navigation extends StatefulWidget {
 
 class _NavigationState extends State<Navigation> {
   int currentindex = 0;
-  List pages = [CategoryScreen(), Wishlist()];
+  List<Widget>pages = [CategoryScreen(), Wishlist(),];
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,7 @@ class _NavigationState extends State<Navigation> {
         },
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Catalogue'),
-          BottomNavigationBarItem(icon: Icon(Icons.favorite), label: "Whishlist"),
+          BottomNavigationBarItem(icon: Icon(Icons.favorite, color: Colors.red,), label: "Whishlist"),
         ],
       ),
       body: pages[currentindex],

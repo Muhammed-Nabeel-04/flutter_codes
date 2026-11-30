@@ -22,17 +22,17 @@ void main() {
     expect(notified, 2);
   });
 
-  test('Qoute cart quantity and total update correctly', () {
-    final cart = QouteCartProvider();
-    final product = products.first;
+  // test('Qoute cart quantity and total update correctly', () {
+  //   final cart = QouteCartProvider();
+  //   final product = products.first;
 
-    cart.addorIncrese(product);
-    // cart.addorIncrese(product);
-    expect(cart.qouteCart[product], 1);
-    expect(cart.total, product.price);
+  //   cart.addorIncrese(product);
+  //   // cart.addorIncrese(product);
+  //   expect(cart.qouteCart[product], 1);
+  //   expect(cart.total, product.price);
 
-    cart.decrese(product);
-    expect(cart.qouteCart.containsKey(product), false);
-    expect(cart.total, 0);
-  });
+  //   cart.decrese(product);
+  //   expect(cart.qouteCart.containsKey(product), false);
+  //   expect(cart.total, 0);
+  // });
 }

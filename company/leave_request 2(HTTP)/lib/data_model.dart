@@ -7,7 +7,7 @@ class DataModel {
   final bool halfDay;
   final String reason;
   // final double? numberOfDays;
-  final String? status;
+  final String status;
 
   DataModel({
     this.id,
@@ -16,7 +16,7 @@ class DataModel {
     required this.halfDay,
     required this.reason,
     // required this.numberOfDays,
-    this.status,
+    this.status = 'pending',
   });
 
 

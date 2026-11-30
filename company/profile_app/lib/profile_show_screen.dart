@@ -6,7 +6,8 @@ import 'package:profile_app/models_data.dart';
 import 'package:profile_app/profile_fill_screen.dart';
 
 class ProfileShowScreen extends StatefulWidget {
-  const new({super.key});
+  const new({super.key,
+  });
 
   @override
   State<ProfileShowScreen> createState() => _ProfileShowScreenState();
