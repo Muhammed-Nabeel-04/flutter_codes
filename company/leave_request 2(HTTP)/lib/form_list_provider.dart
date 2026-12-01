@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 
 class FormListProvider extends ChangeNotifier {
@@ -22,6 +23,10 @@ class FormListProvider extends ChangeNotifier {
     else {
     return  Icon(Icons.close, color: Colors.red);
     }
+  }
+
+  Future<void> logout() async{
+    await FirebaseAuth.instance.signOut();
   }
 
   // Future<void> withdraw(List<DataModel> items, int idx, DataModel r, repo,) async {

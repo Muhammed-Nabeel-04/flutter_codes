@@ -33,6 +33,7 @@
 
 // }
 
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:leave_request/data_model.dart';
 
@@ -68,6 +69,4 @@ class LeaveRepository {
 
   Future<void> deleteRequest(String id) =>
       colection.doc(id).delete().timeout(Duration(seconds: 10));
-
- 
 }

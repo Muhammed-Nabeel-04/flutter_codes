@@ -69,6 +69,13 @@ class _FormListScreenState extends State<FormListScreen> {
         ),
         centerTitle: true,
         backgroundColor: Colors.blueGrey,
+        actions: [
+          IconButton(onPressed: ()async{
+            await context.read<FormListProvider>().logout();
+            if (!context.mounted) return;
+            context.go('/');
+          }, icon: Icon(Icons.logout))
+        ],
       ),
 
       floatingActionButton: FloatingActionButton(
