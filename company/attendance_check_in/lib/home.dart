@@ -1,6 +1,10 @@
+import 'package:attendance_check_in/map_screen.dart';
+import 'package:attendance_check_in/providers/selfie_provider.dart';
 import 'package:attendance_check_in/providers/home_provider.dart';
 import 'package:attendance_check_in/providers/location_provider.dart';
+import 'package:attendance_check_in/widgets/map_widget.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -31,11 +35,13 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     final maap = context.watch<LocationProvider>();
+    final attendance = context.watch<SelfieProvider>();
 
     return Scaffold(
+      backgroundColor: Colors.white12,
       appBar: AppBar(
         title: Text(
-          'Check In',
+          'CHECK IN',
           style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 30,
@@ -43,69 +49,201 @@ class _HomeState extends State<Home> {
           ),
         ),
         centerTitle: true,
-        backgroundColor: Colors.blueGrey,
+        backgroundColor: const Color.fromARGB(255, 17, 80, 109),
       ),
 
-      body: Padding(
-        padding: EdgeInsetsGeometry.all(16),
-        child: Column(
-          children: [
-            Container(
-              padding: EdgeInsets.all(16),
-              width: double.infinity,
-              height: 150,
-              decoration: BoxDecoration(
-                color: Colors.grey,
-                borderRadius: BorderRadius.circular(16),
-              ),
-
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    '${context.watch<HomeProvider>().formattedTime} ',
-                    style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
-                  ),
-
-                  Text(
-                    '${context.watch<HomeProvider>().fomattedDate} ',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                ],
-              ),
-            ),
-
-            if (maap.locating)
-              const CircularProgressIndicator()
-            else if (maap.locationError != null)
-              Column(
-                children: [
-                  Text(
-                    maap.locationError!,
-                    style: const TextStyle(color: Colors.red),
-                  ),
-                  TextButton(
-                    onPressed: maap.deniedForever
-                        ? Geolocator.openAppSettings
-                        : maap.checkLocation,
-                    child: Text(maap.deniedForever ? "Open settings" : 'Retry'),
-                  ),
-                ],
-              )
-            else if (maap.distance != null)
-              Text(
-                maap.inRange
-                    ? 'Within range (${maap.distance!.round()} m)'
-                    : 'You are ${maap.distance!.round()} m away',
-                style: TextStyle(
-                  color: maap.inRange ? Colors.green : Colors.red,
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsetsGeometry.all(16),
+          child: Column(
+            children: [
+              Container(
+                height: 330,
+                padding: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(16),
+                  color: const Color.fromARGB(255, 43, 46, 54),
+                ),
+                child: Column(
+                  // crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Text(
+                          'Your Current Location',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 23,
+                            color: Colors.white,
+                          ),
+                        ),
+                        Spacer(),
+                        Icon(
+                          Icons.location_history,
+                          color: maap.inRange ? Colors.green : Colors.red,
+                          size: 35,
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 10),
+        
+                    GestureDetector(
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => FullMapScreen()),
+                      ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadiusGeometry.circular(16),
+                        child: SizedBox(
+                          height: 200,
+                          child: Stack(
+                            children: [
+                              // const AbsorbPointer(child: MapWidget()),
+                              const Positioned.fill(child: MapWidget()),
+        
+                              const Positioned(
+                                bottom: 10,
+                                right: 10,
+                                // left: 8,
+                                child: Icon(Icons.fullscreen, size: 28),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+        
+                    SizedBox(height: 16),
+                    if (maap.locating)
+                      const CircularProgressIndicator()
+                    else if (maap.locationError != null)
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Text(
+                            maap.locationError!,
+                            style: const TextStyle(color: Colors.red),
+                          ),
+                          TextButton(
+                            onPressed: maap.deniedForever
+                                ? Geolocator.openAppSettings
+                                : maap.checkLocation,
+                            child: Text(
+                              maap.deniedForever ? "Open settings" : 'Retry',
+                            ),
+                          ),
+                        ],
+                      )
+                    else if (maap.distance != null)
+                      Text(
+                        maap.inRange
+                            ? 'Distance: ${maap.distance!.round()} m'
+                            : 'You are ${maap.distance!.round()} m away',
+                        style: TextStyle(
+                          color: maap.inRange ? Colors.green : Colors.red,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                  ],
                 ),
               ),
-            ElevatedButton(
-              onPressed: maap.inRange ? () {} : null,
-              child: Text('Check In'),
-            ),
-          ],
+              SizedBox(height: 10),
+        
+              Container(
+                padding: const EdgeInsets.all(16),
+                width: double.infinity,
+                height: 120,
+                decoration: BoxDecoration(
+                  color: const Color.fromARGB(255, 43, 46, 54),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+        
+                child: Consumer<HomeProvider>(
+                  builder: (context, value, child) {
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          '${value.formattedTime} ',
+                          style: const TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+        
+                        Text(
+                          '${value.fomattedDate} ',
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+              SizedBox(height: 10),
+        
+              Container(
+                padding: const EdgeInsets.all(16),
+                width: double.infinity,
+                height: 250,
+                decoration: BoxDecoration(
+                  color: const Color.fromARGB(255, 43, 46, 54),
+                  borderRadius: BorderRadius.circular(16),
+                ),
+        
+                child: Column(
+                  children: [
+                    GestureDetector(
+                      onTap: attendance.takeSelfie,
+                      child: CircleAvatar(
+                        radius: 60,
+                        backgroundImage: attendance.selfie != null
+                            ? FileImage(attendance.selfie!)
+                            : null,
+                        child: attendance.selfie == null
+                            ? const Icon(Icons.camera_alt)
+                            : null,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: attendance.takeSelfie,
+                      child: Text(attendance.selfie == null ? 'Take selfie' : 'Retake', style: TextStyle(color: Colors.white),),
+                    ),
+
+
+                    if (attendance.today != null)
+                    Text('Checked in at ${DateFormat('hh:mm a').format(attendance.today!.checkin)}')
+                    else 
+                    ElevatedButton(
+                      onPressed: (
+                        maap.inRange && attendance.selfie != null) ? () async {
+
+
+                        final path = await attendance.saveSelfie();
+                        final time = DateTime.now();
+                        final pos = maap.position!;
+                        final ok = await attendance.checkIn(pos.latitude, pos.longitude);
+                        
+                        debugPrint('CHECK-IN: $time | $path | ${maap.position}');
+                        attendance.clearSelfie();
+                    
+                        if (!context.mounted) return;
+                    
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(ok ? 'Checked - In' : 'Could not check in')));
+                      } : null,
+                      child: Text('Check In'),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
