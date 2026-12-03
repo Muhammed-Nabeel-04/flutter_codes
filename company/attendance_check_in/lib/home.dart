@@ -24,6 +24,7 @@ class _HomeState extends State<Home> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<LocationProvider>().checkLocation();
+      context.read<SelfieProvider>().load();
     });
   }
 
@@ -205,16 +206,6 @@ class _HomeState extends State<Home> {
 
                 child: Column(
                   children: [
-                   
-
-                    // if (attendance.today != null)
-                    //   Text(
-                    //     'Checked in at ${DateFormat('hh:mm a').format(attendance.today!.checkin)}',
-                    //   )
-                    // else
-                      // -------------------------------------------------------------
-
-
                       Text(
                         'Work day: ${DateFormat('EEE, d MMM yyyy').format(attendance.workDate)}',
                       ),
@@ -227,7 +218,8 @@ class _HomeState extends State<Home> {
                         onPressed: attendance.checkOut,
                         child: Text('Check Out'),
                       ),
-                    ] else ...[
+                    ] 
+                    else ...[
                       GestureDetector(
                         onTap: attendance.takeSelfie,
                         child: CircleAvatar(
@@ -251,8 +243,7 @@ class _HomeState extends State<Home> {
                       ElevatedButton(
                         onPressed: (maap.inRange && attendance.selfie != null)
                             ? () async {
-                                // final path = await attendance.saveSelfie();
-                                // final time = DateTime.now();
+                               
                                 final pos = maap.position!;
                                 final ok = await attendance.checkIn(
                                   pos.latitude,
