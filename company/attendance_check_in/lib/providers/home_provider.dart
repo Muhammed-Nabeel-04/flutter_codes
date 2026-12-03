@@ -12,13 +12,13 @@ class HomeProvider extends ChangeNotifier {
   void startClock() {
     timer?.cancel();
     timeNow = DateTime.now();
-    timer = Timer.periodic(Duration(milliseconds: 10), (_) {
+    timer = Timer.periodic(Duration(seconds: 1), (_) {
       timeNow = DateTime.now();
       notifyListeners();
     });
   }
 
-  String get formattedTime => DateFormat('hh:mm:ss.S a').format(timeNow);
+  String get formattedTime => DateFormat('hh:mm:ss a').format(timeNow);
   String get fomattedDate => DateFormat('EEE, d MMM yyyy').format(timeNow);
 
   @override

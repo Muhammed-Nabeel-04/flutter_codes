@@ -1,3 +1,4 @@
+import 'package:attendance_check_in/history_screen.dart';
 import 'package:attendance_check_in/map_screen.dart';
 import 'package:attendance_check_in/providers/selfie_provider.dart';
 import 'package:attendance_check_in/providers/home_provider.dart';
@@ -50,6 +51,11 @@ class _HomeState extends State<Home> {
         ),
         centerTitle: true,
         backgroundColor: const Color.fromARGB(255, 17, 80, 109),
+        actions: [
+          IconButton(onPressed: ()=> Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen())), icon: Icon(Icons.history),
+          
+          )
+        ],
       ),
 
       body: SingleChildScrollView(
@@ -86,7 +92,7 @@ class _HomeState extends State<Home> {
                       ],
                     ),
                     SizedBox(height: 10),
-        
+
                     GestureDetector(
                       onTap: () => Navigator.push(
                         context,
@@ -100,7 +106,7 @@ class _HomeState extends State<Home> {
                             children: [
                               // const AbsorbPointer(child: MapWidget()),
                               const Positioned.fill(child: MapWidget()),
-        
+
                               const Positioned(
                                 bottom: 10,
                                 right: 10,
@@ -112,7 +118,7 @@ class _HomeState extends State<Home> {
                         ),
                       ),
                     ),
-        
+
                     SizedBox(height: 16),
                     if (maap.locating)
                       const CircularProgressIndicator()
@@ -149,7 +155,7 @@ class _HomeState extends State<Home> {
                 ),
               ),
               SizedBox(height: 10),
-        
+
               Container(
                 padding: const EdgeInsets.all(16),
                 width: double.infinity,
@@ -158,7 +164,7 @@ class _HomeState extends State<Home> {
                   color: const Color.fromARGB(255, 43, 46, 54),
                   borderRadius: BorderRadius.circular(16),
                 ),
-        
+
                 child: Consumer<HomeProvider>(
                   builder: (context, value, child) {
                     return Column(
@@ -172,7 +178,7 @@ class _HomeState extends State<Home> {
                             color: Colors.white,
                           ),
                         ),
-        
+
                         Text(
                           '${value.fomattedDate} ',
                           style: const TextStyle(
@@ -187,58 +193,91 @@ class _HomeState extends State<Home> {
                 ),
               ),
               SizedBox(height: 10),
-        
+
               Container(
                 padding: const EdgeInsets.all(16),
                 width: double.infinity,
-                height: 250,
+                // height: 250,
                 decoration: BoxDecoration(
                   color: const Color.fromARGB(255, 43, 46, 54),
                   borderRadius: BorderRadius.circular(16),
                 ),
-        
+
                 child: Column(
                   children: [
-                    GestureDetector(
-                      onTap: attendance.takeSelfie,
-                      child: CircleAvatar(
-                        radius: 60,
-                        backgroundImage: attendance.selfie != null
-                            ? FileImage(attendance.selfie!)
-                            : null,
-                        child: attendance.selfie == null
-                            ? const Icon(Icons.camera_alt)
-                            : null,
+                   
+
+                    // if (attendance.today != null)
+                    //   Text(
+                    //     'Checked in at ${DateFormat('hh:mm a').format(attendance.today!.checkin)}',
+                    //   )
+                    // else
+                      // -------------------------------------------------------------
+
+
+                      Text(
+                        'Work day: ${DateFormat('EEE, d MMM yyyy').format(attendance.workDate)}',
+                      ),
+
+                    if (attendance.openRecord != null) ...[
+                      Text(
+                        'Checked in at ${DateFormat('hh:mm:ss a').format(attendance.openRecord!.checkin)}',
+                      ),
+                      ElevatedButton(
+                        onPressed: attendance.checkOut,
+                        child: Text('Check Out'),
+                      ),
+                    ] else ...[
+                      GestureDetector(
+                        onTap: attendance.takeSelfie,
+                        child: CircleAvatar(
+                          radius: 60,
+                          backgroundImage: attendance.selfie != null
+                              ? FileImage(attendance.selfie!)
+                              : null,
+                          child: attendance.selfie == null
+                              ? const Icon(Icons.camera_alt)
+                              : null,
+                        ),
+                      ),
+                      TextButton(
+                      onPressed: attendance.takeSelfie,
+                      child: Text(
+                        attendance.selfie == null ? 'Take selfie' : 'Retake',
+                        style: TextStyle(color: Colors.white),
                       ),
                     ),
-                    TextButton(
-                      onPressed: attendance.takeSelfie,
-                      child: Text(attendance.selfie == null ? 'Take selfie' : 'Retake', style: TextStyle(color: Colors.white),),
-                    ),
 
+                      ElevatedButton(
+                        onPressed: (maap.inRange && attendance.selfie != null)
+                            ? () async {
+                                // final path = await attendance.saveSelfie();
+                                // final time = DateTime.now();
+                                final pos = maap.position!;
+                                final ok = await attendance.checkIn(
+                                  pos.latitude,
+                                  pos.longitude,
+                                );
 
-                    if (attendance.today != null)
-                    Text('Checked in at ${DateFormat('hh:mm a').format(attendance.today!.checkin)}')
-                    else 
-                    ElevatedButton(
-                      onPressed: (
-                        maap.inRange && attendance.selfie != null) ? () async {
+                                // debugPrint('CHECK-IN: $time | $path | ${maap.position}');
+                                attendance.clearSelfie();
 
+                                if (!context.mounted) return;
 
-                        final path = await attendance.saveSelfie();
-                        final time = DateTime.now();
-                        final pos = maap.position!;
-                        final ok = await attendance.checkIn(pos.latitude, pos.longitude);
-                        
-                        debugPrint('CHECK-IN: $time | $path | ${maap.position}');
-                        attendance.clearSelfie();
-                    
-                        if (!context.mounted) return;
-                    
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(ok ? 'Checked - In' : 'Could not check in')));
-                      } : null,
-                      child: Text('Check In'),
-                    ),
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      ok
+                                          ? 'Checked - In'
+                                          : 'Could not check in',
+                                    ),
+                                  ),
+                                );
+                              }
+                            : null,
+                        child: Text('Check In'),
+                      ),
+                    ],
                   ],
                 ),
               ),

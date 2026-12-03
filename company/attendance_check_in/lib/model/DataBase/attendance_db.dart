@@ -3,8 +3,8 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
 class AttendanceDb {
-  static final AttendanceDb instance = AttendanceDb._();
-  AttendanceDb._();
+  static final AttendanceDb instance = AttendanceDb();
+  AttendanceDb();
 
   Database? _db;
 
@@ -41,7 +41,8 @@ class AttendanceDb {
 
   Future<List<DataModel>> getAll() async {
     final d = await db;
-    final rows = await d.query('attendance', orderBy: 'date DESC');
+    final rows = await d.query('attendance', orderBy: 'date DESC, id DESC');
     return rows.map(DataModel.fromMap).toList();
   }
+
 }

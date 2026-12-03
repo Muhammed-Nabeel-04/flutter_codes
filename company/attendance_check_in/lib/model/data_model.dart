@@ -1,4 +1,3 @@
-
 class DataModel {
   final int? id;
   final String date;
@@ -12,12 +11,11 @@ class DataModel {
     this.id,
     required this.date,
     required this.checkin,
-     this.checkout,
+    this.checkout,
     required this.imagePath,
     required this.latitude,
     required this.longitude,
   });
-
 
   Duration? get worked => checkout?.difference(checkin);
 
@@ -38,10 +36,22 @@ class DataModel {
       id: m['id'] as int?,
       date: m['date'] as String,
       checkin: DateTime.parse(m['checkin'] as String),
-      checkout: m['checkout'] == null ? null : DateTime.parse(m['checkout'] as String),
+      checkout: m['checkout'] == null
+          ? null
+          : DateTime.parse(m['checkout'] as String),
       imagePath: m['imagePath'] as String,
       latitude: (m['latitude'] as num).toDouble(),
       longitude: (m['longitude'] as num).toDouble(),
     );
   }
+
+  // DataModel withCheckout(DateTime chout) => DataModel(
+  //   id: id,
+  //   date: date,
+  //   checkin: checkin,
+  //   checkout: chout,
+  //   imagePath: imagePath,
+  //   latitude: latitude,
+  //   longitude: longitude,
+  // );
 }
