@@ -16,7 +16,6 @@ final router = GoRouter(
     if (!loggedIn && !onAuthPage) return '/';
     if (loggedIn && onAuthPage) return '/formlist';
       return null;
-
   },
   
   routes: [

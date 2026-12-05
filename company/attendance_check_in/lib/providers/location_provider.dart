@@ -56,10 +56,14 @@ class LocationProvider extends ChangeNotifier {
 
       position = pos;
       distance = Geolocator.distanceBetween(
+        officeLatitude,
+        officeLogitude,
         position!.latitude,
         position!.longitude,
-        officeLogitude,
-        officeLogitude,
+        // 11.1405,
+        // 11.1400,
+        // 11.1390,
+        // 11.1410,
       );
     } catch (e) {
       locationError = 'Could not get location';

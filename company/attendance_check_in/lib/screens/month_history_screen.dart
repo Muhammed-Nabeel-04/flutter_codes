@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:attendance_check_in/providers/history_screen_provider.dart';
 import 'package:attendance_check_in/providers/selfie_provider.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,34 +19,35 @@ class _HistoryScreenState extends State<HistoryScreen> {
   @override
   void initState() {
     super.initState();
-    final wd = context.read<SelfieProvider>().workDate;
+    final selfieProviderRead = context.read<SelfieProvider>();
+    final wd = selfieProviderRead.workDate;
+
     month = DateTime(wd.year, wd.month);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context.read<HistoryScreenProvider>().getData(
+          selfieProviderRead.records,
+        );
+      }
+    });
   }
 
-  void move(int delta) => setState(() {
-    month = DateTime(month.year, month.month + delta);
-  });
+  void move(int addOrRemove) {
+    setState(() {
+      month = DateTime(month.year, month.month + addOrRemove);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    final p = context.watch<SelfieProvider>();
-    final list = p.forMonth(month);
+    final historyScreenProviderWatch = context.watch<HistoryScreenProvider>();
+    // final historyScreenProviderRead = context.read<HistoryScreenProvider>();
+
     final timeFmt = DateFormat('hh:mm a');
+    final list = historyScreenProviderWatch.forMonth(month);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'CHECK IN',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 30,
-            color: Colors.white,
-          ),
-        ),
-        centerTitle: true,
-        backgroundColor: const Color.fromARGB(255, 17, 80, 109),
-      ),
-
       body: Column(
         children: [
           Row(
@@ -73,9 +75,20 @@ class _HistoryScreenState extends State<HistoryScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  _stat('Present', '${p.presentDays(month)}'),
-                  _stat('Late', '${p.lateDays(month)}'),
-                  _stat('Hours', p.fmt(p.totalWorked(month))),
+                  historyScreenProviderWatch.stat(
+                    'Present',
+                    '${historyScreenProviderWatch.presentDays(month)}',
+                  ),
+                  historyScreenProviderWatch.stat(
+                    'Late',
+                    '${historyScreenProviderWatch.lateDays(month)}',
+                  ),
+                  historyScreenProviderWatch.stat(
+                    'Hours',
+                    historyScreenProviderWatch.fmt(
+                      historyScreenProviderWatch.totalWorked(month),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -92,12 +105,20 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         leading: CircleAvatar(
                           backgroundImage: FileImage(File(r.imagePath)),
                         ),
-                        title: Text(DateFormat('EEE, d MMM').format(DateTime.parse(r.date))),
-                        subtitle: Text('In ${timeFmt.format(r.checkin)}   '
-                        'Out ${r.checkout == null ? '--' : timeFmt.format(r.checkout!)}'
-                        '${p.isLate(r) ? '   (late)' : ''}',
+                        title: Text(
+                          DateFormat('EEE, d MMM')
+                              .format(DateTime.parse(r.date)),
                         ),
-                        trailing: Text(r.worked == null ? '' : p.fmt(r.worked!)),
+                        subtitle: Text(
+                          'In ${timeFmt.format(r.checkin)}   '
+                          'Out ${r.checkout == null ? '--' : timeFmt.format(r.checkout!)}'
+                          '${historyScreenProviderWatch.isLate(r) ? '   (late)' : ''}',
+                        ),
+                        trailing: Text(
+                          r.worked == null
+                              ? ''
+                              : historyScreenProviderWatch.fmt(r.worked!),
+                        ),
                       );
                     },
                   ),
@@ -106,14 +127,4 @@ class _HistoryScreenState extends State<HistoryScreen> {
       ),
     );
   }
-
-  Widget _stat(String label, String value) => Column(
-    children: [
-      Text(
-        value,
-        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-      ),
-      Text(label),
-    ],
-  );
 }

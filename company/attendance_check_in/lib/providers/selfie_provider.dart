@@ -1,6 +1,5 @@
 import 'dart:io';
-
-import 'package:attendance_check_in/model/DataBase/attendance_db.dart';
+import 'package:attendance_check_in/DataBase/attendance_db.dart';
 import 'package:attendance_check_in/model/data_model.dart';
 import 'package:intl/intl.dart';
 import 'package:path/path.dart' as p;
@@ -37,16 +36,18 @@ class SelfieProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+
+  // String get todayStr => DateFormat('yyyy-MM-dd').format(DateTime.now());
+
+  // DataModel? get today {
+  //   for (final r in records) {
+  //     if (r.date == todayStr) return r;
+  //   }
+  //   return null;
+  // }
+
   List<DataModel> records = [];
 
-  String get todayStr => DateFormat('yyyy-MM-dd').format(DateTime.now());
-
-  DataModel? get today {
-    for (final r in records) {
-      if (r.date == todayStr) return r;
-    }
-    return null;
-  }
 
   Future<void> load() async {
     records = await AttendanceDb.instance.getAll();
@@ -59,26 +60,26 @@ class SelfieProvider extends ChangeNotifier {
     // final now = DateTime.now();
     final wd = workDate;
 
-    final stamp = DateTime(
-      wd.year,
-      wd.month,
-      wd.day,
-      wd.hour,
-      wd.minute,
-      wd.second,
-    );
+    // final stamp = DateTime(
+    //   wd.year,
+    //   wd.month,
+    //   wd.day,
+    //   now.hour,
+    //   now.minute,
+    //   now.second,
+    // );
     try {
       await AttendanceDb.instance.insert(
         (DataModel(
           date: DateFormat('yyyy-MM-dd').format(wd),
-          checkin: stamp,
+          checkin: DateTime.now(),
           imagePath: path,
           latitude: latitude,
           longitude: longitude,
         )),
       );
     } catch (e) {
-      debugPrint('Checkin faild');
+      debugPrint('Checkin faild $e');
       return false;
     }
 
@@ -100,7 +101,7 @@ class SelfieProvider extends ChangeNotifier {
       now.minute,
       now.second,
     );
-    if (stamp.isBefore(r.checkin)) stamp = r.checkin;
+    // if (stamp.isBefore(r.checkin)) stamp = r.checkin;
     await AttendanceDb.instance.update(
       DataModel(
         id: r.id,
@@ -126,25 +127,9 @@ class SelfieProvider extends ChangeNotifier {
       (records.isNotEmpty && records.first.checkout == null)
       ? records.first
       : null;
+// -------------------------------------------------------------------------------
 
-  static const lateAfter = 9 * 60 + 30;
 
-  bool isLate(DataModel r) =>
-      r.checkin.hour * 60 + r.checkin.minute > lateAfter;
 
-  List<DataModel> forMonth(DateTime m) => records.where((r) {
-    final d = DateTime.parse(r.date);
-    return d.year == m.year && d.month == m.month;
-  }).toList();
 
-  int presentDays(DateTime m) => forMonth(m).map((r) => r.date).toSet().length;
-
-  int lateDays(DateTime m) =>
-      forMonth(m).where(isLate).map((r) => r.date).toSet().length;
-
-  Duration totalWorked(DateTime m) =>
-      forMonth(m)
-          .fold((Duration.zero), (sum, r) => sum + (r.worked ?? Duration.zero));
-
-  String fmt(Duration d) => '${d.inHours}h ${d.inMinutes % 60}m';
 }

@@ -1,7 +1,4 @@
 import 'dart:async';
-
-import 'package:attendance_check_in/model/DataBase/attendance_db.dart';
-import 'package:attendance_check_in/model/data_model.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 

@@ -19,14 +19,14 @@ class MapWidget extends StatelessWidget {
     final me = loc.position == null
         ? null
         : LatLng(loc.position!.latitude, loc.position!.longitude);
-    final far = (loc.distance ?? 0) > 30;
+    // final far = (loc.distance ?? 0) > 30;
 
     return FlutterMap(
       key: ValueKey(me),
       options: MapOptions(
         initialCenter: office,
         initialZoom: 16,
-        initialCameraFit: (me != null && far)
+        initialCameraFit: (me != null)
             ? CameraFit.bounds(
                 bounds: LatLngBounds(office, me),
                 padding: EdgeInsets.all(48),
@@ -47,18 +47,12 @@ class MapWidget extends StatelessWidget {
           markers: [
             Marker(
               point: office,
-              width: 44,
-              height: 44,
-              alignment: Alignment.topCenter,
               child: Icon(Icons.location_on, color: Colors.red, size: 44),
             ),
 
             if (me != null)
               Marker(
                 point: me,
-                width: 44,
-                height: 44,
-                alignment: Alignment.topCenter,
                 child: Icon(
                   Icons.person_pin_circle,
                   color: Colors.blue,

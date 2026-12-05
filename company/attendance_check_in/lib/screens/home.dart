@@ -1,8 +1,8 @@
-import 'package:attendance_check_in/history_screen.dart';
-import 'package:attendance_check_in/map_screen.dart';
+import 'package:attendance_check_in/screens/map_screen.dart';
 import 'package:attendance_check_in/providers/selfie_provider.dart';
 import 'package:attendance_check_in/providers/home_provider.dart';
 import 'package:attendance_check_in/providers/location_provider.dart';
+import 'package:attendance_check_in/screens/tabbar_nav.dart';
 import 'package:attendance_check_in/widgets/map_widget.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
@@ -40,7 +40,7 @@ class _HomeState extends State<Home> {
     final attendance = context.watch<SelfieProvider>();
 
     return Scaffold(
-      backgroundColor: Colors.white12,
+      backgroundColor: const Color.fromARGB(255, 20, 20, 20),
       appBar: AppBar(
         title: Text(
           'CHECK IN',
@@ -53,9 +53,13 @@ class _HomeState extends State<Home> {
         centerTitle: true,
         backgroundColor: const Color.fromARGB(255, 17, 80, 109),
         actions: [
-          IconButton(onPressed: ()=> Navigator.push(context, MaterialPageRoute(builder: (_) => const HistoryScreen())), icon: Icon(Icons.history),
-          
-          )
+          IconButton(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const TabbarNav()),
+            ),
+            icon: Icon(Icons.history, color: Colors.white,),
+          ),
         ],
       ),
 
@@ -181,7 +185,8 @@ class _HomeState extends State<Home> {
                         ),
 
                         Text(
-                          '${value.fomattedDate} ',
+                          // '${value.fomattedDate} ',
+                          '${DateFormat('EEE, d MMM yyyy').format(attendance.workDate)} ',
                           style: const TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
@@ -206,67 +211,92 @@ class _HomeState extends State<Home> {
 
                 child: Column(
                   children: [
-                      Text(
-                        'Work day: ${DateFormat('EEE, d MMM yyyy').format(attendance.workDate)}',
-                      ),
+                    // Text(
+                    //   'Work day: ${DateFormat('EEE, d MMM yyyy').format(attendance.workDate)}',
+                    // ),
 
                     if (attendance.openRecord != null) ...[
                       Text(
                         'Checked in at ${DateFormat('hh:mm:ss a').format(attendance.openRecord!.checkin)}',
+                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
                       ),
-                      ElevatedButton(
-                        onPressed: attendance.checkOut,
-                        child: Text('Check Out'),
+                      SizedBox(height: 20),
+                      SizedBox(
+                        width: 500,
+                        height: 50,
+                        child: ElevatedButton(
+                          onPressed: attendance.checkOut,
+                          child: Text(
+                            'CHECK OUT',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 20,
+                              color: Colors.black,
+                            ),
+                          ),
+                        ),
                       ),
-                    ] 
-                    else ...[
+                    ] else ...[
                       GestureDetector(
                         onTap: attendance.takeSelfie,
                         child: CircleAvatar(
-                          radius: 60,
+                          radius: 80,
                           backgroundImage: attendance.selfie != null
                               ? FileImage(attendance.selfie!)
                               : null,
                           child: attendance.selfie == null
-                              ? const Icon(Icons.camera_alt)
+                              ? const Icon(Icons.camera_alt, size: 50,)
                               : null,
                         ),
                       ),
                       TextButton(
-                      onPressed: attendance.takeSelfie,
-                      child: Text(
-                        attendance.selfie == null ? 'Take selfie' : 'Retake',
-                        style: TextStyle(color: Colors.white),
+                        onPressed: attendance.takeSelfie,
+                        child: Text(
+                          attendance.selfie == null ? 'Take selfie' : 'Retake',
+                          style: TextStyle(color: Colors.white),
+                        ),
                       ),
-                    ),
 
-                      ElevatedButton(
-                        onPressed: (maap.inRange && attendance.selfie != null)
-                            ? () async {
-                               
-                                final pos = maap.position!;
-                                final ok = await attendance.checkIn(
-                                  pos.latitude,
-                                  pos.longitude,
-                                );
+                      SizedBox(
+                        width: 500,
+                        height: 50,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.blue,
+                          ),
+                          onPressed: (maap.inRange && attendance.selfie != null)
+                              ? () async {
+                                  final pos = maap.position!;
+                                  final ok = await attendance.checkIn(
+                                    pos.latitude,
+                                    pos.longitude,
+                                  );
 
-                                // debugPrint('CHECK-IN: $time | $path | ${maap.position}');
-                                attendance.clearSelfie();
+                                  // debugPrint('CHECK-IN: $time | $path | ${maap.position}');
+                                  attendance.clearSelfie();
 
-                                if (!context.mounted) return;
+                                  if (!context.mounted) return;
 
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      ok
-                                          ? 'Checked - In'
-                                          : 'Could not check in',
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        ok
+                                            ? 'Checked - In'
+                                            : 'Could not check in',
+                                      ),
                                     ),
-                                  ),
-                                );
-                              }
-                            : null,
-                        child: Text('Check In'),
+                                  );
+                                }
+                              : null,
+                          child: Text(
+                            'CHECK IN',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 20,
+                              color: attendance.selfie != null ? Colors.black : const Color.fromARGB(255, 75, 75, 75),
+                            ),
+                          ),
+                        ),
                       ),
                     ],
                   ],

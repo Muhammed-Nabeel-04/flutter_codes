@@ -45,6 +45,9 @@ class DataModel {
     );
   }
 
+
+  List<DataModel> records = [];
+
   // DataModel withCheckout(DateTime chout) => DataModel(
   //   id: id,
   //   date: date,
