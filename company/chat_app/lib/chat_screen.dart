@@ -1,8 +1,6 @@
-import 'dart:ffi';
-
+import 'package:chat_app/data_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ChatScreen extends StatefulWidget {
@@ -19,8 +17,7 @@ class _ChatScreenState extends State<ChatScreen> {
   final uuid = FirebaseAuth.instance.currentUser!.uid;
   bool isAgent = false;
 
-  late final DocumentReference<Map<String, dynamic>> chatref = FirebaseFirestore
-      .instance
+  late final chatref = FirebaseFirestore.instance
       .collection('support_chats')
       .doc(widget.chatId);
 
@@ -44,11 +41,14 @@ class _ChatScreenState extends State<ChatScreen> {
     final text = controller.text.trim();
     if (text.isEmpty) return;
     controller.clear();
-    await chatref.collection('messages').add({
-      'senderId': uuid,
-      'text': text,
-      'createdAt': FieldValue.serverTimestamp(),
-    });
+
+    try {
+      await chatref
+          .collection('messages')
+          .add(ChatModel(senderId: uuid, create: null, text: text).toMap());
+    } catch (e) {
+      debugPrint('Firestore write error $e');
+    }
   }
 
   Future<void> resolve() async {
@@ -94,7 +94,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     if (docs.isEmpty) {
                       return const Center(child: Text('No messages yet'));
                     }
-                   return ListView.builder(
+                    return ListView.builder(
                       padding: EdgeInsets.all(12),
                       itemCount: docs.length,
                       reverse: true,
@@ -102,42 +102,47 @@ class _ChatScreenState extends State<ChatScreen> {
                         final m = docs[i].data();
                         final mine = m['senderId'] == uuid;
                         return Align(
-                          alignment: mine ? AlignmentGeometry.centerRight : AlignmentGeometry.centerLeft,
+                          alignment: mine
+                              ? AlignmentGeometry.centerRight
+                              : AlignmentGeometry.centerLeft,
                           child: Container(
                             margin: const EdgeInsets.symmetric(vertical: 4),
                             // padding: con,
-                            color: mine ? Theme.of(context).colorScheme.primaryContainer : Colors.grey,
-                          child: Text(m['text'] ?? ''),
+                            color: mine ? Colors.blueGrey : Colors.grey,
+                            child: Text(m['text'] ?? ''),
                           ),
-                          
                         );
-                        
                       },
                     );
                   },
                 ),
               ),
               if (resolved)
-              Container(
-                width: double.infinity,
-                padding: EdgeInsets.all(16),
-                color: Colors.green,
-                child: Text('This chat is resolved'),
-              )
-              else 
-              SafeArea(child: Padding(padding: EdgeInsetsGeometry.all(16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: controller,
-                    
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.all(16),
+                  color: Colors.green,
+                  child: Text('This chat is resolved'),
+                )
+              else
+                SafeArea(
+                  child: Padding(
+                    padding: EdgeInsetsGeometry.all(16),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: controller,
+                            decoration: InputDecoration(
+                              border: OutlineInputBorder(),
+                            ),
+                          ),
+                        ),
+                        IconButton(onPressed: send, icon: Icon(Icons.send)),
+                      ],
                     ),
                   ),
-                  IconButton(onPressed: send, icon: Icon(Icons.send))
-                ],
-              ),
-              ))
+                ),
             ],
           ),
         );

@@ -1,7 +1,8 @@
 import 'package:chat_app/auth_gate.dart';
-import 'package:chat_app/login_provider.dart';
-import 'package:chat_app/login_screen.dart';
-import 'package:chat_app/sign_up_provider.dart';
+import 'package:chat_app/removed/chat_screen_provider.dart';
+import 'package:chat_app/provider/customer_screen_provider.dart';
+import 'package:chat_app/provider/login_provider.dart';
+import 'package:chat_app/provider/sign_up_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
@@ -14,8 +15,9 @@ WidgetsFlutterBinding.ensureInitialized();
 );
 runApp(MultiProvider(providers: [
   ChangeNotifierProvider(create: (_)=> LoginProvider()),
-    ChangeNotifierProvider(create: (_)=> SignUpProvider())
-
+    ChangeNotifierProvider(create: (_)=> SignUpProvider()),
+  ChangeNotifierProvider(create: (_)=> CustomerScreenProvider()),
+    ChangeNotifierProvider(create: (_)=> ChatScreenProvider())
 ],
 child: const MyApp(),));
 }

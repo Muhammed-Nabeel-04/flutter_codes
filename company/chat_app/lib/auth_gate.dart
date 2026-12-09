@@ -1,5 +1,6 @@
 import 'package:chat_app/agent_home.dart';
 import 'package:chat_app/cunstomer_home.dart';
+import 'package:chat_app/data_model.dart';
 import 'package:chat_app/login_screen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -14,6 +15,10 @@ class AuthGate extends StatelessWidget {
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, authsnap) {
 
+        if (authsnap.hasError){
+          return Center(child: Text('Error ${authsnap.error}'),);
+        }
+
 
         if (authsnap.connectionState == ConnectionState.waiting) {
           return const Scaffold(
@@ -21,7 +26,6 @@ class AuthGate extends StatelessWidget {
           );
         }
 
-        // if (!authsnap.data!.exix)
         final user = authsnap.data;
         if (user == null) return const LoginScreen();
 
@@ -37,8 +41,8 @@ class AuthGate extends StatelessWidget {
                 body: Center(child: CircularProgressIndicator()),
               );
             }
-            final role = snap.data!.data()!['role'];
-            return role == 'agent' ? const AgentHome() : const CunstomerHome();
+            final userWho = UserModel.fromMap(snap.data!);
+            return userWho.isAgent ? const AgentHome() : const CunstomerHome();
           },
         );
       },

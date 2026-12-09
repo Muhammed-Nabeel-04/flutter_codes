@@ -1,4 +1,6 @@
 import 'dart:io';
+
+import 'package:chat_app/data_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:path_provider/path_provider.dart';
@@ -44,15 +46,20 @@ class AuthenticationRepository {
           );
       final uid = credential.user!.uid;
 
-      
       final dir = await getApplicationDocumentsDirectory();
       final saved = await image.copy('${dir.path}/profile_$uid.jpg');
 
-      await FirebaseFirestore.instance.collection('users').doc(uid).set({
-        'username' : username,
-        'role' : role.toLowerCase(),
-        'photoUrl' : saved.path
-      });
+      await FirebaseFirestore.instance
+          .collection('users')
+          .doc(uid)
+          .set(
+            UserModel(
+              id: uid,
+              role: role,
+              username: username,
+              photoPath: saved.path,
+            ).toMap(),
+          );
 
       return credential;
     } on FirebaseAuthException catch (e) {

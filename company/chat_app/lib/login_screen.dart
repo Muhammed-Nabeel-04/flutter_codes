@@ -1,4 +1,4 @@
-import 'package:chat_app/login_provider.dart';
+import 'package:chat_app/provider/login_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -10,7 +10,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-    final _form = GlobalKey<FormState>();
+  final _form = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -78,9 +78,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         if (value == null || value.isEmpty) {
                           return 'please confirm password';
                         }
-                        // else if (value.length < 6) {
-                        //   return 'password must be above 6 characters';
-                        // }
                         return null;
                       },
                     ),
@@ -91,9 +88,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
               ElevatedButton(
                 onPressed: () async {
-                                    if (!_form.currentState!.validate()) return;
-                                   loginProviderRead.loginFunc(context);
-
+                  if (!_form.currentState!.validate()) return;
+                  loginProviderRead.loginFunc(context);
                 },
                 child: Text('Login'),
               ),

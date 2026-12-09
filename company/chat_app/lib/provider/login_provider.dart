@@ -7,7 +7,7 @@ class LoginProvider extends ChangeNotifier {
   TextEditingController passwordController = TextEditingController();
 
   void navigateToSignUp(BuildContext context) {
-    Navigator.pushReplacement(
+    Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => SignUpScreen()),
     );
