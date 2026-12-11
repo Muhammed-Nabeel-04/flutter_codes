@@ -21,7 +21,7 @@ class _MyTicketsScreenState extends State<MyTicketsScreen> {
       
         backgroundColor: Colors.grey.withValues(alpha: 0.3),
           title: Text(
-            'Book Tickets',
+            'My Tickets',
             style: TextStyle(
               fontWeight: FontWeight.bold,
               color: Colors.black,

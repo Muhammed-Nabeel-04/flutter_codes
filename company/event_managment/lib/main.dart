@@ -1,6 +1,7 @@
 import 'package:event_managment/navigation/auth_gate.dart';
 import 'package:event_managment/providers/login_provider.dart';
 import 'package:event_managment/providers/booking_screen_provider.dart';
+import 'package:event_managment/providers/my_tickets_provider.dart';
 import 'package:event_managment/providers/sign_up_provider.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,6 +20,8 @@ void main() async {
         ChangeNotifierProvider(create: (_) => LoginProvider()),
         ChangeNotifierProvider(create: (_) => SignUpProvider()),
         ChangeNotifierProvider(create: (_) => BookingScreenProvider()),
+        ChangeNotifierProvider(create: (_) => MyTicketsProvider()),
+
       ],
       child: const MyApp(),
     ),

@@ -39,3 +39,7 @@ List<EventModel> dummyTicket = [
     istrending: true
   ),
 ];
+
+
+  List<BookingModel> bookings = [];
+
