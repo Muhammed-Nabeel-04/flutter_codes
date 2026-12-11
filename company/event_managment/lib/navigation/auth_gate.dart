@@ -1,5 +1,5 @@
-import 'package:event_managment/home.dart';
-import 'package:event_managment/login_screen.dart';
+import 'package:event_managment/navigation/bottom_nav.dart';
+import 'package:event_managment/screens/login_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -22,7 +22,7 @@ class AuthGate extends StatelessWidget {
         if (user == null) {
           return const LoginScreen();
         } else {
-          return const Home();
+          return const BottomNav();
         }
       }),
     );

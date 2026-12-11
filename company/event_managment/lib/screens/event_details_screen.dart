@@ -1,5 +1,6 @@
-import 'package:event_managment/data_model.dart';
-import 'package:event_managment/widget_container.dart';
+import 'package:event_managment/screens/booking_screen.dart';
+import 'package:event_managment/datas/data_model.dart';
+import 'package:event_managment/widgets/widget_container.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,6 +12,10 @@ class EventDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final datefmt = DateFormat('EEE, d MMM yyyy');
     final timefmt = DateFormat('h:mm a');
+
+    void navigatToBooking(){
+      Navigator.push(context, MaterialPageRoute(builder: (_)=> BookingScreen(event: event)));
+    }
 
     return Scaffold(
       // appBar: AppBar(backgroundColor: Colors.transparent),
@@ -190,6 +195,9 @@ class EventDetailsScreen extends StatelessWidget {
                                       color: Colors.grey,
                                     ),
                                     child: ListTile(
+                                      onTap: () {
+                                        //----------------------------------------------------------------
+                                      },
                                       title: Text(
                                         event.ticketTypes[i].name,
                                         style: TextStyle(
@@ -230,7 +238,9 @@ class EventDetailsScreen extends StatelessWidget {
             width: double.infinity,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
-              onPressed: () {},
+              onPressed: () {
+                navigatToBooking();
+              },
               child: Text('Book Now', style: TextStyle(color: Colors.black)),
             ),
           ),

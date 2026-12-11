@@ -1,6 +1,6 @@
-import 'package:event_managment/auth_gate.dart';
-import 'package:event_managment/authentication_repository.dart';
-import 'package:event_managment/login_screen.dart';
+import 'package:event_managment/navigation/auth_gate.dart';
+import 'package:event_managment/authentication/authentication_repository.dart';
+import 'package:event_managment/screens/login_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SignUpProvider extends ChangeNotifier {

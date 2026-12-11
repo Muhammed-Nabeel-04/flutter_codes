@@ -1,38 +1,33 @@
-import 'package:event_managment/auth_gate.dart';
-import 'package:event_managment/google_button.dart';
-import 'package:event_managment/login_provider.dart';
-import 'package:event_managment/sign_up_provider.dart';
+import 'package:event_managment/navigation/auth_gate.dart';
+import 'package:event_managment/widgets/google_button.dart';
+import 'package:event_managment/providers/sign_up_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-class LoginScreen extends StatefulWidget {
+class SignupScreen extends StatefulWidget {
   const new({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  State<SignupScreen> createState() => _SignupScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
-  final _form = GlobalKey<FormState>();
-  
-
+class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) {
-    final loginProviderRead = context.read<LoginProvider>();
-        final signUpProviderRead = context.read<SignUpProvider>();
-
+    final form = GlobalKey<FormState>();
+    final signUpProviderRead = context.read<SignUpProvider>();
 
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: Text(
-          'LOGIN',
+          'SIGN UP',
           style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30),
         ),
         centerTitle: true,
         backgroundColor: Colors.transparent,
         elevation: 10,
       ),
-
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Form(
@@ -40,17 +35,17 @@ class _LoginScreenState extends State<LoginScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'Welcome',
+                'Create Account',
                 style: TextStyle(fontSize: 50, fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 80),
 
               Form(
-                key: _form,
+                key: form,
                 child: Column(
                   children: [
                     TextFormField(
-                      controller: loginProviderRead.mailController,
+                      controller: signUpProviderRead.mailController,
                       decoration: InputDecoration(
                         label: Text('Email'),
                         hintText: 'Enter Email',
@@ -72,7 +67,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     SizedBox(height: 25),
 
                     TextFormField(
-                      controller: loginProviderRead.passwordController,
+                      controller: signUpProviderRead.passController,
                       decoration: InputDecoration(
                         label: Text('Password'),
                         hintText: 'Enter Password',
@@ -88,14 +83,35 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
                     SizedBox(height: 25),
+
+                    TextFormField(
+                      controller: signUpProviderRead.confirmPassController,
+                      decoration: InputDecoration(
+                        label: Text('Confirm Password'),
+                        hintText: 'Enter Password',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                      ),
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'please confirm password';
+                        } else if (value !=
+                            signUpProviderRead.passController.text.trim()) {
+                          return 'password do not match';
+                        }
+                        return null;
+                      },
+                    ),
+                    SizedBox(height: 25),
                   ],
                 ),
               ),
 
               ElevatedButton(
                 onPressed: () async {
-                  if (!_form.currentState!.validate()) return;
-                  loginProviderRead.loginFunc(context);
+                  if (!form.currentState!.validate()) return;
+                  signUpProviderRead.signUp(context);
                 },
                 child: Text('Login'),
               ),
@@ -104,16 +120,17 @@ class _LoginScreenState extends State<LoginScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text("Don't have Account?"),
+                  Text("Already have Account?"),
                   TextButton(
                     onPressed: () {
-                      loginProviderRead.navigateToSignUp(context);
+                      signUpProviderRead.navigateToLogin(context);
                     },
-                    child: Text('Sign Up',),
+                    child: Text('Login'),
                   ),
                 ],
               ),
-                GoogleButton(
+
+              GoogleButton(
                 onPressed:
                  signUpProviderRead.isLoading
                     ? null

@@ -1,6 +1,8 @@
-import 'package:event_managment/data_model.dart';
+import 'package:event_managment/datas/data_model.dart';
+import 'package:event_managment/providers/booking_screen_provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class BookingScreen extends StatefulWidget {
   final EventModel event;
@@ -27,46 +29,47 @@ class _BookingScreenState extends State<BookingScreen> {
       return;
     }
     setState(() => isLoading = true);
-  
 
-  final booking = BookingModel(
-    id: DateTime.now().microsecondsSinceEpoch.toString(),
-    userId: FirebaseAuth.instance.currentUser?.uid ?? '',
-    eventId: widget.event.id,
-    eventTitle: widget.event.title,
-    eventDate: widget.event.startTime,
-    ticketType: t.name,
-    quantity: quantity,
-    totalPrice: toatal,
-    bookedAt: DateTime.now(),
-  );
-
-  await Future.delayed(Duration(seconds: 1));
-
-  if (!mounted) return;
-    setState(() => isLoading = false
+    final booking = BookingModel(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      userId: FirebaseAuth.instance.currentUser?.uid ?? '',
+      eventId: widget.event.id,
+      eventTitle: widget.event.title,
+      eventDate: widget.event.startTime,
+      ticketType: t.name,
+      quantity: quantity,
+      totalPrice: toatal,
+      bookedAt: DateTime.now(),
     );
 
-    await showDialog(context: context, barrierDismissible: false, builder: (_)=> AlertDialog(
-      icon: Icon(Icons.check_circle, color: Colors.green, size: 50, ),
-      title: Text('Booking confirmed'),
-      content: Text(
-        '${booking.quantity} x ${booking.ticketType} \n'
-        'Total: \$${booking.totalPrice.toStringAsFixed(0)}',
-        textAlign: TextAlign.center,
+    context.read<BookingScreenProvider>().addBooking(booking);
+
+
+    if (!mounted) return;
+    setState(() => isLoading = false);
+
+    await showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => AlertDialog(
+        icon: Icon(Icons.check_circle, color: Colors.green, size: 50),
+        title: Text('Booking confirmed'),
+        content: Text(
+          '${booking.quantity} x ${booking.ticketType} \n'
+          'Total: \$ ${booking.totalPrice.toStringAsFixed(0)}',
+          textAlign: TextAlign.center,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              Navigator.pop(context);
+            },
+            child: Text('Done'),
+          ),
+        ],
       ),
-      actions: [
-        TextButton(onPressed: (){
-          Navigator.pop(context);
-                    Navigator.pop(context);
-
-        }, child: Text('Done'))
-      ],
-      
-    ));
-  
-
-
+    );
   }
 
   void addOrRemove(int num) {
@@ -99,7 +102,7 @@ class _BookingScreenState extends State<BookingScreen> {
                 padding: EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
-                  color: Colors.black.withOpacity(0.1),
+                  color: Colors.black.withValues(alpha:  0.1),
                 ),
                 child: Row(
                   children: [
@@ -168,9 +171,25 @@ class _BookingScreenState extends State<BookingScreen> {
                         return Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(16),
-                            color: Colors.black.withOpacity(0.2),
+                            color: Colors.black.withValues(alpha: 0.1),
                           ),
                           child: ListTile(
+                            onTap: widget.event.ticketTypes[i].available == 0
+                                ? null
+                                : () => setState(() {
+                                    selectedIndex = i;
+                                    quantity = 1;
+                                  }),
+                            selected: selectedIndex == i,
+                            selectedTileColor: const Color.fromARGB(
+                              255,
+                              146,
+                              201,
+                              227,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
                             leading: Icon(
                               Icons.airplane_ticket,
                               color:
@@ -181,16 +200,23 @@ class _BookingScreenState extends State<BookingScreen> {
                             ),
                             title: Text(
                               widget.event.ticketTypes[i].name,
-                              style: TextStyle(fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
                             ),
                             subtitle: Text(
                               widget.event.ticketTypes[i].available == 0
                                   ? 'Tickets Not awailable'
                                   : 'Available tickets : ${widget.event.ticketTypes[i].available}',
+                              style: TextStyle(color: Colors.black),
                             ),
                             trailing: Text(
                               "${widget.event.ticketTypes[i].price} \$",
-                              style: TextStyle(fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
                             ),
                           ),
                         );
@@ -219,7 +245,7 @@ class _BookingScreenState extends State<BookingScreen> {
                     padding: EdgeInsets.all(8),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(50),
-                      color: Colors.black.withOpacity(0.2),
+                      color: Colors.black.withValues(alpha:  0.2),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -253,7 +279,8 @@ class _BookingScreenState extends State<BookingScreen> {
                           child: IconButton(
                             color: Colors.black,
                             onPressed: () {
-                              addOrRemove(1);
+                              selected != null && quantity < selected!.available ? 
+                               addOrRemove(1) : null;
                             },
                             icon: Icon(
                               Icons.add,
@@ -299,12 +326,14 @@ class _BookingScreenState extends State<BookingScreen> {
               ),
               SizedBox(
                 width: 280,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
-                  onPressed: isLoading ? null : confirmBooking,
-                  child: Text(
-                    'Confirm Booking',
-                    style: TextStyle(color: Colors.white, fontSize: 20),
+                child: Expanded(
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(backgroundColor: Colors.blue),
+                    onPressed: isLoading ? null : confirmBooking,
+                    child: Text(
+                      'Confirm Booking',
+                      style: TextStyle(color: Colors.white, fontSize: 20),
+                    ),
                   ),
                 ),
               ),

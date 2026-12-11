@@ -1,14 +1,13 @@
-import 'package:event_managment/booking_screen.dart';
-import 'package:event_managment/dummy_data.dart';
-import 'package:event_managment/event_details_screen.dart';
-import 'package:event_managment/login_provider.dart';
-import 'package:event_managment/sign_up_provider.dart';
+import 'package:event_managment/navigation/auth_gate.dart';
+import 'package:event_managment/providers/login_provider.dart';
+import 'package:event_managment/providers/booking_screen_provider.dart';
+import 'package:event_managment/providers/sign_up_provider.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
 
-import 'firebase_options.dart';
+import 'authentication/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,6 +18,7 @@ void main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => LoginProvider()),
         ChangeNotifierProvider(create: (_) => SignUpProvider()),
+        ChangeNotifierProvider(create: (_) => BookingScreenProvider()),
       ],
       child: const MyApp(),
     ),
@@ -30,11 +30,9 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // return MaterialApp(debugShowCheckedModeBanner: false, home: AuthGate());
-    final event = dummyTicket[1];
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: BookingScreen(event: event),
+      home: AuthGate(),
     );
   }
 }

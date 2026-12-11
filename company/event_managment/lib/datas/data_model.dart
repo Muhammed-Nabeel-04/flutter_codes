@@ -114,7 +114,7 @@ class BookingModel {
   final String ticketType;
   final int quantity;
   final double totalPrice;
-  final String status;
+  final String? status;
   final DateTime bookedAt;
 
   BookingModel({
@@ -126,7 +126,7 @@ class BookingModel {
     required this.ticketType,
     required this.quantity,
     required this.totalPrice,
-    required this.status,
+     this.status,
     required this.bookedAt,
   });
 

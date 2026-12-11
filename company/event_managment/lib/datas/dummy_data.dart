@@ -1,9 +1,9 @@
-import 'package:event_managment/data_model.dart';
+import 'package:event_managment/datas/data_model.dart';
 
 List<EventModel> dummyTicket = [
   EventModel(
     id: 'e1',
-    title: 'Dancing cerymony 2026',
+    title: 'Dancing ceremony 2026',
     description: 'A full day concert of Dancing, the best in the world, greatest dancers in the world',
     organizer: 'kerala dancing community',
     organizerInfo: 'Community of dancing across kerala',
@@ -16,6 +16,8 @@ List<EventModel> dummyTicket = [
       TicketType(name: 'Standard', price: 499, available: 120),
       TicketType(name: 'Premium', price: 999, available: 20),
     ],
+    isFeatured: true,
+    istrending: true
   ),
 
   EventModel(
@@ -33,5 +35,7 @@ List<EventModel> dummyTicket = [
       TicketType(name: 'Standard', price: 1999, available: 5),
       TicketType(name: 'Premium', price: 2499, available: 8),
     ],
+    isFeatured: true,
+    istrending: true
   ),
 ];
