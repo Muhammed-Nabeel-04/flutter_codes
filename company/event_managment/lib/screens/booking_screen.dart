@@ -64,6 +64,7 @@ class _BookingScreenState extends State<BookingScreen> {
             onPressed: () {
               Navigator.pop(context);
               Navigator.pop(context);
+              Navigator.pop(context);
             },
             child: Text('Done'),
           ),
@@ -80,14 +81,16 @@ class _BookingScreenState extends State<BookingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.blueGrey,
+        backgroundColor: Colors.grey.withValues(alpha: 0.3),
         title: Text(
           'Book Tickets',
           style: TextStyle(
             fontWeight: FontWeight.bold,
-            color: Colors.white,
             fontSize: 30,
           ),
         ),
@@ -171,51 +174,57 @@ class _BookingScreenState extends State<BookingScreen> {
                         return Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(16),
-                            color: Colors.black.withValues(alpha: 0.1),
                           ),
-                          child: ListTile(
-                            onTap: widget.event.ticketTypes[i].available == 0
-                                ? null
-                                : () => setState(() {
-                                    selectedIndex = i;
-                                    quantity = 1;
-                                  }),
-                            selected: selectedIndex == i,
-                            selectedTileColor: const Color.fromARGB(
-                              255,
-                              146,
-                              201,
-                              227,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            leading: Icon(
-                              Icons.airplane_ticket,
-                              color:
-                                  widget.event.ticketTypes[i].name == 'Standard'
-                                  ? Colors.blueGrey
-                                  : Colors.blue,
-                              size: 40,
-                            ),
-                            title: Text(
-                              widget.event.ticketTypes[i].name,
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black,
-                              ),
-                            ),
-                            subtitle: Text(
-                              widget.event.ticketTypes[i].available == 0
-                                  ? 'Tickets Not awailable'
-                                  : 'Available tickets : ${widget.event.ticketTypes[i].available}',
-                              style: TextStyle(color: Colors.black),
-                            ),
-                            trailing: Text(
-                              "${widget.event.ticketTypes[i].price} \$",
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black,
+                          child: ClipRRect(
+                            borderRadius: BorderRadiusGeometry.circular(16),
+                            child: Material(
+                              color: isDark ? Colors.white : Colors.black.withValues(alpha: 0.1),
+                            
+                              child: ListTile(
+                                onTap: widget.event.ticketTypes[i].available == 0
+                                    ? null
+                                    : () => setState(() {
+                                        selectedIndex = i;
+                                        quantity = 1;
+                                      }),
+                                selected: selectedIndex == i,
+                                selectedTileColor: isDark ? Colors.grey:   Color.fromARGB(
+                                  255,
+                                  146,
+                                  201,
+                                  227,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                leading: Icon(
+                                  Icons.airplane_ticket,
+                                  color:
+                                      widget.event.ticketTypes[i].name == 'Standard'
+                                      ? Colors.blueGrey
+                                      : Colors.blue,
+                                  size: 40,
+                                ),
+                                title: Text(
+                                  widget.event.ticketTypes[i].name,
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                                subtitle: Text(
+                                  widget.event.ticketTypes[i].available == 0
+                                      ? 'Tickets Not awailable'
+                                      : 'Available tickets : ${widget.event.ticketTypes[i].available}',
+                                  style: TextStyle(color: Colors.black),
+                                ),
+                                trailing: Text(
+                                  "${widget.event.ticketTypes[i].price} \$",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -268,7 +277,7 @@ class _BookingScreenState extends State<BookingScreen> {
                           ),
                         ),
                         SizedBox(width: 10),
-                        Text(quantity.toString()),
+                        Text(quantity.toString(), style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30),),
                         SizedBox(width: 10),
 
                         Container(

@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:event_managment/datas/data_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -11,6 +13,7 @@ class AuthenticationRepository {
         email: emailAddress,
         password: password,
       );
+
       return credential;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'user-not-found') {
@@ -38,6 +41,15 @@ class AuthenticationRepository {
             password: password,
           );
 
+        
+
+      final uuid = credential.user!.uid;
+
+      await FirebaseFirestore.instance
+          .collection('users')
+          .doc(uuid)
+          .set(UserModel(id: uuid, email: emailAddress).toMap());
+
       return credential;
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
@@ -53,35 +65,47 @@ class AuthenticationRepository {
     }
   }
 
+  Future<UserCredential> signInWithGoogle() async {
+    try {
+      final GoogleSignInAccount googleUser = await GoogleSignIn.instance
+          .authenticate();
 
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
 
+      final googlecredential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
 
+      //------------------------------------------------
+      final UserCredential userCredential = await FirebaseAuth.instance
+          .signInWithCredential(googlecredential);
 
-Future<UserCredential> signInWithGoogle() async {
-  try{
-  final GoogleSignInAccount googleUser = await GoogleSignIn.instance.authenticate();
+      final User? user = userCredential.user;
 
-  // Obtain the auth details from the request
-  final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+      if (user != null) {
 
-  // Create a new credential
-  final credential = GoogleAuthProvider.credential(idToken: googleAuth.idToken);
+        final uuid = user.uid;
+        final emailAddress = user.email ?? googleUser.email;
 
-  // Once signed in, return the UserCredential
-  return await FirebaseAuth.instance.signInWithCredential(credential);
-  } on GoogleSignInException catch (e){
-    if (e.code == GoogleSignInExceptionCode.canceled){
-      throw 'Sign in cancelled';
+        await FirebaseFirestore.instance
+            .collection('users')
+            .doc(uuid)
+            .set(UserModel(id: uuid, email: emailAddress).toMap());
+      }
+      //------------------------------------------------
+
+      // Once signed in, return the UserCredential
+      return await FirebaseAuth.instance.signInWithCredential(googlecredential);
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        throw 'Sign in cancelled';
+      }
+      throw 'Google sign in failed';
+    } on FirebaseException catch (e) {
+      throw e.message ?? 'Google sign in failed';
     }
-    throw 'Google sign in failed';
-    
-
-  } on FirebaseException catch (e){
-    throw e.message ?? 'Google sign in failed';
   }
-}
 
-// Future<UserCredential> logout() async{
-//   final googleuser = await 
-// }
+  
+
 }

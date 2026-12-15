@@ -113,7 +113,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   if (!form.currentState!.validate()) return;
                   signUpProviderRead.signUp(context);
                 },
-                child: Text('Login'),
+                child: Text('SignUp'),
               ),
               SizedBox(height: 25),
 

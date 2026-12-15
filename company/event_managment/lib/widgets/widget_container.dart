@@ -6,13 +6,17 @@ class WidgetContainer extends StatelessWidget {
 
   const new({super.key, required this.icons, required this.text});
 
+
   @override
   Widget build(BuildContext context) {
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+
+
     return Container(
       padding: EdgeInsets.all(10),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
-        color: Colors.grey,
+        color: isDark ? Colors.black : Colors.grey,
       ),
       child: Row(children: [Icon(icons), SizedBox(width: 10), Text(text)]),
     );

@@ -1,3 +1,4 @@
+import 'package:event_managment/datas/data_model.dart';
 import 'package:event_managment/providers/my_tickets_provider.dart';
 import 'package:event_managment/widgets/ticketlist_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,29 +13,24 @@ class HistoryScreen extends StatefulWidget {
 
 class _HistoryScreenState extends State<HistoryScreen> {
   
+
   @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<MyTicketsProvider>().loadbooking();
-    });
-  }
-
-   @override
   Widget build(BuildContext context) {
+    final myTicketsProviderWatch = context.watch<MyTicketsProvider>();
 
-final myTicketsProviderRead = context.read<MyTicketsProvider>();
-final myTicketsProviderWatch = context.watch<MyTicketsProvider>();
+    final List<BookingModel> history = myTicketsProviderWatch.history;
 
-      if(myTicketsProviderWatch.isloading == true){
-        Center(child: CircularProgressIndicator(),);
-      }
-
-      if(myTicketsProviderWatch.errorMessage != null){
-        Center(child: Text(myTicketsProviderWatch.errorMessage.toString()),);
-      }
-    return Scaffold(body: TicketlistWidget(enptyText: 'enptyText', showCancel: false, item: 
-    myTicketsProviderWatch.upcoming
-    ));
+   
+    return Scaffold(
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: TicketlistWidget(
+          enptyText: 'enptyText',
+          item: history,
+          errorMessage: myTicketsProviderWatch.errorMessage,
+          isloading: myTicketsProviderWatch.isloading,
+        ),
+      ),
+    );
   }
 }

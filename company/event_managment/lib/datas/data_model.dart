@@ -126,19 +126,19 @@ class BookingModel {
     required this.ticketType,
     required this.quantity,
     required this.totalPrice,
-     this.status,
+    this.status,
     required this.bookedAt,
   });
 
-  factory BookingModel.fromMap(Map<String, dynamic> m) {
+  factory BookingModel.fromMap(Map<String, dynamic> m, String id) {
     return BookingModel(
-      id: m['id'] ?? '',
+      id: id,
       userId: m['userId'] ?? '',
       eventId: m['eventId'] ?? '',
       eventTitle: m['eventTitle'] ?? '',
       eventDate: (m['eventDate'] as Timestamp).toDate(),
       ticketType: m['ticketType'] ?? '',
-      quantity: m['quantity'] ?? '1',
+      quantity: m['quantity'] ?? 1,
       totalPrice: (m['totalPrice'] ?? 0).toDouble(),
       status: m['status'] ?? 'confirmed',
       bookedAt: (m['bookedAt'] as Timestamp).toDate(),
@@ -151,12 +151,30 @@ class BookingModel {
       'userId': userId,
       'eventId': eventId,
       'eventTitle': eventTitle,
-      'eventDate': eventDate.toIso8601String(),
+      'eventDate': eventDate,
       'ticketType': ticketType,
       'quantity': quantity,
       'totalPrice': totalPrice,
       'status': status,
-      'bookedAt': bookedAt.toIso8601String(),
+      'bookedAt': bookedAt,
     };
+  }
+}
+
+class UserModel {
+  final String id;
+  final String email;
+
+  UserModel({required this.id, required this.email});
+
+  Map<String, dynamic> toMap() {
+    return {'id': id, 'email': email};
+  }
+
+  factory UserModel.fromMap(Map<String, dynamic> m) {
+    return UserModel(
+      id: m['id'] ?? '',
+      email: m['email'] ?? '',
+    );
   }
 }

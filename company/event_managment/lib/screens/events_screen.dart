@@ -1,9 +1,13 @@
 import 'package:event_managment/datas/data_model.dart';
 import 'package:event_managment/datas/dummy_data.dart';
+import 'package:event_managment/providers/theme_provider.dart';
 import 'package:event_managment/screens/event_details_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class EventsScreen extends StatefulWidget {
   const new({super.key});
@@ -29,24 +33,31 @@ class _EventsScreenState extends State<EventsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
         actions: [
           IconButton(
-            onPressed: () => FirebaseAuth.instance.signOut(),
+            onPressed: () {
+              context.read<ThemeProvider>().toggle();
+            },
+            icon: isDark ? Icon(Icons.light_mode) : Icon(Icons.dark_mode),
+          ),
+          IconButton(
+            onPressed: () {
+              FirebaseAuth.instance.signOut();
+              GoogleSignIn.instance.signOut();
+            },
             icon: Icon(Icons.logout),
           ),
         ],
 
-        backgroundColor: Colors.grey.withValues(alpha: 0.1),
+        backgroundColor: Colors.grey.withValues(alpha: 0.3),
         title: Text(
           'Exprore Events',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
-            fontSize: 30,
-          ),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30),
         ),
         centerTitle: true,
       ),

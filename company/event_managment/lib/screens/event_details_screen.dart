@@ -13,6 +13,8 @@ class EventDetailsScreen extends StatelessWidget {
     final datefmt = DateFormat('EEE, d MMM yyyy');
     final timefmt = DateFormat('h:mm a');
 
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     void navigatToBooking(){
       Navigator.push(context, MaterialPageRoute(builder: (_)=> BookingScreen(event: event)));
     }
@@ -84,7 +86,7 @@ class EventDetailsScreen extends StatelessWidget {
               ),
             ),
             Container(
-              color: Colors.blueGrey.withOpacity(0.1),
+              color:  Colors.blueGrey.withOpacity(0.1),
               padding: EdgeInsets.all(16),
               child: Column(
                 children: [
@@ -192,7 +194,7 @@ class EventDetailsScreen extends StatelessWidget {
                                   return Container(
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(16),
-                                      color: Colors.grey,
+                                      color: isDark ? Colors.black : Colors.grey,
                                     ),
                                     child: ListTile(
                                       onTap: () {
