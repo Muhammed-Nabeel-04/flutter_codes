@@ -109,15 +109,13 @@ class _BookingScreenState extends State<BookingScreen> {
                 ),
                 child: Row(
                   children: [
-                    SizedBox(
-                      width: 150,
-                      height: 150,
-                      child: ClipRRect(
-                        borderRadius: BorderRadiusGeometry.circular(16),
-                        child: Image.asset(
-                          widget.event.imageUrl,
-                          fit: BoxFit.cover,
-                        ),
+                    ClipRRect(
+                      borderRadius: BorderRadiusGeometry.circular(16),
+                      child: Image.asset(
+                        widget.event.imageUrl,
+                        width: 150,
+                    height: 150,
+                        fit: BoxFit.cover,
                       ),
                     ),
                     SizedBox(width: 20),
@@ -126,20 +124,25 @@ class _BookingScreenState extends State<BookingScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
-                            widget.event.title,
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 25,
+                          Flexible(
+                            child: Text(
+                              widget.event.title,
+                              maxLines: 2,
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 22,
+                              ),
                             ),
                           ),
                           Row(
                             children: [
                               Icon(Icons.location_on_outlined),
                               SizedBox(width: 10),
-                              Flexible(
+                              Expanded(
                                 child: Text(
                                   '${widget.event.city}, ${widget.event.location}',
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                             ],
@@ -312,8 +315,7 @@ class _BookingScreenState extends State<BookingScreen> {
         child: Padding(
           padding: EdgeInsetsGeometry.all(16),
           child: Row(
-            mainAxisAlignment: .spaceBetween,
-
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Column(
                 mainAxisAlignment: MainAxisAlignment.start,
