@@ -68,7 +68,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ElevatedButton(
                 onPressed: () async {
                   final String emailAddress = mailController.text.trim();
-                  final String password = passwordController.text;
+                  final String password = passwordController.text.trim();
                   try {
                    await AuthenticationRepository().login(
                       emailAddress: emailAddress,

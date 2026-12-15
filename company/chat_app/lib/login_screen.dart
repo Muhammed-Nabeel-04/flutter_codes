@@ -103,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     onPressed: () {
                       loginProviderRead.navigateToSignUp(context);
                     },
-                    child: Text('Sign Up'),
+                    child: Text('Sign Up',),
                   ),
                 ],
               ),

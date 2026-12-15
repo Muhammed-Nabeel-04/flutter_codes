@@ -27,7 +27,7 @@ class AttendanceDb {
       longitude REAL NOT NULL)
       '''),
     );
-  }
+  }                       
 
   Future<void> insert(DataModel m) async {
     final d = await db;
