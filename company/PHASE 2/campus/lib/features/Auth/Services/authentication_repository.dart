@@ -1,0 +1,121 @@
+import 'package:campus/data_model.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+
+class AuthenticationRepository {
+  Future<UserCredential> login({
+    required String emailAddress,
+    required String password,
+  }) async {
+    try {
+      final credential = await FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: emailAddress,
+        password: password,
+      );
+
+      return credential;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'user-not-found') {
+        throw ('No user found for that email.');
+      } else if (e.code == 'wrong-password') {
+        throw ('Wrong password provided for that user.');
+      } else if (e.code == 'invalid-credential') {
+        throw 'Invalid email or Password';
+      }
+
+      throw e.message ?? 'Sign in failed';
+    } catch (e) {
+      throw e.toString();
+    }
+  }
+
+  Future<UserCredential> signUp({
+    required String emailAddress,
+    required String password,
+    required String role,
+    required String userName,
+  }) async {
+    try {
+      final credential = await FirebaseAuth.instance
+          .createUserWithEmailAndPassword(
+            email: emailAddress,
+            password: password,
+          );
+
+      // ------------------------------------------------------ creating collection users
+      final uuid = credential.user!.uid;
+      await FirebaseFirestore.instance
+          .collection('users')
+          .doc(uuid)
+          .set(
+            UserModel(
+              id: uuid,
+              email: emailAddress,
+              role: role,
+              userName: userName,
+            ).toMap(),
+          );
+      // ------------------------------------------------------
+
+      return credential;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'weak-password') {
+        throw ('The password provided is too weak.');
+      } else if (e.code == 'email-already-in-use') {
+        throw ('The account already exists for that email.');
+      }
+
+      throw e.message ?? 'Sign up failed';
+    } catch (e) {
+      // print(e);
+      throw e.toString();
+    }
+  }
+
+  Future<UserCredential> signInWithGoogle(String role, String userName) async {
+    try {
+      final GoogleSignInAccount googleUser = await GoogleSignIn.instance
+          .authenticate();
+
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+
+      final googlecredential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
+      final UserCredential userCredential = await FirebaseAuth.instance
+          .signInWithCredential(googlecredential);
+
+      //------------------------------------------------ creating collection users
+      final User? user = userCredential.user;
+
+      if (user != null) {
+        final uuid = user.uid;
+        final emailAddress = user.email ?? googleUser.email;
+
+        await FirebaseFirestore.instance
+            .collection('users')
+            .doc(uuid)
+            .set(
+              UserModel(
+                id: uuid,
+                email: emailAddress,
+                role: role,
+                userName: userName,
+              ).toMap(),
+            );
+      }
+      //------------------------------------------------
+
+      // Once signed in, return the UserCredential
+      return await FirebaseAuth.instance.signInWithCredential(googlecredential);
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        throw 'Sign in cancelled';
+      }
+      throw 'Google sign in failed';
+    } on FirebaseException catch (e) {
+      throw e.message ?? 'Google sign in failed';
+    }
+  }
+}

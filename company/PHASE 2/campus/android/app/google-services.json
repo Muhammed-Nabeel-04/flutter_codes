@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "281833956139",
+    "project_id": "campus-d2eaf",
+    "storage_bucket": "campus-d2eaf.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:281833956139:android:0d6cc39b844a8640545b6e",
+        "android_client_info": {
+          "package_name": "com.nabeel.campus"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "281833956139-3bboo62j82oovfakk4scfq2nrauaq4h0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBmbrLLG1Idi9yZc7h00lWZzNvOClgHgwA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "281833956139-3bboo62j82oovfakk4scfq2nrauaq4h0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "281833956139-76m7kd60b4t36dv9gkks730scc4aqhpo.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.nabeel.campus"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
