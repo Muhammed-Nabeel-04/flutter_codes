@@ -1,3 +1,5 @@
+import 'package:campus/features/Auth/Validation/auth_validation.dart';
+import 'package:campus/features/Auth/Widget/textformfield.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -14,10 +16,16 @@ class _SignupScreenState extends State<SignupScreen> {
   TextEditingController usernameController = TextEditingController();
 
   final _form = GlobalKey<FormState>();
+  
 
   @override
   Widget build(BuildContext context) {
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
+       backgroundColor: isDark
+          ? Colors.black
+          : const Color.fromARGB(255, 239, 250, 254),
       body: Padding(
         padding: EdgeInsetsGeometry.all(16),
         child: Form(
@@ -26,100 +34,61 @@ class _SignupScreenState extends State<SignupScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              Image.asset(
+                    'assets/logo/school_logo.png',
+                    height: 220,
+                    width: 220,
+                    color: Colors.blue,
+                  ),
+                  Text(
+                    'Campus',
+                    style: TextStyle(color: Colors.blue, fontSize: 40),
+                  ),
+                  SizedBox(height: 20),
               Text(
                 'Create Account',
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 40),
               ),
-              SizedBox(height: 50),
+              SizedBox(height: 30),
 
-              TextFormField(
+              TextformfieldWidget(
                 controller: emailController,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  label: Text('Email'),
-                  hint: Text('Enter Email'),
-                ),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Enter Email';
-                  }
-                  final reg = RegExp(
-                    r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
-                  );
-                  if (!reg.hasMatch(value.trim())) {
-                    return 'Enter valid email';
-                  }
-                  return null;
-                },
+                label: 'Email',
+                hint: 'Enter Email',
+                validator: (value) => AuthValidation().emailValidation(value),
               ),
+
               SizedBox(height: 20),
 
-              TextFormField(
+              TextformfieldWidget(
                 controller: passwordController,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  label: Text('Password'),
-                  hint: Text('Enter Password'),
-                ),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Enter Password';
-                  }
-                  if (value.trim().length < 6) {
-                    return 'must be above 6';
-                  }
-                  return null;
-                },
+                label: 'Password',
+                hint: 'Enter Password',
+                validator: (value) =>
+                    AuthValidation().passwValidationSignUp(value),
               ),
+
               SizedBox(height: 20),
 
-              TextFormField(
+              TextformfieldWidget(
                 controller: confirmPasswordController,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  label: Text('Password'),
-                  hint: Text('Confirm Password'),
+                label: 'Password',
+                hint: 'Confirm Password',
+                validator: (value) => AuthValidation().confirmPasswValidation(
+                  value,
+                  passwordController.text.trim(),
                 ),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Confirm Password';
-                  }
-                  if (value.trim().length < 6) {
-                    return 'must be above 6 digits';
-                  }
-                  if (value.trim() != passwordController.text.trim()) {
-                    return 'password do not match';
-                  }
-                  return null;
-                },
               ),
+
               SizedBox(height: 20),
 
-              TextFormField(
+              TextformfieldWidget(
                 controller: usernameController,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  label: Text('Username'),
-                  hint: Text('Enter Username'),
-                ),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Enter Username';
-                  }
-                  if (value.trim().length < 6) {
-                    return 'must be above 6';
-                  }
-                  return null;
-                },
+                label: 'Username',
+                hint: 'Enter Username',
+                validator: (value) => AuthValidation().userName(value),
               ),
+
               SizedBox(height: 20),
 
               Row(
@@ -135,7 +104,9 @@ class _SignupScreenState extends State<SignupScreen> {
                 ],
               ),
 
-              ElevatedButton(onPressed: () {}, child: Text('Sign Up')),
+              ElevatedButton(onPressed: () {
+                if(!_form.currentState!.validate()) return;
+              }, child: Text('Sign Up')),
             ],
           ),
         ),
