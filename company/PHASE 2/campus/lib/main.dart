@@ -1,15 +1,17 @@
 import 'package:campus/Core/Theme/theme.dart';
 import 'package:campus/Core/Theme/theme_provider.dart';
 import 'package:campus/features/Auth/Providers/authentication_provider.dart';
+import 'package:campus/features/Auth/Services/auth_gate.dart';
 import 'package:campus/features/Auth/Services/firebase_options.dart';
-import 'package:campus/features/Auth/Screens/login_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+ WidgetsFlutterBinding.ensureInitialized();
+
+ 
   await GoogleSignIn.instance.initialize();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(
@@ -35,7 +37,7 @@ class MainApp extends StatelessWidget {
       theme: AppTheme().lightTheme,
       darkTheme: AppTheme().darkTheme,
 
-      home: LoginScreen(),
+      home: AuthGate(),
     );
   }
 }

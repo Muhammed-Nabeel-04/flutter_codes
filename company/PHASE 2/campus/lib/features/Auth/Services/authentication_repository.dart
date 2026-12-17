@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:campus/data_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -73,7 +75,7 @@ class AuthenticationRepository {
     }
   }
 
-  Future<UserCredential> signInWithGoogle(String role, String userName) async {
+  Future<UserCredential> signInWithGoogle(String role) async {
     try {
       final GoogleSignInAccount googleUser = await GoogleSignIn.instance
           .authenticate();
@@ -91,24 +93,34 @@ class AuthenticationRepository {
 
       if (user != null) {
         final uuid = user.uid;
-        final emailAddress = user.email ?? googleUser.email;
-
-        await FirebaseFirestore.instance
+        final userDoc = await FirebaseFirestore.instance
             .collection('users')
             .doc(uuid)
-            .set(
-              UserModel(
-                id: uuid,
-                email: emailAddress,
-                role: role,
-                userName: userName,
-              ).toMap(),
-            );
+            .get();
+        // final docSnapshot = await userDoc.get();
+
+        if (!userDoc.exists) {
+          final emailAddress = user.email ?? googleUser.email;
+
+          await FirebaseFirestore.instance
+              .collection('users')
+              .doc(uuid)
+              .set(
+                UserModel(
+                  id: uuid,
+                  email: emailAddress,
+                  role: role,
+                  userName: userCredential.user!.displayName!,
+                ).toMap(),
+              );
+        }
       }
       //------------------------------------------------
 
       // Once signed in, return the UserCredential
-      return await FirebaseAuth.instance.signInWithCredential(googlecredential);
+      // return await FirebaseAuth.instance.signInWithCredential(googlecredential);
+      return userCredential;
+
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) {
         throw 'Sign in cancelled';
@@ -116,6 +128,34 @@ class AuthenticationRepository {
       throw 'Google sign in failed';
     } on FirebaseException catch (e) {
       throw e.message ?? 'Google sign in failed';
+    }
+  }
+
+
+  Future<void> signOut() async {
+    try{await GoogleSignIn.instance.signOut();
+    await FirebaseAuth.instance.signOut();}
+    on GoogleSignInException catch (e){
+      throw 'Google signout failed ${e.description}';
+    }
+    on FirebaseAuthException catch (e){
+      throw e.message ?? 'Firebase signout failed';
+    }
+    catch (e){
+      throw 'Sign out failed $e';
+    }
+
+  }
+
+
+
+
+  Future<void> resetPassword(String email) async {
+    try {
+      await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
+    } on FirebaseAuthException catch (e) {
+      log(e.toString());
+      rethrow;
     }
   }
 }

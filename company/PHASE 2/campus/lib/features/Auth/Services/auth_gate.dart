@@ -27,7 +27,7 @@ class _AuthGateState extends State<AuthGate> {
         final user = authSnap.data;
         if (user == null) return LoginScreen();
 
-        // return HomeScreen();
+        // return HomeScreen(role: 'student',);
 
         return StreamBuilder<DocumentSnapshot<Map<String, dynamic>>>(
           stream: FirebaseFirestore.instance
@@ -40,10 +40,10 @@ class _AuthGateState extends State<AuthGate> {
             }
             final useWho = UserModel.fromMap(snapShot.data!);
             if (useWho.role == 'student') {
-              HomeScreen(role: 'student');
+              return HomeScreen(role: 'student');
             }
             if (useWho.role == 'parent') {
-              HomeScreen(role: 'parent');
+             return HomeScreen(role: 'parent');
             }
             return HomeScreen(role: 'teacher');
           },

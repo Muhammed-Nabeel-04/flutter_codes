@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "281833956139-f8gbr8nlrr1rupna1vfc3vjdbhp0in3d.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nabeel.campus",
+            "certificate_hash": "7a31a77a76f227c734a0bfdf781b41db1038b20e"
+          }
+        },
+        {
           "client_id": "281833956139-3bboo62j82oovfakk4scfq2nrauaq4h0.apps.googleusercontent.com",
           "client_type": 3
         }

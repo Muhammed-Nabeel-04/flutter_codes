@@ -20,8 +20,21 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_native_splash: ^2.4.8
 
 flutter:
   uses-material-design: true
   assets:
     - assets/logo/
+
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/logo/splash_screen_logo.png
+
+  # Required for Android 12 and above
+  android_12:
+    color: "#FFFFFF"
+    image: assets/logo/splash_screen_logo.png
+    
+
+# dart run flutter_native_splash:create

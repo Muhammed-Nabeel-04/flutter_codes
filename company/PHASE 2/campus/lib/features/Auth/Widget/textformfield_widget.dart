@@ -1,24 +1,44 @@
+
 import 'package:material_ui/material_ui.dart';
 
-class TextformfieldWidget extends StatelessWidget {
+class TextformfieldWidget extends StatefulWidget {
   final TextEditingController controller;
   final String label;
   final String hint;
   final String? Function(String? value)? validator;
+  final bool sufixIcon;
+   bool show;
 
-  const new({
+   new({
     super.key,
     required this.controller,
     this.validator,
     required this.label,
     required this.hint,
+    this.sufixIcon = false,
+    this.show = true,
   });
 
   @override
+  State<TextformfieldWidget> createState() => _TextformfieldWidgetState();
+}
+
+class _TextformfieldWidgetState extends State<TextformfieldWidget> {
+  @override
   Widget build(BuildContext context) {
     return TextFormField(
-      controller: controller,
+      controller: widget.controller,
+      obscureText: !widget.show,
+      obscuringCharacter: '*',
       decoration: InputDecoration(
+        
+        suffixIcon: widget.sufixIcon ? IconButton(onPressed: (){
+          setState(() {
+            widget.show = !widget.show;
+          });
+        }, icon: widget.show ? Icon(Icons.visibility) : Icon(Icons.visibility_off)) : null,
+            
+            
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
           borderSide: BorderSide(color: Colors.blue),
@@ -33,10 +53,11 @@ class TextformfieldWidget extends StatelessWidget {
         ),
         filled: true,
         fillColor: Colors.white,
-        label: Text(label),
-        hint: Text(hint),
+        label: Text(widget.label),
+        hint: Text(widget.hint),
       ),
-      validator: validator,
+      validator: widget.validator,
     );
   }
 }
+
