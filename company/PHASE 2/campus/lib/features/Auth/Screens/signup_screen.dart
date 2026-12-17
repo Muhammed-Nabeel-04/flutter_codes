@@ -83,7 +83,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       validator: (value) =>
                           AuthValidation().passwValidationSignUp(value),
                       sufixIcon: true,
-                      show: false,
+                      show: authenticationProviderWatch.show,
                     ),
 
                     SizedBox(height: 20),
@@ -100,7 +100,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                 .trim(),
                           ),
                       sufixIcon: true,
-                      show: false,
+                      show: authenticationProviderWatch.show,
                     ),
 
                     SizedBox(height: 20),
@@ -153,38 +153,54 @@ class _SignupScreenState extends State<SignupScreen> {
                     SizedBox(height: 20),
 
                     AuthButtonWidget(
-                      text: 'Sign Up',
-                      onPressed: () {
+                      text: authenticationProviderWatch.loginIsloading
+                          ? null
+                          : 'Sign Up',
+                      onPressed: () async {
                         if (!_form.currentState!.validate()) return;
-                        authenticationProviderRead.signUp(
+                        await authenticationProviderRead.signUp(
                           context,
-                          authenticationProviderWatch.emailController.text
+                          authenticationProviderRead.emailController.text
                               .trim(),
-                          authenticationProviderWatch.passwordController.text
+                          authenticationProviderRead.passwordController.text
                               .trim(),
-                          authenticationProviderWatch
+                          authenticationProviderRead
                               .confirmPasswordController
                               .text
                               .trim(),
-                          authenticationProviderWatch.usernameController.text
+                          authenticationProviderRead.usernameController.text
                               .trim(),
-                          authenticationProviderWatch.groupValue,
+                          authenticationProviderRead.groupValue,
                         );
-                        // authenticationProviderRead.clearControler();
+                        authenticationProviderRead.clearControler();
                       },
                     ),
 
-                    SizedBox(height: 10),
-                    Divider(),
-                    SizedBox(height: 10),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.3,
+                         child: Divider(height: 40,)),
+                        Text('   Or   '),
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width * 0.3,
+                         child: Divider(height: 40,)),
+                      ],
+                    ),
 
                     OauthWidget(
-                      image: 'Google_logo.png',
+                      image: authenticationProviderWatch.googleIsloading
+                          ? null
+                          : 'Google_logo.png',
                       text: 'Google',
-                      onPressed: () => authenticationProviderRead.googleLogin(
-                        context,
-                        authenticationProviderRead.groupValue,
-                      ),
+                      onPressed: () async {
+                        await authenticationProviderRead.googleLogin(
+                          context,
+                          authenticationProviderRead.groupValue,
+                        );
+                        authenticationProviderRead.clearControler();
+                      },
                     ),
                     SizedBox(height: 10),
                     OauthWidget(image: 'Apple_logo.png', text: 'Apple'),

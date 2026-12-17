@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class AuthButtonWidget extends StatelessWidget {
-  final String text;
+  final String? text;
   final VoidCallback onPressed;
 
   const new({super.key,
@@ -18,9 +18,9 @@ class AuthButtonWidget extends StatelessWidget {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.blue,
                       ),
-                      onPressed:onPressed,
-                      child: Text(
-                        text,
+                      onPressed: text == null ? null : onPressed,
+                      child: text == null ? CircularProgressIndicator() : Text(
+                        text!,
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 25,

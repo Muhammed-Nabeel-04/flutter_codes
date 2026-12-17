@@ -10,10 +10,12 @@ class AuthenticationProvider extends ChangeNotifier {
   TextEditingController usernameController = TextEditingController();
   TextEditingController forgetPasswController = TextEditingController();
   String groupValue = 'student';
+  bool show = false;
 
-  // void clearText(){
-
-  // }
+  void chnageEye() {
+    show = !show;
+    notifyListeners();
+  }
 
   @override
   void dispose() {
@@ -39,7 +41,9 @@ class AuthenticationProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool isloading = false;
+  bool loginIsloading = false;
+  bool googleIsloading = false;
+
   String? errorMessage;
 
   Future<void> signUp(
@@ -50,7 +54,7 @@ class AuthenticationProvider extends ChangeNotifier {
     String username,
     String role,
   ) async {
-    isloading = true;
+    loginIsloading = true;
     notifyListeners();
 
     try {
@@ -60,12 +64,12 @@ class AuthenticationProvider extends ChangeNotifier {
         role: role,
         userName: username,
       );
-      if (context.mounted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (_) => AuthGate()),
-        );
-      }
+      // if (context.mounted) {
+      //   Navigator.pushReplacement(
+      //     context,
+      //     MaterialPageRoute(builder: (_) => AuthGate()),
+      //   );
+      // }
     } catch (e) {
       errorMessage = e.toString();
       if (context.mounted) {
@@ -73,7 +77,8 @@ class AuthenticationProvider extends ChangeNotifier {
             .showSnackBar(SnackBar(content: Text('Cannot signUp')));
       }
     } finally {
-      isloading = false;
+      loginIsloading = false;
+      notifyListeners();
     }
   }
 
@@ -84,22 +89,28 @@ class AuthenticationProvider extends ChangeNotifier {
     String password,
   ) async {
     try {
+      loginIsloading = true;
+      notifyListeners();
+
       await AuthenticationRepository().login(
         emailAddress: email,
         password: password,
       );
 
-      if (!context.mounted) return;
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => AuthGate()),
-      );
+      // if (!context.mounted) return;
+      // Navigator.pushReplacement(
+      //   context,
+      //   MaterialPageRoute(builder: (_) => AuthGate()),
+      // );
     } catch (e) {
       errorMessage = e.toString();
       if (context.mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text('Cannot Login')));
       }
+    } finally {
+      loginIsloading = false;
+      notifyListeners();
     }
   }
 
@@ -126,16 +137,18 @@ class AuthenticationProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> googleLogin(BuildContext context, String role)async {
+  Future<void> googleLogin(BuildContext context, String role) async {
     try {
-    //  final user = 
-     await AuthenticationRepository().signInWithGoogle(role);
+      googleIsloading = true;
+      notifyListeners();
+      //  final user =
+      await AuthenticationRepository().signInWithGoogle(role);
       // if(user == null) return;
 
       if (!context.mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text('Login Success')));
-          Navigator.push(context, MaterialPageRoute(builder: (_)=> AuthGate()));
+      Navigator.push(context, MaterialPageRoute(builder: (_) => AuthGate()));
     } catch (e) {
       errorMessage = e.toString();
       notifyListeners();
@@ -143,15 +156,18 @@ class AuthenticationProvider extends ChangeNotifier {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text('Login Failes ${e.toString()}')));
+    } finally {
+      googleIsloading = false;
     }
   }
 
-  Future<void> signOutProvider(BuildContext context) async{
+  Future<void> signOutProvider(BuildContext context) async {
     try {
       await AuthenticationRepository().signOut();
     } on Exception catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Error $e")));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("Error $e")));
     }
   }
 }

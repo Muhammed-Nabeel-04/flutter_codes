@@ -63,11 +63,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     SizedBox(height: 20),
                     Text(
                       'Welcome Back!',
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 40),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 40,
+                      ),
                     ),
                     Text('Sign in to continue your journey with Campus'),
                     SizedBox(height: 50),
-        
+
                     TextformfieldWidget(
                       controller: authenticationProviderWatch.emailController,
                       label: 'Eg:- name@gmail.com',
@@ -76,11 +79,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       validator: (value) =>
                           AuthValidation().emailValidation(value),
                     ),
-        
+
                     SizedBox(height: 20),
-        
+
                     TextformfieldWidget(
-                      controller: authenticationProviderWatch.passwordController,
+                      controller:
+                          authenticationProviderWatch.passwordController,
                       label: 'Password',
                       hint: 'Enter Password',
                       validator: (value) =>
@@ -88,9 +92,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       sufixIcon: true,
                       show: false,
                     ),
-        
+
                     SizedBox(height: 4),
-        
+
                     Row(
                       children: [
                         // Checkbox(value: rememberMe, onChanged: (value){
@@ -99,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         //    });
                         // })
                         Spacer(),
-        
+
                         TextButton(
                           onPressed: () {
                             Navigator.push(
@@ -113,39 +117,43 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ],
                     ),
-        
+
                     SizedBox(height: 10),
-        
+
                     AuthButtonWidget(
-                      text: 'Login',
-                      onPressed: () {
+                      text: authenticationProviderWatch.loginIsloading ? null : 'Login',
+                      onPressed: () async {
                         if (!_form.currentState!.validate()) return;
-                        context.read<AuthenticationProvider>().login(
+                        await authenticationProviderRead.login(
                           context,
-                          authenticationProviderRead.emailController.text.trim(),
+                          authenticationProviderRead.emailController.text
+                              .trim(),
                           authenticationProviderRead.passwordController.text
                               .trim(),
                         );
-                        // authenticationProviderRead.clearControler();
+                        authenticationProviderRead.clearControler();
                       },
                     ),
-        
+
                     SizedBox(height: 10),
                     Divider(),
                     SizedBox(height: 10),
-        
+
                     OauthWidget(
-                        image: 'Google_logo.png',
-                        text: 'Google',
-                        onPressed: () => authenticationProviderRead.googleLogin(
+                      image: authenticationProviderWatch.googleIsloading ? null : 'Google_logo.png',
+                      text: 'Google',
+                      onPressed: () {
+                        authenticationProviderRead.googleLogin(
                           context,
-                          authenticationProviderRead.groupValue
-                        )
-                      ),
+                          authenticationProviderRead.groupValue,
+                        );
+                        authenticationProviderRead.clearControler();
+                      },
+                    ),
                     SizedBox(height: 10),
                     OauthWidget(image: 'Apple_logo.png', text: 'Apple'),
                     SizedBox(height: 10),
-        
+
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

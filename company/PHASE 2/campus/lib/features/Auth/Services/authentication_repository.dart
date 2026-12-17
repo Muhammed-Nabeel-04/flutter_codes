@@ -15,6 +15,7 @@ class AuthenticationRepository {
         email: emailAddress,
         password: password,
       );
+     
 
       return credential;
     } on FirebaseAuthException catch (e) {

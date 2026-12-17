@@ -1,11 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
 class OauthWidget extends StatelessWidget {
-  final String image;
+  final String? image;
   final String text;
   final void Function()? onPressed;
   // final VoidCallback on
-  const new({super.key, required this.image, required this.text, this.onPressed, });
+  const new({
+    super.key,
+    required this.image,
+    required this.text,
+    this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -18,11 +23,14 @@ class OauthWidget extends StatelessWidget {
       height: 50,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(backgroundColor: Colors.white),
-        onPressed: onPressed,
+        onPressed: image == null ? null : onPressed,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset('assets/logo/$image', width: 25, height: 25),
+            image == null
+                ? CircularProgressIndicator()
+                : Image.asset('assets/logo/$image', width: 25, height: 25),
+
             SizedBox(width: 10),
             Text(
               'Login with $text',

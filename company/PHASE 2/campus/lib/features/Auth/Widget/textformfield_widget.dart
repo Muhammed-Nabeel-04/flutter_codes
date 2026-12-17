@@ -1,5 +1,6 @@
-
+import 'package:campus/features/Auth/Providers/authentication_provider.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class TextformfieldWidget extends StatefulWidget {
   final TextEditingController controller;
@@ -7,9 +8,9 @@ class TextformfieldWidget extends StatefulWidget {
   final String hint;
   final String? Function(String? value)? validator;
   final bool sufixIcon;
-   bool show;
+  bool show;
 
-   new({
+  new({
     super.key,
     required this.controller,
     this.validator,
@@ -31,27 +32,34 @@ class _TextformfieldWidgetState extends State<TextformfieldWidget> {
       obscureText: !widget.show,
       obscuringCharacter: '*',
       decoration: InputDecoration(
-        
-        suffixIcon: widget.sufixIcon ? IconButton(onPressed: (){
-          setState(() {
-            widget.show = !widget.show;
-          });
-        }, icon: widget.show ? Icon(Icons.visibility) : Icon(Icons.visibility_off)) : null,
-            
-            
+        suffixIcon: widget.sufixIcon
+            ? IconButton(
+                onPressed: () {
+                  setState(() {
+                    widget.show = !widget.show;
+                    context.read<AuthenticationProvider>().chnageEye();
+                  });
+                },
+                icon: widget.show
+                    ? Icon(Icons.visibility)
+                    : Icon(Icons.visibility_off),
+              )
+            : null,
+
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: BorderSide(color: Colors.blue),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: BorderSide(color: Colors.blue),
-        ),
+          borderRadius: BorderRadius.circular(30.0),
+          borderSide: BorderSide.none,
+        ), // enabledBorder: OutlineInputBorder(
+        //   borderRadius: BorderRadius.circular(30),
+        //   borderSide: BorderSide(color: Colors.black),
+        // ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(30),
           borderSide: BorderSide(color: Colors.blue, width: 2.2),
         ),
         filled: true,
+        //enabled: false,
+
         fillColor: Colors.white,
         label: Text(widget.label),
         hint: Text(widget.hint),
@@ -60,4 +68,3 @@ class _TextformfieldWidgetState extends State<TextformfieldWidget> {
     );
   }
 }
-
