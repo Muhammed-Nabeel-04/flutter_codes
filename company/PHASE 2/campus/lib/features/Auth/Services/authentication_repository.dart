@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:campus/data_model.dart';
+import 'package:campus/Core/Theme/data_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -15,7 +15,6 @@ class AuthenticationRepository {
         email: emailAddress,
         password: password,
       );
-     
 
       return credential;
     } on FirebaseAuthException catch (e) {
@@ -121,7 +120,6 @@ class AuthenticationRepository {
       // Once signed in, return the UserCredential
       // return await FirebaseAuth.instance.signInWithCredential(googlecredential);
       return userCredential;
-
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) {
         throw 'Sign in cancelled';
@@ -132,24 +130,18 @@ class AuthenticationRepository {
     }
   }
 
-
   Future<void> signOut() async {
-    try{await GoogleSignIn.instance.signOut();
-    await FirebaseAuth.instance.signOut();}
-    on GoogleSignInException catch (e){
+    try {
+      await GoogleSignIn.instance.signOut();
+      await FirebaseAuth.instance.signOut();
+    } on GoogleSignInException catch (e) {
       throw 'Google signout failed ${e.description}';
-    }
-    on FirebaseAuthException catch (e){
+    } on FirebaseAuthException catch (e) {
       throw e.message ?? 'Firebase signout failed';
-    }
-    catch (e){
+    } catch (e) {
       throw 'Sign out failed $e';
     }
-
   }
-
-
-
 
   Future<void> resetPassword(String email) async {
     try {

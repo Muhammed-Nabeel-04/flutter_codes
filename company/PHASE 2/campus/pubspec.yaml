@@ -24,6 +24,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  fonts:
+    - family: titleFont
+      fonts:
+        - asset: assets/fonts/Quantico-Regular.ttf
   assets:
     - assets/logo/
 
@@ -31,10 +35,19 @@ flutter_native_splash:
   color: "#FFFFFF"
   image: assets/logo/splash_screen_logo.png
 
+  color_dark: "#121212"
+  image_dark: assets/logo/splash_screen_logo.png
+
+
+
   # Required for Android 12 and above
   android_12:
     color: "#FFFFFF"
     image: assets/logo/splash_screen_logo.png
-    
+    icon_background_color: "#FFFFFF"
+    color_dark: "#121212"
+    image_dark: assets/logo/splash_screen_logo.png
+    icon_background_color_dark: "#121212"
+
 
 # dart run flutter_native_splash:create

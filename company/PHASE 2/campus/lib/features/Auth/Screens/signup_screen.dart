@@ -1,6 +1,8 @@
 import 'package:campus/features/Auth/Providers/authentication_provider.dart';
 import 'package:campus/features/Auth/Validation/auth_validation.dart';
 import 'package:campus/features/Auth/Widget/auth_button_widget.dart';
+import 'package:campus/features/Auth/Widget/constome_divider_widget.dart';
+import 'package:campus/features/Auth/Widget/costome_tiltle_widget.dart';
 import 'package:campus/features/Auth/Widget/o_auth_widget.dart';
 import 'package:campus/features/Auth/Widget/textformfield_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,14 +30,14 @@ class _SignupScreenState extends State<SignupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    // final isDark = Theme.of(context).brightness == Brightness.dark;
     final authenticationProviderWatch = context.watch<AuthenticationProvider>();
     final authenticationProviderRead = context.read<AuthenticationProvider>();
 
     return Scaffold(
-      backgroundColor: isDark
-          ? Colors.black
-          : const Color.fromARGB(255, 239, 250, 254),
+      // backgroundColor: isDark
+      //     ? Colors.black
+      //     : const Color.fromARGB(255, 238, 238, 238),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -48,27 +50,27 @@ class _SignupScreenState extends State<SignupScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     // SizedBox(height: 20,),
-                    Image.asset(
-                      'assets/logo/school_logo.png',
-                      height: 100,
-                      width: 100,
-                      color: Colors.blue,
-                    ),
-                    Text(
-                      'Campus',
-                      style: TextStyle(color: Colors.blue, fontSize: 30),
-                    ),
-                    SizedBox(height: 10),
-                    // Text(
-                    //   'Create Account',
-                    //   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30),
+                    // Image.asset(
+                    //   'assets/logo/school_logo.png',
+                    //   height: 100,
+                    //   width: 100,
+                    //   color: Colors.blue,
                     // ),
-                    SizedBox(height: 20),
+                    // Text(
+                    //   'Campus',
+                    //   style: TextStyle(color: Colors.blue, fontSize: 30),
+                    // ),
+                    // SizedBox(height: 20),
+                    CostomeTiltleWidget(
+                      title: 'Create Account',
+                      subTitle: 'Sign up to start your journey with Campus',
+                    ), // tiltle 'Welcome'
+                    SizedBox(height: 40),
 
                     TextformfieldWidget(
                       controller: authenticationProviderWatch.emailController,
-                      label: 'Eg:- name@gmail.com',
-                      hint: 'Enter Email',
+                      label: 'Email',
+                      hint: 'name@gmail.com',
                       validator: (value) =>
                           AuthValidation().emailValidation(value),
                     ),
@@ -91,8 +93,8 @@ class _SignupScreenState extends State<SignupScreen> {
                     TextformfieldWidget(
                       controller:
                           authenticationProviderWatch.confirmPasswordController,
-                      label: 'Confirm Password',
-                      hint: 'Password',
+                      label: 'Password',
+                      hint: 'Confirm Password',
                       validator: (value) =>
                           AuthValidation().confirmPasswValidation(
                             value,
@@ -112,6 +114,8 @@ class _SignupScreenState extends State<SignupScreen> {
                       hint: 'Enter Username',
                       validator: (value) => AuthValidation().userName(value),
                     ),
+                                        SizedBox(height: 20),
+
 
                     RadioGroup(
                       groupValue: authenticationProviderWatch.groupValue,
@@ -119,7 +123,7 @@ class _SignupScreenState extends State<SignupScreen> {
                         authenticationProviderRead.roleTile(value);
                       },
                       child: SizedBox(
-                        height: 100,
+                        height: 60,
                         child: Column(
                           children: [
                             Row(
@@ -137,13 +141,6 @@ class _SignupScreenState extends State<SignupScreen> {
                                   ),
                                 ),
                               ],
-                            ),
-
-                            Expanded(
-                              child: RadioListTile(
-                                value: 'teacher',
-                                title: Text('Teacher'),
-                              ),
                             ),
                           ],
                         ),
@@ -176,19 +173,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       },
                     ),
 
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.3,
-                         child: Divider(height: 40,)),
-                        Text('   Or   '),
-                        SizedBox(
-                          width: MediaQuery.of(context).size.width * 0.3,
-                         child: Divider(height: 40,)),
-                      ],
-                    ),
-
+                    ConstomeDividerWidget(), // divider ------------- Or ----------------
                     OauthWidget(
                       image: authenticationProviderWatch.googleIsloading
                           ? null
@@ -202,17 +187,18 @@ class _SignupScreenState extends State<SignupScreen> {
                         authenticationProviderRead.clearControler();
                       },
                     ),
-                    SizedBox(height: 10),
-                    OauthWidget(image: 'Apple_logo.png', text: 'Apple'),
+                    // SizedBox(height: 10),
+                    // OauthWidget(image: 'Apple_logo.png', text: 'Apple'),
 
-                    SizedBox(height: 10),
+                    SizedBox(height: 20),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text('Already have Account?'),
                         TextButton(
                           onPressed: () {
-                            Navigator.pop(context);
+                            // Navigator.pop(context);
+                            authenticationProviderRead.authPageNow();
                             authenticationProviderRead.clearControler();
                           },
                           child: Text('Login'),

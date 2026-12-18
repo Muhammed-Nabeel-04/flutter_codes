@@ -16,14 +16,15 @@ class AuthButtonWidget extends StatelessWidget {
                     height: 50,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
+                        elevation: 0,
+                        backgroundColor: Theme.of(context).colorScheme.secondary,
                       ),
                       onPressed: text == null ? null : onPressed,
                       child: text == null ? CircularProgressIndicator() : Text(
                         text!,
                         style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 25,
+                          // fontWeight: FontWeight.bold,
+                          fontSize: 18,
                           color: Colors.white,
                         ),
                       ),

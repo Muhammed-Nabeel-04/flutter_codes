@@ -1,3 +1,5 @@
+import 'package:campus/features/Auth/Screens/login_screen.dart';
+import 'package:campus/features/Auth/Screens/signup_screen.dart';
 import 'package:campus/features/Auth/Services/auth_gate.dart';
 import 'package:campus/features/Auth/Services/authentication_repository.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -33,6 +35,7 @@ class AuthenticationProvider extends ChangeNotifier {
     confirmPasswordController.clear();
     usernameController.clear();
     forgetPasswController.clear();
+    show = false;
     notifyListeners();
   }
 
@@ -43,6 +46,8 @@ class AuthenticationProvider extends ChangeNotifier {
 
   bool loginIsloading = false;
   bool googleIsloading = false;
+  bool forgetPassloading = false;
+
 
   String? errorMessage;
 
@@ -78,6 +83,7 @@ class AuthenticationProvider extends ChangeNotifier {
       }
     } finally {
       loginIsloading = false;
+      show = false;
       notifyListeners();
     }
   }
@@ -110,12 +116,16 @@ class AuthenticationProvider extends ChangeNotifier {
       }
     } finally {
       loginIsloading = false;
+      show = false;
       notifyListeners();
     }
   }
 
   Future<void> forgetPassword(BuildContext context) async {
     try {
+      forgetPassloading = true;
+      notifyListeners();
+
       await AuthenticationRepository().resetPassword(
         forgetPasswController.text.trim(),
       );
@@ -134,6 +144,10 @@ class AuthenticationProvider extends ChangeNotifier {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text('Cannot submit')));
+    }
+    finally{
+      forgetPassloading = false;
+      notifyListeners();
     }
   }
 
@@ -169,5 +183,13 @@ class AuthenticationProvider extends ChangeNotifier {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text("Error $e")));
     }
+  }
+
+  // this function switch between the login page and signup page
+  int numOfPages = 0;
+  final List<dynamic> authPages = [LoginScreen(), SignupScreen()];
+  void authPageNow() {
+    numOfPages == 0 ? numOfPages = 1 : numOfPages = 0;
+    notifyListeners();
   }
 }

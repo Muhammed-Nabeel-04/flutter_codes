@@ -27,44 +27,53 @@ class TextformfieldWidget extends StatefulWidget {
 class _TextformfieldWidgetState extends State<TextformfieldWidget> {
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      controller: widget.controller,
-      obscureText: !widget.show,
-      obscuringCharacter: '*',
-      decoration: InputDecoration(
-        suffixIcon: widget.sufixIcon
-            ? IconButton(
-                onPressed: () {
-                  setState(() {
-                    widget.show = !widget.show;
-                    context.read<AuthenticationProvider>().chnageEye();
-                  });
-                },
-                icon: widget.show
-                    ? Icon(Icons.visibility)
-                    : Icon(Icons.visibility_off),
-              )
-            : null,
-
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30.0),
-          borderSide: BorderSide.none,
-        ), // enabledBorder: OutlineInputBorder(
-        //   borderRadius: BorderRadius.circular(30),
-        //   borderSide: BorderSide(color: Colors.black),
-        // ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: BorderSide(color: Colors.blue, width: 2.2),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(widget.label),
+        SizedBox(height: 6),
+        TextFormField(
+          controller: widget.controller,
+          obscureText: !widget.show,
+          obscuringCharacter: '*',
+          autovalidateMode: AutovalidateMode.onUserInteractionIfError,
+          decoration: InputDecoration(
+            suffixIcon: widget.sufixIcon
+                ? IconButton(
+                    onPressed: () {
+                      setState(() {
+                        widget.show = !widget.show;
+                        context.read<AuthenticationProvider>().chnageEye();
+                      });
+                    },
+                    icon: widget.show
+                        ? Icon(Icons.visibility)
+                        : Icon(Icons.visibility_off),
+                  )
+                : null,
+        
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(30.0),
+              borderSide: BorderSide.none,
+            ), 
+            // enabledBorder: OutlineInputBorder(
+            //   borderRadius: BorderRadius.circular(30),
+            //   borderSide: BorderSide(color: Colors.black),
+            // ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(30),
+              borderSide: BorderSide(color: Colors.blue.shade300, width: 0.2),
+            ),
+            filled: true,
+            //enabled: false,
+        
+            // fillColor: Colors.white,
+            // label: Text(widget.label),
+            hint: Text(widget.hint),
+          ),
+          validator: widget.validator,
         ),
-        filled: true,
-        //enabled: false,
-
-        fillColor: Colors.white,
-        label: Text(widget.label),
-        hint: Text(widget.hint),
-      ),
-      validator: widget.validator,
+      ],
     );
   }
 }

@@ -16,13 +16,17 @@ class OauthWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.blue),
+        // border: Border.all(color: Colors.blue),
         borderRadius: BorderRadius.circular(30),
       ),
       width: double.infinity,
       height: 50,
       child: ElevatedButton(
-        style: ElevatedButton.styleFrom(backgroundColor: Colors.white),
+        style: ElevatedButton.styleFrom(
+          
+          elevation: 0,
+          // backgroundColor: Colors.white,
+        ),
         onPressed: image == null ? null : onPressed,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -34,7 +38,9 @@ class OauthWidget extends StatelessWidget {
             SizedBox(width: 10),
             Text(
               'Login with $text',
-              style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 18, 
+              // fontWeight: FontWeight.bold
+              ),
             ),
           ],
         ),

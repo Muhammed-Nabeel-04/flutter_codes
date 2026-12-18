@@ -1,29 +1,35 @@
 // this page is not used
 import 'package:material_ui/material_ui.dart';
 
-class AppTheme{
+class AppTheme {
   ThemeData lightTheme = ThemeData(
-        brightness: Brightness.light,
-        colorScheme: ColorScheme.fromSeed(
-          surface: Colors.white,
-          onSurface: Colors.black,
-          seedColor: Colors.white70,
-          brightness: Brightness.light,
-          primary: Colors.black,
+    useMaterial3: true,
+    brightness: Brightness.light,
+    colorScheme: ColorScheme.fromSeed(
+      
+      surface: const Color(0xFFEEEEEE),
+      onSurface: Colors.grey.shade800,
+      seedColor: Colors.teal,
+      brightness: Brightness.light,
+      primary: Colors.black,
+      secondary: Colors.teal.shade400,
+      onSecondary: Colors.white,
+      error: Colors.red,
+    ),
+  );
 
-          error: Colors.red,
-        ),
-      );
-
-     ThemeData darkTheme = ThemeData(
-        brightness: Brightness.dark,
-        colorScheme: ColorScheme.fromSeed(
-          surface: const Color.fromARGB(255, 21, 21, 21),
-          onSurface: Colors.white,
-          seedColor: Colors.white,
-          brightness: Brightness.dark,
-          primary: Colors.white,
-          error: Colors.red,
-        ),
-      );
+  ThemeData darkTheme = ThemeData(
+    useMaterial3: true,
+    brightness: Brightness.dark,
+    colorScheme: ColorScheme.fromSeed(
+      surface: Color(0xFF121212),
+      onSurface: Colors.white,
+      seedColor: Colors.teal,
+      brightness: Brightness.dark,
+      primary: Colors.white,
+      onPrimary: Colors.black,
+      secondary: Colors.teal.shade400,
+      error: Colors.red,
+    ),
+  );
 }

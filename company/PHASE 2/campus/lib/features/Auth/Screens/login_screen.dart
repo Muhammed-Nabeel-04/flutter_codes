@@ -1,8 +1,9 @@
 import 'package:campus/features/Auth/Providers/authentication_provider.dart';
 import 'package:campus/features/Auth/Screens/forget_pass_screen.dart';
-import 'package:campus/features/Auth/Screens/signup_screen.dart';
 import 'package:campus/features/Auth/Validation/auth_validation.dart';
 import 'package:campus/features/Auth/Widget/auth_button_widget.dart';
+import 'package:campus/features/Auth/Widget/constome_divider_widget.dart';
+import 'package:campus/features/Auth/Widget/costome_tiltle_widget.dart';
 import 'package:campus/features/Auth/Widget/o_auth_widget.dart';
 import 'package:campus/features/Auth/Widget/textformfield_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,9 +37,9 @@ class _LoginScreenState extends State<LoginScreen> {
     final authenticationProviderRead = context.read<AuthenticationProvider>();
 
     return Scaffold(
-      backgroundColor: isDark
-          ? Colors.black
-          : const Color.fromARGB(255, 239, 250, 254),
+      // backgroundColor: isDark
+      //     ? Colors.black
+      //     :  const Color.fromARGB(255, 238, 238, 238),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -50,32 +51,28 @@ class _LoginScreenState extends State<LoginScreen> {
                   // crossAxisAlignment: CrossAxisAlignment.center,
                   // mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Image.asset(
-                      'assets/logo/school_logo.png',
-                      height: 190,
-                      width: 190,
-                      color: Colors.blue,
-                    ),
-                    Text(
-                      'Campus',
-                      style: TextStyle(color: Colors.blue, fontSize: 40),
-                    ),
+                    // Image.asset(
+                    //   'assets/logo/school_logo.png',
+                    //   height: 100,
+                    //   width: 100,
+                    //   color: Colors.black,
+                    // ),
+                    // Text(
+                    //   'Campus',
+                    //   style: TextStyle(color: Colors.blue, fontSize: 40),
+                    // ),
                     SizedBox(height: 20),
-                    Text(
-                      'Welcome Back!',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 40,
-                      ),
-                    ),
-                    Text('Sign in to continue your journey with Campus'),
-                    SizedBox(height: 50),
+                    CostomeTiltleWidget(
+                      title: 'Welcome Back!',
+                      subTitle: 'Sign in to continue your journey with Campus',
+                    ), // tiltle 'Welcome'
+                    SizedBox(height: 60),
 
                     TextformfieldWidget(
                       controller: authenticationProviderWatch.emailController,
-                      label: 'Eg:- name@gmail.com',
+                      label: 'Email',
                       show: true,
-                      hint: 'Enter Email',
+                      hint: 'name@gmail.com',
                       validator: (value) =>
                           AuthValidation().emailValidation(value),
                     ),
@@ -90,19 +87,19 @@ class _LoginScreenState extends State<LoginScreen> {
                       validator: (value) =>
                           AuthValidation().passwValidation(value),
                       sufixIcon: true,
-                      show: false,
+                      show: authenticationProviderWatch.show,
                     ),
 
-                    SizedBox(height: 4),
+                    SizedBox(height: 5),
 
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         // Checkbox(value: rememberMe, onChanged: (value){
                         //    setState(() {
                         //      rememberMe = !rememberMe;
                         //    });
                         // })
-                        Spacer(),
 
                         TextButton(
                           onPressed: () {
@@ -112,16 +109,24 @@ class _LoginScreenState extends State<LoginScreen> {
                                 builder: (_) => ForgetPassScreen(),
                               ),
                             );
+                            authenticationProviderRead.clearControler();
                           },
-                          child: Text('Forget Password?'),
+                          child: Text(
+                            'Forget Password?',
+                            style: TextStyle(
+                              color: isDark ? Colors.white : Colors.black54,
+                            ),
+                          ),
                         ),
                       ],
                     ),
 
-                    SizedBox(height: 10),
+                    SizedBox(height: 20),
 
                     AuthButtonWidget(
-                      text: authenticationProviderWatch.loginIsloading ? null : 'Login',
+                      text: authenticationProviderWatch.loginIsloading
+                          ? null
+                          : 'Login',
                       onPressed: () async {
                         if (!_form.currentState!.validate()) return;
                         await authenticationProviderRead.login(
@@ -135,12 +140,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
 
-                    SizedBox(height: 10),
-                    Divider(),
-                    SizedBox(height: 10),
+                    ConstomeDividerWidget(), // divider ------------- Or ----------------
 
                     OauthWidget(
-                      image: authenticationProviderWatch.googleIsloading ? null : 'Google_logo.png',
+                      image: authenticationProviderWatch.googleIsloading
+                          ? null
+                          : 'Google_logo.png',
                       text: 'Google',
                       onPressed: () {
                         authenticationProviderRead.googleLogin(
@@ -150,23 +155,30 @@ class _LoginScreenState extends State<LoginScreen> {
                         authenticationProviderRead.clearControler();
                       },
                     ),
-                    SizedBox(height: 10),
-                    OauthWidget(image: 'Apple_logo.png', text: 'Apple'),
-                    SizedBox(height: 10),
+                    // SizedBox(height: 10),
+                    // OauthWidget(image: 'Apple_logo.png', text: 'Apple'),
+                    SizedBox(height: 20),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text('Dont have Account?'),
-                        TextButton(
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (_) => SignupScreen()),
-                            );
-                            authenticationProviderRead.clearControler();
-                          },
-                          child: Text('Sign Up'),
+                        Padding(
+                          padding: const EdgeInsets.all(0),
+                          child: TextButton(
+                            onPressed: () {
+                              // Navigator.push(
+                              //   context,
+                              //   MaterialPageRoute(
+                              //     builder: (_) => SignupScreen(),
+                              //   ),
+                              // );
+                                                          authenticationProviderRead.authPageNow();
+
+                              authenticationProviderRead.clearControler();
+                            },
+                            child: Text('Sign Up'),
+                          ),
                         ),
                       ],
                     ),

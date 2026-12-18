@@ -27,4 +27,8 @@ class UserModel {
   Map<String, dynamic> toMap() {
     return {'id': id, 'email': email, 'role': role, 'userName': userName};
   }
+
+
 }
+
+

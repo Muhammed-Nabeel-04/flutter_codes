@@ -30,17 +30,31 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
     final authenticationProviderWatch = context.watch<AuthenticationProvider>();
     final authenticationProviderRead = context.read<AuthenticationProvider>();
 
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    // final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: isDark
-          ? Colors.black
-          : const Color.fromARGB(255, 239, 250, 254),
+      // backgroundColor: isDark
+      //     ? Colors.black
+      //     :  const Color.fromARGB(255, 238, 238, 238),
       appBar: AppBar(
         automaticallyImplyLeading: true,
-        backgroundColor: isDark
-            ? Colors.black
-            : const Color.fromARGB(255, 239, 250, 254),
+        leading: Padding(
+          padding: const EdgeInsets.only(left: 8),
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              shape: CircleBorder(),
+              padding: EdgeInsets.all(0),
+              // backgroundColor: Colors.white,
+            ),
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            child: Icon(Icons.arrow_back, size: 20),
+          ),
+        ),
+        // backgroundColor: isDark
+        //     ? Colors.black
+        //     : const Color.fromARGB(255, 238, 238, 238),
         // title: Text('Forget Password'),
       ),
 
@@ -66,17 +80,16 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
 
               TextformfieldWidget(
                 controller: authenticationProviderWatch.forgetPasswController,
-                label: 'Eg:- name@gmail.com',
-                hint: 'Email',
+                label: 'Email',
+                hint: 'name@gmail.com',
                 validator: (value) => AuthValidation().emailValidation(value),
               ),
               SizedBox(height: 20),
               AuthButtonWidget(
-                text: 'Send reset link',
+                text: authenticationProviderWatch.forgetPassloading ? null : 'Send reset link',
                 onPressed: () {
                   if (!_form.currentState!.validate()) return;
                   authenticationProviderRead.forgetPassword(context);
-                  
                 },
               ),
             ],
