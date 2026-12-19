@@ -5,7 +5,7 @@ import 'package:campus/features/Auth/Widget/auth_button_widget.dart';
 import 'package:campus/features/Auth/Widget/constome_divider_widget.dart';
 import 'package:campus/features/Auth/Widget/costome_tiltle_widget.dart';
 import 'package:campus/features/Auth/Widget/o_auth_widget.dart';
-import 'package:campus/features/Auth/Widget/textformfield_widget.dart';
+import 'package:campus/shared/widgets/textformfield_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 

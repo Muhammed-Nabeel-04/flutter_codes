@@ -32,7 +32,7 @@ class OauthWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             image == null
-                ? CircularProgressIndicator()
+                ? SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 3,))
                 : Image.asset('assets/logo/$image', width: 25, height: 25),
 
             SizedBox(width: 10),

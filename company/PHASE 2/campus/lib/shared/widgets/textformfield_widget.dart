@@ -30,7 +30,12 @@ class _TextformfieldWidgetState extends State<TextformfieldWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.label),
+        Row(
+          children: [
+            SizedBox(width: 9,),
+            Text(widget.label),
+          ],
+        ),
         SizedBox(height: 6),
         TextFormField(
           controller: widget.controller,
