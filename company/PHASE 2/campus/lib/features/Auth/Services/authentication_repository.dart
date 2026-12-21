@@ -37,6 +37,11 @@ class AuthenticationRepository {
     required String password,
     required String role,
     required String userName,
+    required String name,
+    required String claas,
+    required String rollNum,
+    required String phone,
+    required String image
   }) async {
     try {
       final credential = await FirebaseAuth.instance
@@ -56,7 +61,19 @@ class AuthenticationRepository {
               email: emailAddress,
               role: role,
               userName: userName,
+              name: name,
+              claas: claas,
+              rollNum: rollNum,
+              phone: phone,
+              image: image
             ).toMap(),
+            // UserModel(
+            //   id: uuid,
+            //   email: emailAddress,
+            //   role: role,
+            //   userName: userName,
+
+            // ).toMap(),
           );
       // ------------------------------------------------------
 
@@ -111,6 +128,11 @@ class AuthenticationRepository {
                   email: emailAddress,
                   role: role,
                   userName: userCredential.user!.displayName!,
+                  name: user.displayName,
+                  claas: null,
+                  rollNum: null,
+                  phone: null,
+                  image: null
                 ).toMap(),
               );
         }

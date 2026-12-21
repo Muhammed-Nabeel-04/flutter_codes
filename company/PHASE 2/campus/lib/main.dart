@@ -41,8 +41,8 @@ class MainApp extends StatelessWidget {
       theme: AppTheme().lightTheme,
       darkTheme: AppTheme().darkTheme,
 
-      // home: AuthGate(),
-      home: ProfileFillScreen(),
+      home: AuthGate(),
+      // home: ProfileFillScreen(),
     );
   }
 }

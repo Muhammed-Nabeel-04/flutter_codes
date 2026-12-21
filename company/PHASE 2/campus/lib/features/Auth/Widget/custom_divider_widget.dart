@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-class ConstomeDividerWidget extends StatelessWidget {
+class CustomDividerWidget extends StatelessWidget {
   const new({super.key});
 
   @override
@@ -10,12 +10,12 @@ class ConstomeDividerWidget extends StatelessWidget {
                       children: [
                         SizedBox(
                           width: MediaQuery.of(context).size.width * 0.4,
-                          child: Divider(height: 70),
+                          child: Divider(height: 40),
                         ),
                         Text('   Or   '),
                         SizedBox(
                           width: MediaQuery.of(context).size.width * 0.4,
-                          child: Divider(height: 70),
+                          child: Divider(height: 40),
                         ),
                       ],
                     );

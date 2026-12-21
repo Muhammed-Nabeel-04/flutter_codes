@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-class CostomeTiltleWidget extends StatelessWidget {
+class CustomTiltleWidget extends StatelessWidget {
   final String title;
   final String subTitle;
   const new({super.key, required this.title, required this.subTitle});

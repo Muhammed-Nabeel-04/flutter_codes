@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-class AuthButtonWidget extends StatelessWidget {
+class CustomButtonWidget extends StatelessWidget {
   final String? text;
   final VoidCallback onPressed;
 

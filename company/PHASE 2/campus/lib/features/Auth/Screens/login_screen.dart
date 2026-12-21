@@ -1,9 +1,9 @@
 import 'package:campus/features/Auth/Providers/authentication_provider.dart';
 import 'package:campus/features/Auth/Screens/forget_pass_screen.dart';
 import 'package:campus/features/Auth/Validation/auth_validation.dart';
-import 'package:campus/features/Auth/Widget/auth_button_widget.dart';
-import 'package:campus/features/Auth/Widget/constome_divider_widget.dart';
-import 'package:campus/features/Auth/Widget/costome_tiltle_widget.dart';
+import 'package:campus/shared/widgets/custom_button_widget.dart';
+import 'package:campus/features/Auth/Widget/custom_divider_widget.dart';
+import 'package:campus/features/Auth/Widget/custom_tiltle_widget.dart';
 import 'package:campus/features/Auth/Widget/o_auth_widget.dart';
 import 'package:campus/shared/widgets/textformfield_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -62,7 +62,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     //   style: TextStyle(color: Colors.blue, fontSize: 40),
                     // ),
                     SizedBox(height: 20),
-                    CostomeTiltleWidget(
+                    CustomTiltleWidget(
                       title: 'Welcome Back!',
                       subTitle: 'Sign in to continue your journey with Campus',
                     ), // tiltle 'Welcome'
@@ -123,7 +123,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     SizedBox(height: 20),
 
-                    AuthButtonWidget(
+                    CustomButtonWidget(
                       text: authenticationProviderWatch.loginIsloading
                           ? null
                           : 'Login',
@@ -140,7 +140,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
 
-                    ConstomeDividerWidget(), // divider ------------- Or ----------------
+                    CustomDividerWidget(), // divider ------------- Or ----------------
 
                     OauthWidget(
                       image: authenticationProviderWatch.googleIsloading

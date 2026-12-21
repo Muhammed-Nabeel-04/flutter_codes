@@ -1,6 +1,6 @@
 import 'package:campus/features/Auth/Providers/authentication_provider.dart';
 import 'package:campus/features/Auth/Validation/auth_validation.dart';
-import 'package:campus/features/Auth/Widget/auth_button_widget.dart';
+import 'package:campus/shared/widgets/custom_button_widget.dart';
 import 'package:campus/shared/widgets/textformfield_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -85,7 +85,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
                 validator: (value) => AuthValidation().emailValidation(value),
               ),
               SizedBox(height: 20),
-              AuthButtonWidget(
+              CustomButtonWidget(
                 text: authenticationProviderWatch.forgetPassloading ? null : 'Send reset link',
                 onPressed: () {
                   if (!_form.currentState!.validate()) return;
