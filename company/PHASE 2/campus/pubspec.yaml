@@ -16,6 +16,7 @@ dependencies:
   image_picker: ^1.2.4
   material_ui: ^1.1.0
   provider: ^6.1.6
+  segmented_button_slide: ^2.0.0
 
 dev_dependencies:
   flutter_test:

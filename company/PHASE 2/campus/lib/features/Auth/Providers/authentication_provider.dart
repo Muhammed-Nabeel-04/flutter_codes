@@ -19,9 +19,12 @@ class AuthenticationProvider extends ChangeNotifier {
   TextEditingController rollController = TextEditingController();
   TextEditingController phoneController = TextEditingController();
   TextEditingController classController = TextEditingController();
-  
-  String groupValue = 'student';
+  TextEditingController studentIdController = TextEditingController();
+  TextEditingController subjectController = TextEditingController();
+
+  List<String> groupValue = ['student', 'parent', 'teacher'];
   bool show = false;
+  int selectedOption = 0;
 
   void chnageEye() {
     show = !show;
@@ -34,7 +37,13 @@ class AuthenticationProvider extends ChangeNotifier {
     passwordController.dispose();
     confirmPasswordController.dispose();
     usernameController.dispose();
+    nameController.dispose();
+    classController.dispose();
+    phoneController.dispose();
+    rollController.dispose();
+    studentIdController.dispose();
     forgetPasswController.dispose();
+    subjectController.dispose();
     super.dispose();
   }
 
@@ -43,13 +52,24 @@ class AuthenticationProvider extends ChangeNotifier {
     passwordController.clear();
     confirmPasswordController.clear();
     usernameController.clear();
+    nameController.clear();
+    classController.clear();
+    rollController.clear();
+    phoneController.clear();
+    studentIdController.clear();
     forgetPasswController.clear();
+    subjectController.clear();
     show = false;
+    imagePath = null;
+    path = null;
+    imagePicked = false;
+    selectedOption = 0;
+    errorMessage = null;
     notifyListeners();
   }
 
-  void roleTile(String? value) {
-    groupValue = value!;
+  void roleTile(int value) {
+    selectedOption = value;
     notifyListeners();
   }
 
@@ -57,16 +77,23 @@ class AuthenticationProvider extends ChangeNotifier {
   bool googleIsloading = false;
   bool forgetPassloading = false;
 
-
   String? errorMessage;
 
   Future<void> signUp(
     BuildContext context,
     String email,
     String password,
-    String confirmPass,
-    String username,
+    // String confirmPass,
+    String? username,
     String role,
+    String name,
+    String? claas,
+    String? rollNum,
+    String? phone,
+    String? image,
+    String? studentId,
+    bool isProfileFilled,
+    String? subject,
   ) async {
     loginIsloading = true;
     notifyListeners();
@@ -76,7 +103,16 @@ class AuthenticationProvider extends ChangeNotifier {
         emailAddress: email,
         password: password,
         role: role,
-        userName: username,
+        userName: username == null || username == '' ? null : username,
+        name: name,
+        claas: claas == null || claas == '' ? null : claas,
+        rollNum: rollNum == null || rollNum == '' ? null : rollNum,
+        phone: phone == null || phone == '' ? null : phone,
+        image: image == null || image == '' ? null : image,
+        studentId: studentId == null || studentId == '' ? null : studentId,
+        isProfileFilled: isProfileFilled,
+        subject: subject == null || subject == '' ? null : subject,
+       
       );
       // if (context.mounted) {
       //   Navigator.pushReplacement(
@@ -93,6 +129,7 @@ class AuthenticationProvider extends ChangeNotifier {
     } finally {
       loginIsloading = false;
       show = false;
+
       notifyListeners();
     }
   }
@@ -153,14 +190,13 @@ class AuthenticationProvider extends ChangeNotifier {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text('Cannot submit')));
-    }
-    finally{
+    } finally {
       forgetPassloading = false;
       notifyListeners();
     }
   }
 
-  Future<void> googleLogin(BuildContext context, String role) async {
+  Future<void> googleLogin(BuildContext context, String? role) async {
     try {
       googleIsloading = true;
       notifyListeners();
@@ -202,9 +238,7 @@ class AuthenticationProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   // profile.................................
-
 
   bool isloadingSubmit = false;
   bool imagePicked = false;
@@ -254,7 +288,7 @@ class AuthenticationProvider extends ChangeNotifier {
     String claas,
     String rollNum,
     String phone,
-    String image
+    String image,
   ) async {
     User? user = FirebaseAuth.instance.currentUser;
     final uuid = user!.uid;
@@ -266,8 +300,8 @@ class AuthenticationProvider extends ChangeNotifier {
         'claas': claas,
         'rollNum': rollNum,
         'phone': phone,
-        'image' : image,
-        'isProfileFilled' : true
+        'image': image,
+        'isProfileFilled': true,
       });
     } catch (e) {
       errorMessage = e.toString();
@@ -280,8 +314,4 @@ class AuthenticationProvider extends ChangeNotifier {
   // void saveImage(){
   //   final path = imagePath
   // }
-
-
-
-
 }

@@ -40,7 +40,7 @@ class AuthValidation {
     return null;
   }
 
-  String? userName(String? value) {
+  String? userNameValidation(String? value) {
     if (value == null || value.isEmpty) {
       return 'Enter Username';
     }
@@ -49,4 +49,20 @@ class AuthValidation {
     }
     return null;
   }
+
+  String? studentIdValidation(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Enter Student Id';
+    }
+    return null;
+  }
+
+
+  String? subjectValidation(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Enter Student Id';
+    }
+    return null;
+  }
+
 }

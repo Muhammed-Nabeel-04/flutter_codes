@@ -5,7 +5,6 @@ import 'package:campus/features/Auth/Services/auth_gate.dart';
 import 'package:campus/features/Auth/Services/firebase_options.dart';
 import 'package:campus/features/Home/providers/home_screen_provider.dart';
 import 'package:campus/features/profile/providers/profile_screen_provider.dart';
-import 'package:campus/features/profile/screens/profile_fill_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';

@@ -36,12 +36,15 @@ class AuthenticationRepository {
     required String emailAddress,
     required String password,
     required String role,
-    required String userName,
+    required String? userName,
     required String name,
-    required String claas,
-    required String rollNum,
-    required String phone,
-    required String image
+    required String? claas,
+    required String? rollNum,
+    required String? phone,
+    required String? image,
+    required String? studentId,
+    required bool isProfileFilled,
+    required String? subject
   }) async {
     try {
       final credential = await FirebaseAuth.instance
@@ -65,15 +68,12 @@ class AuthenticationRepository {
               claas: claas,
               rollNum: rollNum,
               phone: phone,
-              image: image
+              image: image,
+              studentId : studentId,
+              isProfileFilled: isProfileFilled,
+              subject: subject,
             ).toMap(),
-            // UserModel(
-            //   id: uuid,
-            //   email: emailAddress,
-            //   role: role,
-            //   userName: userName,
-
-            // ).toMap(),
+           
           );
       // ------------------------------------------------------
 
@@ -92,7 +92,7 @@ class AuthenticationRepository {
     }
   }
 
-  Future<UserCredential> signInWithGoogle(String role) async {
+  Future<UserCredential> signInWithGoogle(String? role) async {
     try {
       final GoogleSignInAccount googleUser = await GoogleSignIn.instance
           .authenticate();
@@ -126,13 +126,16 @@ class AuthenticationRepository {
                 UserModel(
                   id: uuid,
                   email: emailAddress,
-                  role: role,
+                  role: role!,
                   userName: userCredential.user!.displayName!,
-                  name: user.displayName,
+                  name: user.displayName!,
                   claas: null,
                   rollNum: null,
                   phone: null,
-                  image: null
+                  image: userCredential.user!.photoURL,
+                  studentId: null,
+                  isProfileFilled: false,
+                  subject: null,
                 ).toMap(),
               );
         }

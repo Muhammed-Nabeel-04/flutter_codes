@@ -43,7 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: Center(
         child: providerWatch.userData?.userName == null
             ? CircularProgressIndicator()
-            : Text('Welcome ${providerWatch.userData?.userName ?? 'user'}', style: TextStyle(fontSize: 30),),
+            : Text('Welcome ${providerWatch.userData?.name ?? 'name'}', style: TextStyle(fontSize: 30),),
       ),
     );
   }

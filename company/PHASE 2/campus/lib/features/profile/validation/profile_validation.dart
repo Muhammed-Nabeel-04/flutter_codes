@@ -8,7 +8,7 @@ class ProfileValidation {
 
   String? rollValidation(String? value) {
     if (value == null || value.isEmpty) return 'Please enter roll number';
-    if (int.tryParse(value.trim()) != 0) {
+    if (int.tryParse(value.trim()) == null) {
       return 'Please enter valid roll number';
     }
     return null;
@@ -21,8 +21,9 @@ class ProfileValidation {
   }
 
   String? phoneValidation(String? value){
-        if (value == null || value.isEmpty) return 'Please enter Class';
-        if (int.tryParse(value.trim()) != 0) return 'Enter a valid phone number';
+        if (value == null || value.isEmpty) return 'Please enter phone';
+        // log(int.tryParse(value.trim()).toString());
+        if (int.tryParse(value.trim()) == null) return 'Enter a valid phone number';
         if (value.length < 10) return 'Not a valid phone number';
         return null;
 

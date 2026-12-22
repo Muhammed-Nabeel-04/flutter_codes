@@ -66,7 +66,9 @@ class _AuthGateState extends State<AuthGate> {
             } else if (useWho.role == 'parent' && !useWho.isProfileFilled) {
               return ProfileFillScreen();
             }
-            return HomeScreen(role: 'teacher');
+            return useWho.role == 'teacher' && useWho.isProfileFilled
+                ? HomeScreen(role: 'teacher')
+                : ProfileFillScreen();
           },
         );
       },

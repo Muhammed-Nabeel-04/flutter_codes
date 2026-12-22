@@ -8,9 +8,11 @@ class TextformfieldWidget extends StatefulWidget {
   final String hint;
   final String? Function(String? value)? validator;
   final bool sufixIcon;
-  bool show;
+  final bool show;
+  final bool readOnly;
+  final TextInputType type;
 
-  new({
+ const new({
     super.key,
     required this.controller,
     this.validator,
@@ -18,6 +20,7 @@ class TextformfieldWidget extends StatefulWidget {
     required this.hint,
     this.sufixIcon = false,
     this.show = true,
+    this.readOnly = false, this.type = TextInputType.text
   });
 
   @override
@@ -38,6 +41,8 @@ class _TextformfieldWidgetState extends State<TextformfieldWidget> {
         ),
         SizedBox(height: 6),
         TextFormField(
+          keyboardType: widget.type, 
+          readOnly: widget.readOnly,
           controller: widget.controller,
           obscureText: !widget.show,
           obscuringCharacter: '*',
@@ -46,10 +51,9 @@ class _TextformfieldWidgetState extends State<TextformfieldWidget> {
             suffixIcon: widget.sufixIcon
                 ? IconButton(
                     onPressed: () {
-                      setState(() {
-                        widget.show = !widget.show;
+                      
                         context.read<AuthenticationProvider>().chnageEye();
-                      });
+                    
                     },
                     icon: widget.show
                         ? Icon(Icons.visibility)

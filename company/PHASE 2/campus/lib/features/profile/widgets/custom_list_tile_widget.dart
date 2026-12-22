@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 class CustomListTileWidget extends StatelessWidget {
   final String title;
   final IconData icon;
-  void Function()? onTap;
+  final void Function()? onTap;
 
-   new({
+  const new({
     super.key, required this.title, required this.icon, required this.onTap
    
   });

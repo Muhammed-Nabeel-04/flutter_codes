@@ -1,18 +1,18 @@
-import 'dart:io';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class UserModel {
   final String id;
   final String email;
   final String role;
-  final String userName;
-  final String? name;
+  final String? userName;
+  final String name;
   final String? claas;
   final String? rollNum;
   final String? phone;
   final String? image;
   final bool isProfileFilled;
+  final String? studentId;
+  final String? subject;
 
   UserModel({
     required this.id,
@@ -22,25 +22,29 @@ class UserModel {
     required this.name,
     required this.claas,
     required this.rollNum,
-    required this.phone, 
+    required this.phone,
     required this.image,
-     this.isProfileFilled = false
+    this.isProfileFilled = false,
+    required this.studentId,
+    required this.subject,
   });
 
   factory UserModel.fromMap(DocumentSnapshot<Map<String, dynamic>> json) {
     final d = json.data()!;
 
     return UserModel(
-      id: d['id'] ?? '',
-      email: d['email'] ?? '',
-      role: d['role'] ?? '',
-      userName: d['userName'] ?? '',
-      name: d['name'] ?? '',
+      id: d['id'],
+      email: d['email'],
+      role: d['role'],
+      userName: d['userName'],
+      name: d['name'],
       claas: d['claas'] ?? '',
       rollNum: d['rollNum'] ?? '',
       phone: d['phone'] ?? '',
       image: d['image'] ?? '',
-      isProfileFilled: d['isProfileFilled']
+      isProfileFilled: d['isProfileFilled'],
+      studentId: d['studentId'] ?? '',
+      subject: d['subject'] ?? '',
     );
   }
 
@@ -54,8 +58,10 @@ class UserModel {
       'claas': claas,
       'rollNum': rollNum,
       'phone': phone,
-      'image' : image,
-      'isProfileFilled' : isProfileFilled
+      'image': image,
+      'isProfileFilled': isProfileFilled,
+      'studentId': studentId,
+      'subject': subject,
     };
   }
 }
