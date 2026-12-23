@@ -25,6 +25,7 @@ class AuthenticationProvider extends ChangeNotifier {
   List<String> groupValue = ['student', 'parent', 'teacher'];
   bool show = false;
   int selectedOption = 0;
+  bool userLogind = false;
 
   void chnageEye() {
     show = !show;
@@ -120,11 +121,13 @@ class AuthenticationProvider extends ChangeNotifier {
       //     MaterialPageRoute(builder: (_) => AuthGate()),
       //   );
       // }
+      userLogind = true;
     } catch (e) {
+      userLogind = false;
       errorMessage = e.toString();
       if (context.mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text('Cannot signUp')));
+            .showSnackBar(SnackBar(content: Text(e.toString(), textAlign: TextAlign.center,)));
       }
     } finally {
       loginIsloading = false;
@@ -154,7 +157,9 @@ class AuthenticationProvider extends ChangeNotifier {
       //   context,
       //   MaterialPageRoute(builder: (_) => AuthGate()),
       // );
+      userLogind = true;
     } catch (e) {
+      userLogind = false;
       errorMessage = e.toString();
       if (context.mounted) {
         ScaffoldMessenger.of(context)
@@ -208,13 +213,16 @@ class AuthenticationProvider extends ChangeNotifier {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text('Login Success')));
       Navigator.push(context, MaterialPageRoute(builder: (_) => AuthGate()));
+      userLogind = true;
     } catch (e) {
+      userLogind = false;
       errorMessage = e.toString();
       notifyListeners();
       if (!context.mounted) return;
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text('Login Failes ${e.toString()}')));
+      
     } finally {
       googleIsloading = false;
     }
@@ -223,7 +231,9 @@ class AuthenticationProvider extends ChangeNotifier {
   Future<void> signOutProvider(BuildContext context) async {
     try {
       await AuthenticationRepository().signOut();
+      userLogind = false;
     } on Exception catch (e) {
+      userLogind = true;
       if (!context.mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text("Error $e")));
@@ -242,7 +252,6 @@ class AuthenticationProvider extends ChangeNotifier {
 
   bool isloadingSubmit = false;
   bool imagePicked = false;
-  // String? errorMessage;
   File? imagePath;
   String? path;
 

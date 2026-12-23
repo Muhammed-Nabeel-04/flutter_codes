@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:material_ui/material_ui.dart';
 
 class UserModel {
   final String id;
@@ -64,4 +65,11 @@ class UserModel {
       'subject': subject,
     };
   }
+}
+
+class DashboardGridModel {
+  final String text;
+  final IconData icon;
+
+  DashboardGridModel({required this.text, required this.icon});
 }

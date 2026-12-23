@@ -3,7 +3,7 @@ import 'package:campus/features/Auth/Screens/forget_pass_screen.dart';
 import 'package:campus/features/Auth/Validation/auth_validation.dart';
 import 'package:campus/shared/widgets/custom_button_widget.dart';
 import 'package:campus/features/Auth/Widget/custom_divider_widget.dart';
-import 'package:campus/features/Auth/Widget/custom_tiltle_widget.dart';
+import 'package:campus/shared/widgets/custom_tiltle_widget.dart';
 import 'package:campus/features/Auth/Widget/o_auth_widget.dart';
 import 'package:campus/shared/widgets/textformfield_widget.dart';
 import 'package:material_ui/material_ui.dart';

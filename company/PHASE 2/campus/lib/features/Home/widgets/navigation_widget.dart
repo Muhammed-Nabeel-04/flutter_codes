@@ -1,0 +1,104 @@
+import 'package:campus/features/Home/providers/home_screen_provider.dart';
+import 'package:campus/features/Home/screens/home_screen.dart';
+import 'package:campus/features/profile/screens/profile_screen.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+class NavigationWidget extends StatefulWidget {
+  final String role;
+  const new({super.key, required this.role});
+
+  @override
+  State<NavigationWidget> createState() => _NavigationWidgetState();
+}
+
+class _NavigationWidgetState extends State<NavigationWidget> {
+  @override
+  Widget build(BuildContext context) {
+    List<Widget> pages = [HomeScreen(role: widget.role), ProfileScreen()];
+    return Scaffold(
+      bottomNavigationBar: SafeArea(
+        child: Container(
+          height: 65,
+          margin: EdgeInsets.only(left: 20, right: 20, bottom: 6),
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.teal.shade50),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.shade500,
+                spreadRadius: 1,
+                blurRadius: 8,
+                offset: Offset(6, 6),
+              ),
+              BoxShadow(
+                color: Colors.white,
+                spreadRadius: 1,
+                blurRadius: 8,
+                offset: Offset(-6, -6),
+              ),
+            ],
+            color: Theme.of(context).colorScheme.surface,
+            borderRadius: BorderRadius.circular(40),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              customeIconButton(
+                context,
+                0,
+                Icons.home,
+                () => context.read<HomeScreenProvider>().bottomNav(0),
+              ), // SizedBox(),
+              customeIconButton(
+                context,
+                1,
+                Icons.person,
+                () => context.read<HomeScreenProvider>().bottomNav(1),
+              ),
+            ],
+          ),
+        ),
+      ),
+
+      body: pages[context.watch<HomeScreenProvider>().currentIdx],
+    );
+  }
+
+  Widget customeIconButton(
+    BuildContext context,
+    int index,
+    IconData icon,
+    void Function()? onPressed,
+    // Color color
+  ) {
+    return Container(
+      height: 43,
+      width: 43,
+      decoration: BoxDecoration(
+        color: context.read<HomeScreenProvider>().currentIdx == index
+            ? Theme.of(context).colorScheme.secondary
+            : Colors.grey.shade200,
+        borderRadius: BorderRadius.circular(30),
+        boxShadow: [
+          // if (context.read<HomeScreenProvider>().currentIdx == 1)
+          // BoxShadow(
+          //   color: Colors.black.withValues(alpha: 0.2),
+          //   spreadRadius: 1,
+          //   blurRadius: 2,
+          //   offset: Offset(0, 0),
+          // ),
+        ],
+      ),
+
+      child: IconButton(
+        onPressed: onPressed,
+        icon: Icon(
+          icon,
+          color: context.read<HomeScreenProvider>().currentIdx == index
+              ? Colors.white
+              : Colors.grey.shade400,
+        ),
+      ),
+    );
+  }
+}

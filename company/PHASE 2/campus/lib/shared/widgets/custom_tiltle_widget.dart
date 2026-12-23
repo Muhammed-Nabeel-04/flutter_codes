@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 class CustomTiltleWidget extends StatelessWidget {
   final String title;
   final String subTitle;
-  const new({super.key, required this.title, required this.subTitle});
+  const new({super.key, required this.title,  this.subTitle = ''});
 
   @override
   Widget build(BuildContext context) {

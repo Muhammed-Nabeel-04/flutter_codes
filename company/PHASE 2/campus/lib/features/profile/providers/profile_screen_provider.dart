@@ -1,10 +1,13 @@
 import 'dart:io';
 
 import 'package:campus/Core/Theme/data_model.dart';
+import 'package:campus/features/Auth/Providers/authentication_provider.dart';
+import 'package:campus/features/Home/providers/home_screen_provider.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class ProfileFillScreenProvider extends ChangeNotifier {
   TextEditingController mailController = TextEditingController();
@@ -94,7 +97,7 @@ class ProfileFillScreenProvider extends ChangeNotifier {
     String? phone,
     String image,
     String? studentId,
-    String? subject
+    String? subject,
     // String role
   ) async {
     User? user = FirebaseAuth.instance.currentUser;
@@ -110,7 +113,7 @@ class ProfileFillScreenProvider extends ChangeNotifier {
         'phone': phone == null || phone == '' ? null : phone,
         'image': image,
         'studentId': studentId == null || studentId == '' ? null : studentId,
-        'subject' : subject == null || subject == '' ? null : subject,
+        'subject': subject == null || subject == '' ? null : subject,
         'isProfileFilled': true,
         // 'role' : role
       });
@@ -143,9 +146,52 @@ class ProfileFillScreenProvider extends ChangeNotifier {
     userCurrentData = null;
     errorMessage = null;
     selectedOption = 0;
-
     notifyListeners();
   }
 
-  
+  Future<void> showLogoutDialog(BuildContext context) async {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text('LogOut'),
+          content: Text('Are you sure you want to logOut?'),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: Text('Cancel'),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.error,
+              ),
+              onPressed: () {
+                Navigator.pop(context);
+                context.read<AuthenticationProvider>().signOutProvider(context);
+                context.read<HomeScreenProvider>().userData = null;
+                context.read<HomeScreenProvider>().clear();
+                if (context.read<AuthenticationProvider>().userLogind == false) {
+                  context.read<AuthenticationProvider>().numOfPages = 0;
+                }
+
+                // Navigator.pushReplacement(context, MaterialPageRoute(builder: (_)=> AuthGate()));
+              },
+              child: Text(
+                'logOut',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
 }

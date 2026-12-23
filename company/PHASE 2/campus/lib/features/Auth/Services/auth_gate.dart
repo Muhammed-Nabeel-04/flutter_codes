@@ -1,6 +1,6 @@
 import 'package:campus/Core/Theme/data_model.dart';
 import 'package:campus/features/Auth/Providers/authentication_provider.dart';
-import 'package:campus/features/Home/screens/home_screen.dart';
+import 'package:campus/features/Home/widgets/navigation_widget.dart';
 import 'package:campus/features/profile/screens/profile_fill_screen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -57,17 +57,17 @@ class _AuthGateState extends State<AuthGate> {
             }
             final useWho = UserModel.fromMap(snapShot.data!);
             if (useWho.role == 'student' && useWho.isProfileFilled) {
-              return HomeScreen(role: 'student');
+              return NavigationWidget(role: 'student');
             } else if (useWho.role == 'student' && !useWho.isProfileFilled) {
               return ProfileFillScreen();
             }
             if (useWho.role == 'parent' && useWho.isProfileFilled) {
-              return HomeScreen(role: 'parent');
+              return NavigationWidget(role: 'parent');
             } else if (useWho.role == 'parent' && !useWho.isProfileFilled) {
               return ProfileFillScreen();
             }
             return useWho.role == 'teacher' && useWho.isProfileFilled
-                ? HomeScreen(role: 'teacher')
+                ? NavigationWidget(role: 'teacher')
                 : ProfileFillScreen();
           },
         );

@@ -5,7 +5,7 @@ import 'package:campus/features/profile/widgets/custom_list_tile_widget.dart';
 import 'package:campus/features/Auth/Widget/custom_segmented_button_widget.dart';
 import 'package:campus/shared/widgets/custom_button_widget.dart';
 import 'package:campus/features/Auth/Widget/custom_divider_widget.dart';
-import 'package:campus/features/Auth/Widget/custom_tiltle_widget.dart';
+import 'package:campus/shared/widgets/custom_tiltle_widget.dart';
 import 'package:campus/features/Auth/Widget/o_auth_widget.dart';
 import 'package:campus/shared/widgets/textformfield_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -340,7 +340,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     onPressed: () async {
                       if (!authenticationProviderRead.imagePicked) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Please add image')),
+                          SnackBar(content: Text('Please add image', textAlign: TextAlign.center,)),
                           
                         );
                         return ;
@@ -367,6 +367,9 @@ class _SignupScreenState extends State<SignupScreen> {
                         authenticationProviderRead.subjectController.text
                             .trim(),
                       );
+                      if(authenticationProviderRead.userLogind == true){
+                        authenticationProviderRead.numOfPages = 0;
+                      }
                       authenticationProviderRead.clearControler();
                     },
                   ),
