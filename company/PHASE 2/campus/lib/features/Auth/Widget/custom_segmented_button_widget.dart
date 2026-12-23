@@ -22,7 +22,7 @@ class CustomSegmentedButtonWidget extends StatelessWidget {
                           .colorScheme
                           .secondary,
                     ),
-                    margin: const EdgeInsets.symmetric(vertical: 16),
+                    margin: const EdgeInsets.symmetric(vertical: 8),
                     height: 48,
           
                     // padding: const EdgeInsets.all(16),
