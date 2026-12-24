@@ -1,10 +1,11 @@
 import 'package:campus/Core/Theme/theme.dart';
 import 'package:campus/Core/Theme/theme_provider.dart';
-import 'package:campus/features/Auth/Providers/authentication_provider.dart';
-import 'package:campus/features/Auth/Services/auth_gate.dart';
-import 'package:campus/features/Auth/Services/firebase_options.dart';
-import 'package:campus/features/Home/providers/home_screen_provider.dart';
-import 'package:campus/features/profile/providers/profile_screen_provider.dart';
+import 'package:campus/features/Auth/presentation/controllers/Providers/authentication_provider.dart';
+import 'package:campus/features/Auth/domain/Services/auth_gate.dart';
+import 'package:campus/features/Auth/domain/entities/firebase_options.dart';
+import 'package:campus/features/Home/presentation/controllers/providers/home_screen_provider.dart';
+import 'package:campus/features/profile/presentation/controllers/providers/profile_screen_provider.dart';
+import 'package:campus/shared/controllers/main_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,6 +23,7 @@ void main() async {
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => HomeScreenProvider()),
         ChangeNotifierProvider(create: (_) => ProfileFillScreenProvider()),
+        ChangeNotifierProvider(create: (_) => MainProvider()),
       ],
       child: const MainApp(),
     ),

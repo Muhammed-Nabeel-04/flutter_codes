@@ -1,4 +1,4 @@
-import 'package:campus/features/Auth/Providers/authentication_provider.dart';
+import 'package:campus/features/Auth/presentation/controllers/Providers/authentication_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
