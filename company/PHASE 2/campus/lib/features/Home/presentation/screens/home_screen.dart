@@ -55,11 +55,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: GridView.builder(
                   itemCount: providerWatch.mainList.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: providerWatch.mainList.length == 2 ? 2 : 3,
-                    crossAxisSpacing: providerWatch.mainList.length == 2
+                    crossAxisCount: providerWatch.mainList.length % 2 == 0
+                        ? 2
+                        : 3,
+                    crossAxisSpacing: providerWatch.mainList.length % 2 == 0
                         ? 25
                         : 15,
-                    mainAxisSpacing: providerWatch.mainList.length == 2
+                    mainAxisSpacing: providerWatch.mainList.length % 2 == 0
                         ? 25
                         : 15,
                   ),
@@ -86,20 +88,26 @@ class _HomeScreenState extends State<HomeScreen> {
                         borderRadius: BorderRadiusGeometry.circular(8),
                         child: Material(
                           child: InkWell(
-                            onTap: () {},
+                            onTap: () {
+                              if (providerWatch.mainList[i].onTap != null){
+                                                              Navigator.push(context,MaterialPageRoute(builder: (_)=> providerWatch.mainList[i].onTap!));
+
+                              }
+                            },
                             child: Center(
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Image.asset(
                                     providerWatch.mainList[i].image,
-                                    height: providerWatch.mainList.length == 2
+                                    height:
+                                        providerWatch.mainList.length % 2 == 0
                                         ? 60
                                         : 50,
-                                    width: providerWatch.mainList.length == 2
+                                    width:
+                                        providerWatch.mainList.length % 2 == 0
                                         ? 60
                                         : 50,
-                                    
                                   ),
                                   SizedBox(height: 5),
                                   Text(providerWatch.mainList[i].text),

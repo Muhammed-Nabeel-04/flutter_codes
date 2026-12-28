@@ -7,7 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class ForgetPassScreen extends StatefulWidget {
-  const new({super.key});
+  final String title;
+  const new({super.key, required this.title});
 
   @override
   State<ForgetPassScreen> createState() => _ForgetPassScreenState();
@@ -54,7 +55,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Forget Password', style: TextStyle(fontSize: 30)),
+              Text('${widget.title} Password', style: TextStyle(fontSize: 30)),
               SizedBox(height: 15),
 
               Flexible(

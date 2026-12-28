@@ -1,4 +1,5 @@
 import 'package:campus/Core/Theme/theme_provider.dart';
+import 'package:campus/features/Auth/presentation/Screens/forget_pass_screen.dart';
 import 'package:campus/features/Home/presentation/controllers/providers/home_screen_provider.dart';
 import 'package:campus/features/profile/data/datasources/profile_local_data.dart';
 import 'package:campus/features/profile/presentation/controllers/providers/profile_screen_provider.dart';
@@ -40,13 +41,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         centerTitle: true,
         // backgroundColor: Colors.white24,
         // Color(0xFFD1D8D4),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: Icon(Icons.info
-            ),
-          ),
-        ],
+        actions: [IconButton(onPressed: () {}, icon: Icon(Icons.info))],
       ),
 
       body: homeProviderWatch.isloading
@@ -132,7 +127,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                           ),
                                         );
                                       },
-                                      child: Text('Edit Profile', style: TextStyle(color: Colors.white),),
+                                      child: Text(
+                                        'Edit Profile',
+                                        style: TextStyle(color: Colors.white),
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -149,7 +147,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
                         // color: Colors.teal.shade50
-                       color:  Colors.white,
+                        color: Colors.white,
                       ),
                       child: Column(
                         children: [
@@ -160,7 +158,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               'Class',
                               homeProviderWatch.userData!.claas.toString(),
                             ),
-                            Divider(color: Colors.grey.shade300,),
+                            Divider(color: Colors.grey.shade300),
                             detailsRow(
                               Icons.subject,
                               'Subject',
@@ -183,13 +181,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               'Class',
                               homeProviderWatch.userData!.claas.toString(),
                             ),
-                            Divider(color: Colors.grey.shade300,),
+                            Divider(color: Colors.grey.shade300),
                             detailsRow(
                               Icons.numbers,
                               'Roll Number',
                               homeProviderWatch.userData!.rollNum.toString(),
                             ),
-                            Divider(color: Colors.grey.shade300,),
+                            Divider(color: Colors.grey.shade300),
                             detailsRow(
                               Icons.phone,
                               'phone',
@@ -200,7 +198,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                     ),
 
-                    
                     SizedBox(height: 20),
 
                     ListView.separated(
@@ -291,8 +288,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       .read<ProfileFillScreenProvider>()
                                       .showLogoutDialog(context);
                                 }
+                                if (i == 2) {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          ForgetPassScreen(title: 'Change'),
+                                    ),
+                                  );
+                                }
                               },
                             ),
+
                             // ),
                           ],
                         );
