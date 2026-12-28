@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 class CustomButtonWidget extends StatelessWidget {
   final String? text;
-  final VoidCallback onPressed;
+  final void Function()? onPressed;
 
-  const new({super.key, required this.text, required this.onPressed});
+  const new({super.key, required this.text,  this.onPressed});
 
   @override
   Widget build(BuildContext context) {

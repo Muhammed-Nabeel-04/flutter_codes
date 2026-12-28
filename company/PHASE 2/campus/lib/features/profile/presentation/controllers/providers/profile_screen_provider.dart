@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:campus/features/Auth/data/models/user_model.dart';
@@ -28,7 +29,6 @@ class ProfileFillScreenProvider extends ChangeNotifier {
   int selectedOption = 0;
   List<String> groupValue = ['student', 'parent'];
 
-
   Future<void> imagePicker() async {
     final picker = ImagePicker();
 
@@ -54,6 +54,7 @@ class ProfileFillScreenProvider extends ChangeNotifier {
 
     if (picked != null) {
       imagePath = File(picked.path);
+      path = picked.path;
       imagePicked = true;
       notifyListeners();
     }
@@ -65,57 +66,59 @@ class ProfileFillScreenProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Future<void> getProfileDetails(BuildContext context) async {
-  //   User? user = FirebaseAuth.instance.currentUser;
-  //   final uuid = user!.uid;
-  //   try {
-  //     isloading = true;
-  //     notifyListeners();
-  //     final doc = await FirebaseFirestore.instance
-  //         .collection('users')
-  //         .doc(uuid)
-  //         .get();
-  //     userCurrentData = UserModel.fromMap(doc);
-  //     mailController.text = userCurrentData!.email;
-  //     nameController.text = userCurrentData!.name;
-  //     notifyListeners();
-  //   } catch (e) {
-  //     errorMessage = e.toString();
-  //     if (!context.mounted) return;
-  //     ScaffoldMessenger.of(context)
-  //         .showSnackBar(SnackBar(content: Text(e.toString())));
-  //   } finally {
-  //     isloading = false;
-  //     notifyListeners();
-  //   }
-  // }
+  Future<void> getProfileDetails(BuildContext context) async {
+    User? user = FirebaseAuth.instance.currentUser;
+    final uuid = user!.uid;
+    try {
+      isloading = true;
+      notifyListeners();
+      final doc = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(uuid)
+          .get();
+      userCurrentData = UserModel.fromMap(doc);
+      mailController.text = userCurrentData!.email;
+      nameController.text = userCurrentData!.name;
+      notifyListeners();
+    } catch (e) {
+      errorMessage = e.toString();
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.toString())));
+    } finally {
+      isloading = false;
+      notifyListeners();
+    }
+  }
 
-  void manageTextfield(UserModel? userData){
-
+  void manageTextfield(UserModel? userData, String? fromWhichScreen) {
     userCurrentData = userData;
 
     mailController.text = userCurrentData!.email;
     nameController.text = userCurrentData!.name;
-    if (userCurrentData!.rollNum != null){
-          rollController.text = userCurrentData!.rollNum!;
-    }
-    if (userCurrentData!.phone != null){
-          phoneController.text = userCurrentData!.phone!;
-    }
-    if (userCurrentData!.claas != null){
-          classController.text = userCurrentData!.claas!;
-    }
-    if (userCurrentData!.studentId != null){
-          studentIdController.text = userCurrentData!.studentId!;
-    }
-    if (userCurrentData!.subject != null){
-          subjectController.text = userCurrentData!.subject!;
-    }
-    if(userCurrentData!.image != null){
-      imagePath = File(userCurrentData!.image!);
-      imagePicked = true;
-    }
 
+    if (fromWhichScreen == 'home') {
+      if (userCurrentData!.rollNum != null) {
+        rollController.text = userCurrentData!.rollNum!;
+      }
+      if (userCurrentData!.phone != null) {
+        phoneController.text = userCurrentData!.phone!;
+      }
+      if (userCurrentData!.claas != null) {
+        classController.text = userCurrentData!.claas!;
+      }
+      if (userCurrentData!.studentId != null) {
+        studentIdController.text = userCurrentData!.studentId!;
+      }
+      if (userCurrentData!.subject != null) {
+        subjectController.text = userCurrentData!.subject!;
+      }
+      if (userCurrentData!.image != null) {
+        imagePath = File(userCurrentData!.image!);
+        path = userCurrentData!.image;
+        imagePicked = true;
+      }
+    }
   }
 
   Future<void> addProfileDetails(
@@ -205,7 +208,8 @@ class ProfileFillScreenProvider extends ChangeNotifier {
                 context.read<AuthenticationProvider>().signOutProvider(context);
                 context.read<HomeScreenProvider>().userData = null;
                 context.read<HomeScreenProvider>().clear();
-                if (context.read<AuthenticationProvider>().userLogind == false) {
+                if (context.read<AuthenticationProvider>().userLogind ==
+                    false) {
                   context.read<AuthenticationProvider>().numOfPages = 0;
                 }
 

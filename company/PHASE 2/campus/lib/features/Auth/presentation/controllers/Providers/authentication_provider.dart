@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:campus/features/Auth/presentation/Screens/login_screen.dart';
@@ -232,7 +233,7 @@ class AuthenticationProvider extends ChangeNotifier {
     try {
       await AuthenticationRepository().signOut();
       userLogind = false;
-    } on Exception catch (e) {
+    } catch (e) {
       userLogind = true;
       if (!context.mounted) return;
       ScaffoldMessenger.of(context)
@@ -281,6 +282,7 @@ class AuthenticationProvider extends ChangeNotifier {
     if (picked != null) {
       imagePath = File(picked.path);
       imagePicked = true;
+      path = picked.path;
       notifyListeners();
     }
   }

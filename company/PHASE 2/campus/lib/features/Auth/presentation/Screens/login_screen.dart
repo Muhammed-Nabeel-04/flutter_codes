@@ -150,7 +150,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       onPressed: () {
                         authenticationProviderRead.googleLogin(
                           context,
-                          null
+                          null,
                           // authenticationProviderRead.groupValue,
                         );
                         authenticationProviderRead.clearControler();
@@ -174,7 +174,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               //     builder: (_) => SignupScreen(),
                               //   ),
                               // );
-                                                          authenticationProviderRead.authPageNow();
+                              authenticationProviderRead.authPageNow();
 
                               authenticationProviderRead.clearControler();
                             },

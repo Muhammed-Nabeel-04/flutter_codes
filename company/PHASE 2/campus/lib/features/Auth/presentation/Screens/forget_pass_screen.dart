@@ -1,5 +1,6 @@
 import 'package:campus/features/Auth/presentation/controllers/Providers/authentication_provider.dart';
 import 'package:campus/Core/utils/Validation/auth_validation.dart';
+import 'package:campus/shared/widgets/back_button_widget.dart';
 import 'package:campus/shared/widgets/custom_button_widget.dart';
 import 'package:campus/shared/widgets/textformfield_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,20 +39,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
       //     :  const Color.fromARGB(255, 238, 238, 238),
       appBar: AppBar(
         automaticallyImplyLeading: true,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 8),
-          child: ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              shape: CircleBorder(),
-              padding: EdgeInsets.all(0),
-              // backgroundColor: Colors.white,
-            ),
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            child: Icon(Icons.arrow_back, size: 20),
-          ),
-        ),
+        leading: CustomeBackButtonWidget()
         // backgroundColor: isDark
         //     ? Colors.black
         //     : const Color.fromARGB(255, 238, 238, 238),

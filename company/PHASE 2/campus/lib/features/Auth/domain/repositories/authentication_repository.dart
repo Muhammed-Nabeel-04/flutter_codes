@@ -117,6 +117,7 @@ class AuthenticationRepository {
         // final docSnapshot = await userDoc.get();
 
         if (!userDoc.exists) {
+          log('user exixst');
           final emailAddress = user.email ?? googleUser.email;
 
           await FirebaseFirestore.instance
@@ -139,6 +140,7 @@ class AuthenticationRepository {
                 ).toMap(),
               );
         }
+        log('message');
       }
       //------------------------------------------------
 
@@ -157,6 +159,8 @@ class AuthenticationRepository {
 
   Future<void> signOut() async {
     try {
+      // await GoogleSignIn.instance.initialize();
+      // await GoogleSignIn.instance.disconnect();
       await GoogleSignIn.instance.signOut();
       await FirebaseAuth.instance.signOut();
     } on GoogleSignInException catch (e) {
