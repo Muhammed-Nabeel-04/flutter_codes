@@ -3,6 +3,8 @@ import 'package:campus/Core/Theme/theme_provider.dart';
 import 'package:campus/features/Auth/presentation/controllers/Providers/authentication_provider.dart';
 import 'package:campus/features/Auth/domain/Services/auth_gate.dart';
 import 'package:campus/features/Auth/domain/entities/firebase_options.dart';
+import 'package:campus/features/Home/presentation/controllers/providers/add_class_screen_provider.dart';
+import 'package:campus/features/Home/presentation/controllers/providers/add_subject_screen_provider.dart';
 import 'package:campus/features/Home/presentation/controllers/providers/home_screen_provider.dart';
 import 'package:campus/features/profile/presentation/controllers/providers/profile_screen_provider.dart';
 import 'package:campus/shared/controllers/main_provider.dart';
@@ -24,6 +26,8 @@ void main() async {
         ChangeNotifierProvider(create: (_) => HomeScreenProvider()),
         ChangeNotifierProvider(create: (_) => ProfileFillScreenProvider()),
         ChangeNotifierProvider(create: (_) => MainProvider()),
+        ChangeNotifierProvider(create: (_) => AddClassScreenProvider()),
+        ChangeNotifierProvider(create: (_) => AddSubjectScreenProvider()),
       ],
       child: const MainApp(),
     ),

@@ -46,6 +46,7 @@ class _ProfileFillScreenState extends State<ProfileFillScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         title: Text(
           'Profile',
           style: TextStyle(

@@ -30,13 +30,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         // title: Padding(
         //   padding: const EdgeInsets.only(top: 25),
         //   child: const CustomTiltleWidget(title: 'Profile Screen'),
         // ),
         title: Text(
           'My Profile',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
         ),
         centerTitle: true,
         // backgroundColor: Colors.white24,

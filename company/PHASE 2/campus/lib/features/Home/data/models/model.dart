@@ -14,14 +14,14 @@ class ClassModel {
   final String name;
   final String section;
   final String teacherId;
-  final String createdAt;
+  final DateTime? createdAt;
 
   ClassModel({
     required this.id,
     required this.name,
     required this.section,
     required this.teacherId,
-    required this.createdAt,
+    this.createdAt,
   });
 
   factory ClassModel.fromMap(DocumentSnapshot<Map<String, dynamic>> json) {
@@ -31,19 +31,38 @@ class ClassModel {
       name: d['name'],
       section: d['section'],
       teacherId: d['teacherId'],
-      createdAt: d['createdAt'],
+      createdAt: (d['createdAt'] as Timestamp?)?.toDate(),
     );
-
-  
   }
 
-Map<String, dynamic> toMap(){
-  return {
-    'id' : id,
-    'name' : name,
-    'section' : section,
-    'teacherId' : teacherId,
-    'createdAt' : createdAt
-  };
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'name': name,
+      'section': section,
+      'teacherId': teacherId,
+      'createdAt': FieldValue.serverTimestamp(),
+    };
+  }
+}
+
+class SubjectModel {
+  final String id;
+  final String name;
+  final DateTime? createdAt;
+
+  SubjectModel({required this.id, required this.name, this.createdAt});
+
+  factory SubjectModel.fromMap(DocumentSnapshot<Map<String, dynamic>> json) {
+    final d = json.data()!;
+    return SubjectModel(
+      id: d['id'],
+      name: d['name'],
+      createdAt: (d['createdAt'] as Timestamp?)?.toDate(),
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {'id': id, 'name': name, 'createdAt': FieldValue.serverTimestamp()};
   }
 }

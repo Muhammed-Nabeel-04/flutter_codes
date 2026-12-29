@@ -16,6 +16,7 @@ dependencies:
     sdk: flutter
   google_sign_in: ^7.2.0
   image_picker: ^1.2.4
+  intl: ^0.20.3
   material_ui: ^1.1.0
   provider: ^6.1.6
   segmented_button_slide: ^2.0.0

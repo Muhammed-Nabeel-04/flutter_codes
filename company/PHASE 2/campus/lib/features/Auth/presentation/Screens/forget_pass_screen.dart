@@ -39,6 +39,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
       //     ? Colors.black
       //     :  const Color.fromARGB(255, 238, 238, 238),
       appBar: AppBar(
+        scrolledUnderElevation: 0,
         automaticallyImplyLeading: true,
         leading: CustomeBackButtonWidget()
         // backgroundColor: isDark

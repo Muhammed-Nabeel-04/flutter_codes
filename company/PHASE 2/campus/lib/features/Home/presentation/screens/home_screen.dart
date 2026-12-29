@@ -47,7 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.all(16),
+          padding: const EdgeInsets.all(16),
           child: Column(
             children: [
               // CustomTiltleWidget(title: '${widget.role} Home',),
@@ -73,9 +73,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             color: Colors.grey.shade500,
                             spreadRadius: 1,
                             blurRadius: 8,
-                            offset: Offset(6, 6),
+                            offset: const Offset(6, 6),
                           ),
-                          BoxShadow(
+                          const BoxShadow(
                             color: Colors.white,
                             spreadRadius: 1,
                             blurRadius: 8,
@@ -89,9 +89,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: Material(
                           child: InkWell(
                             onTap: () {
-                              if (providerWatch.mainList[i].onTap != null){
-                                                              Navigator.push(context,MaterialPageRoute(builder: (_)=> providerWatch.mainList[i].onTap!));
-
+                              if (providerWatch.mainList[i].onTap != null) {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        providerWatch.mainList[i].onTap!,
+                                  ),
+                                );
                               }
                             },
                             child: Center(
@@ -109,7 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         ? 60
                                         : 50,
                                   ),
-                                  SizedBox(height: 5),
+                                  const SizedBox(height: 5),
                                   Text(providerWatch.mainList[i].text),
                                 ],
                               ),

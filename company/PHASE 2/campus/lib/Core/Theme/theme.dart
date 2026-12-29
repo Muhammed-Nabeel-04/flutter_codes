@@ -4,9 +4,15 @@ import 'package:material_ui/material_ui.dart';
 class AppTheme {
   ThemeData lightTheme = ThemeData(
     useMaterial3: true,
-    brightness: Brightness.light,
+    // brightness: Brightness.light,
+    appBarTheme: AppBarTheme(
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadiusGeometry.circular(30),
+      ),
+    ),
     colorScheme: ColorScheme.fromSeed(
-      
       surface: const Color(0xFFEEEEEE),
       onSurface: Colors.grey.shade800,
       seedColor: Colors.teal,
@@ -20,7 +26,7 @@ class AppTheme {
 
   ThemeData darkTheme = ThemeData(
     useMaterial3: true,
-    brightness: Brightness.dark,
+    // brightness: Brightness.dark,
     colorScheme: ColorScheme.fromSeed(
       surface: Color(0xFF121212),
       onSurface: Colors.white,
