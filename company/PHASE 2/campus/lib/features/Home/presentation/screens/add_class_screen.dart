@@ -3,7 +3,7 @@ import 'dart:developer';
 import 'package:campus/features/Home/data/models/model.dart';
 import 'package:campus/features/Home/presentation/controllers/providers/add_class_screen_provider.dart';
 import 'package:campus/features/Home/presentation/widgets/custome_list_tile_widget.dart';
-import 'package:campus/shared/widgets/back_button_widget.dart';
+import 'package:campus/shared/widgets/custom_tiltle_widget.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,6 +20,7 @@ class _AddClassScreenState extends State<AddClassScreen> {
   final uuid = FirebaseAuth.instance.currentUser!.uid;
   // final uuid = user!.uid;
   List<String> allClasses = [];
+  // bool initialized = false;
 
   @override
   Widget build(BuildContext context) {
@@ -28,11 +29,16 @@ class _AddClassScreenState extends State<AddClassScreen> {
     return Scaffold(
       appBar: AppBar(
         scrolledUnderElevation: 0,
-        leading: const CustomeBackButtonWidget(),
-        title: const Text(
-          'My Class',
-          style: TextStyle(fontWeight: FontWeight.bold),
+        // leading: const CustomeBackButtonWidget(),
+        automaticallyImplyLeading: false,
+        title: const Padding(
+          padding: EdgeInsets.only(top: 25),
+          child: CustomTiltleWidget(title: 'My Class'),
         ),
+        // const Text(
+        //   'My Class',
+        //   style: TextStyle(fontWeight: FontWeight.bold),
+        // ),
         centerTitle: true,
       ),
 
@@ -65,10 +71,21 @@ class _AddClassScreenState extends State<AddClassScreen> {
                 )
                 .toList();
             log(allClasses.toString());
+
+            context.read<AddClassScreenProvider>().allDocs = List.from(docs);
+            context.read<AddClassScreenProvider>().docsFilter = List.from(docs);
+            final docsSet = docs.map((m) => int.parse(m.name)).toSet().toList()
+              ..sort();
+
+            context.read<AddClassScreenProvider>().docsFilterSet = [
+              'All',
+              ...docsSet,
+            ];
             return CustomeListTileWidget(
               docs: docs,
               from: 'classScreen',
               title: 'Classes',
+              // onTap: ,
             );
 
             // return ListView.builder(

@@ -1,4 +1,5 @@
 import 'package:campus/features/Home/presentation/controllers/providers/home_screen_provider.dart';
+import 'package:campus/features/Home/presentation/screens/add_class_screen.dart';
 import 'package:campus/features/Home/presentation/screens/home_screen.dart';
 import 'package:campus/features/profile/presentation/screens/profile_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,12 +16,16 @@ class NavigationWidget extends StatefulWidget {
 class _NavigationWidgetState extends State<NavigationWidget> {
   @override
   Widget build(BuildContext context) {
-    List<Widget> pages = [HomeScreen(role: widget.role), ProfileScreen()];
+    List<Widget> pages = [
+      HomeScreen(role: widget.role),
+      const AddClassScreen(),
+      const ProfileScreen(),
+    ];
     return Scaffold(
       bottomNavigationBar: SafeArea(
         child: Container(
           height: 65,
-          margin: EdgeInsets.only(left: 20, right: 20, bottom: 6),
+          margin: const EdgeInsets.only(left: 20, right: 20, bottom: 6),
           decoration: BoxDecoration(
             border: Border.all(color: Colors.teal.shade50),
             boxShadow: [
@@ -28,9 +33,9 @@ class _NavigationWidgetState extends State<NavigationWidget> {
                 color: Colors.grey.shade500,
                 spreadRadius: 1,
                 blurRadius: 8,
-                offset: Offset(6, 6),
+                offset: const Offset(6, 6),
               ),
-              BoxShadow(
+              const BoxShadow(
                 color: Colors.white,
                 spreadRadius: 1,
                 blurRadius: 8,
@@ -52,8 +57,14 @@ class _NavigationWidgetState extends State<NavigationWidget> {
               customeIconButton(
                 context,
                 1,
-                Icons.person,
+                Icons.school,
                 () => context.read<HomeScreenProvider>().bottomNav(1),
+              ),
+              customeIconButton(
+                context,
+                2,
+                Icons.person,
+                () => context.read<HomeScreenProvider>().bottomNav(2),
               ),
             ],
           ),
@@ -63,6 +74,12 @@ class _NavigationWidgetState extends State<NavigationWidget> {
       body: pages[context.watch<HomeScreenProvider>().currentIdx],
     );
   }
+
+  // DashboardGridModel(
+  //   text: 'Class',
+  //   image: 'assets/icons/class.png',
+  //   onTap: const AddClassScreen(),
+  // ),
 
   Widget customeIconButton(
     BuildContext context,
@@ -78,8 +95,8 @@ class _NavigationWidgetState extends State<NavigationWidget> {
         color: context.read<HomeScreenProvider>().currentIdx == index
             ? Theme.of(context).colorScheme.secondary
             : Colors.grey.shade200,
-        borderRadius: BorderRadius.all(Radius.circular(30)),
-        boxShadow: [
+        borderRadius: const BorderRadius.all(Radius.circular(30)),
+        boxShadow: const [
           // if (context.read<HomeScreenProvider>().currentIdx == 1)
           // BoxShadow(
           //   color: Colors.black.withValues(alpha: 0.2),

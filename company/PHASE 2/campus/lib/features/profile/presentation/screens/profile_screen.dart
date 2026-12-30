@@ -6,6 +6,7 @@ import 'package:campus/features/profile/presentation/controllers/providers/profi
 import 'package:campus/features/profile/presentation/screens/profile_fill_screen.dart';
 import 'package:campus/shared/controllers/main_provider.dart';
 import 'package:campus/shared/widgets/custom_circleavathar.dart';
+import 'package:campus/shared/widgets/custom_tiltle_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -31,25 +32,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       appBar: AppBar(
         scrolledUnderElevation: 0,
-        // title: Padding(
-        //   padding: const EdgeInsets.only(top: 25),
-        //   child: const CustomTiltleWidget(title: 'Profile Screen'),
+
+        title: const CustomTiltleWidget(title: 'My Profile'),
+        // Text(
+        //   'My Profile',
+        //   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
         // ),
-        title: Text(
-          'My Profile',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
-        ),
         centerTitle: true,
         // backgroundColor: Colors.white24,
         // Color(0xFFD1D8D4),
-        actions: [IconButton(onPressed: () {}, icon: Icon(Icons.info))],
+        actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.info))],
       ),
 
       body: homeProviderWatch.isloading
-          ? Center(child: CircularProgressIndicator())
+          ? const Center(child: CircularProgressIndicator())
           : SingleChildScrollView(
               child: Padding(
-                padding: EdgeInsetsGeometry.only(
+                padding: const EdgeInsetsGeometry.only(
                   left: 20,
                   right: 20,
                   bottom: 20,
@@ -73,12 +72,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                         child: Row(
                           children: [
-                            CustomCircleavathar(
+                            const CustomCircleavathar(
                               onClick: false,
                               calling: 'home',
                             ),
 
-                            SizedBox(width: 20),
+                            const SizedBox(width: 20),
 
                             Expanded(
                               child: Column(
@@ -89,12 +88,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     homeProviderWatch.userData!.name,
                                     softWrap: true,
 
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 18,
                                     ),
                                   ),
-                                  SizedBox(height: 2),
+                                  const SizedBox(height: 2),
                                   Text(
                                     homeProviderWatch.userData!.email,
                                     style: TextStyle(
@@ -104,7 +103,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                   ),
-                                  SizedBox(height: 15),
+                                  const SizedBox(height: 15),
                                   SizedBox(
                                     width: 120,
                                     height: 40,
@@ -122,13 +121,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                            builder: (_) => ProfileFillScreen(
-                                              fromWhichScreen: 'home',
-                                            ),
+                                            builder: (_) =>
+                                                const ProfileFillScreen(
+                                                  fromWhichScreen: 'home',
+                                                ),
                                           ),
                                         );
                                       },
-                                      child: Text(
+                                      child: const Text(
                                         'Edit Profile',
                                         style: TextStyle(color: Colors.white),
                                       ),
@@ -141,10 +141,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                       ),
                     ),
-                    Row(children: [SizedBox(width: 9), Text('Details')]),
-                    SizedBox(height: 10),
+                    const Row(children: [SizedBox(width: 9), Text('Details')]),
+                    const SizedBox(height: 10),
                     Container(
-                      padding: EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
                         // color: Colors.teal.shade50
@@ -199,13 +199,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                     ),
 
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
                     ListView.separated(
                       separatorBuilder: (context, index) =>
-                          SizedBox(height: 15),
+                          const SizedBox(height: 15),
                       shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
+                      physics: const NeverScrollableScrollPhysics(),
                       itemCount: ProfileLocalData().tiles.length,
                       itemBuilder: (context, i) {
                         return Column(
@@ -239,7 +239,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               title: Text(
                                 ProfileLocalData().tiles[i].title,
                                 style: i == 5
-                                    ? TextStyle(color: Colors.red)
+                                    ? const TextStyle(color: Colors.red)
                                     : null,
                               ),
                               leading: Icon(
@@ -293,8 +293,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (_) =>
-                                          ForgetPassScreen(title: 'Change'),
+                                      builder: (_) => const ForgetPassScreen(
+                                        title: 'Change',
+                                      ),
                                     ),
                                   );
                                 }
@@ -317,12 +318,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Row(
       children: [
         Icon(icon),
-        SizedBox(width: 25),
-        Text(label, style: TextStyle(fontSize: 17)),
-        Spacer(),
+        const SizedBox(width: 25),
+        Text(label, style: const TextStyle(fontSize: 17)),
+        const Spacer(),
         Text(
           value,
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
       ],
     );
@@ -336,10 +337,10 @@ Widget dividers(int i, int j, String title) {
         if (i > 0) ...[
           // SizedBox(height: 3),
           Divider(color: Colors.grey.shade300),
-          SizedBox(height: 2),
+          const SizedBox(height: 2),
         ],
-        Row(children: [SizedBox(width: 9), Text(title)]),
-        SizedBox(height: 10),
+        Row(children: [const SizedBox(width: 9), Text(title)]),
+        const SizedBox(height: 10),
       ],
     ],
   );

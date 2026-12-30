@@ -59,6 +59,9 @@ class _AddSubjectsScreenState extends State<AddSubjectsScreen> {
             }
 
             allSubjects = docs.map((m) => m.name).toList();
+            context.read<AddSubjectScreenProvider>().docsFilter = List.from(
+              docs,
+            );
 
             return CustomeListTileWidget(
               docs: docs,

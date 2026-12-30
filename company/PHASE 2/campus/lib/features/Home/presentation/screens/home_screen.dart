@@ -34,16 +34,14 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: Theme.of(context).colorScheme.surface,
         // backgroundColor: Colors.white,
         // title: Text('${widget.role} Home'),
-        title: Padding(
-          padding: const EdgeInsets.only(top: 25),
-          child: CustomTiltleWidget(
-            title: widget.role == 'student'
-                ? 'Student Home'
-                : widget.role == 'parent'
-                ? 'Parent Home'
-                : 'Teacher Home',
-          ),
+        title: CustomTiltleWidget(
+          title: widget.role == 'student'
+              ? 'Student Home'
+              : widget.role == 'parent'
+              ? 'Parent Home'
+              : 'Teacher Home',
         ),
+        centerTitle: true,
       ),
       body: SafeArea(
         child: Padding(

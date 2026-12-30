@@ -1,11 +1,38 @@
+import 'dart:developer' show log;
+
 import 'package:campus/features/Home/data/models/model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AddSubjectScreenProvider extends ChangeNotifier {
+  TextEditingController searchControllerSubject = TextEditingController();
   bool isloading = false;
   String? errorMessage;
   final RegExp reg = RegExp(r'^[a-zA-Z0-9]');
+
+  List<dynamic> docsFilter = [];
+  String searchingValue = '';
+
+  @override
+  void dispose() {
+    searchControllerSubject.clear();
+    searchControllerSubject.dispose();
+    super.dispose();
+  }
+
+  void searchFilterSubject(String value, List<dynamic> docs) {
+    // if (docsFilter.isEmpty) {
+    //   docsFilter = List.from(docs);
+    //   log(docsFilter.toString());
+    // } else {
+    searchingValue = value;
+    docsFilter = docs
+        .where((w) => w.name.toLowerCase().contains(value.trim().toLowerCase()))
+        .toList();
+    log(docsFilter.toString());
+    // }
+    notifyListeners();
+  }
 
   void addSubjectDialogBox(
     BuildContext context,

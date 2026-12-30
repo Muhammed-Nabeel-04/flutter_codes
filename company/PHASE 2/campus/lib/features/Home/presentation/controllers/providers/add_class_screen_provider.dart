@@ -1,12 +1,78 @@
 import 'package:campus/features/Home/data/models/model.dart';
-import 'package:campus/features/Home/presentation/widgets/show_dialog_widget.dart';
+import 'package:campus/features/Home/presentation/screens/add_subjects_screen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AddClassScreenProvider extends ChangeNotifier {
+  TextEditingController searchControllerClass = TextEditingController();
   String? errorMessage;
   bool isloading = false;
   final RegExp reg = RegExp(r'^[a-zA-Z0-9]');
+  List docsFilterSet = [];
+
+  List<dynamic> docsFilter = [];
+  String searchingValue = '';
+
+  int? selectedItx = 0;
+
+  List allDocs = [];
+
+  void choiceChipSelection(bool value, int i) {
+    selectedItx = value ? i : 0;
+    notifyListeners();
+  }
+
+  void chipSelection(String value, List docs) {
+    searchControllerClass.clear();
+    if (value != 'All') {
+      searchFilterClass(value, docs);
+    } else if (value == 'All') {
+      docsFilter = allDocs;
+    }
+  }
+
+  // danger----------------------------
+  void searchFilterClass(String value, List docs) {
+    searchingValue = value.trim().toLowerCase();
+
+    final searchWords = searchingValue
+        .split(' ')
+        .where((s) => s.isNotEmpty)
+        .toList();
+
+    docsFilter = docs.where((w) {
+      final combined = '${w.name.toLowerCase()} ${w.section.toLowerCase()}';
+
+      final combinedWords = combined
+          .split(' ')
+          .where((s) => s.isNotEmpty)
+          .toList();
+
+      return searchWords.every((word) {
+        if (int.tryParse(word) != null) {
+          return combinedWords.contains(word);
+        }
+
+        return combined.contains(word);
+      });
+    }).toList();
+    notifyListeners();
+  }
+
+  void navToSubjectScreen(BuildContext context, int i) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => AddSubjectsScreen(
+          classId: docsFilter[i].id,
+          className: docsFilter[i].name,
+        ),
+      ),
+    );
+    // searchControllerClass.clear();
+    // searchControllerClass.dispose();
+    notifyListeners();
+  }
 
   void addClassDialogBox(
     BuildContext context,
@@ -114,7 +180,7 @@ class AddClassScreenProvider extends ChangeNotifier {
         ClassModel(
           id: doc.id,
           name: name,
-          section: section,
+          section: section.toUpperCase(),
           teacherId: uuid,
         ).toMap(),
       );

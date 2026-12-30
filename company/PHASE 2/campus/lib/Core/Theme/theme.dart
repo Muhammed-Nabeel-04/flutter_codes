@@ -28,7 +28,7 @@ class AppTheme {
     useMaterial3: true,
     // brightness: Brightness.dark,
     colorScheme: ColorScheme.fromSeed(
-      surface: Color(0xFF121212),
+      surface: const Color(0xFF121212),
       onSurface: Colors.white,
       seedColor: Colors.teal,
       brightness: Brightness.dark,

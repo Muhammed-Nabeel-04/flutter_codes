@@ -12,7 +12,7 @@ class TextformfieldWidget extends StatefulWidget {
   final bool readOnly;
   final TextInputType type;
 
- const new({
+  const new({
     super.key,
     required this.controller,
     this.validator,
@@ -20,7 +20,8 @@ class TextformfieldWidget extends StatefulWidget {
     required this.hint,
     this.sufixIcon = false,
     this.show = true,
-    this.readOnly = false, this.type = TextInputType.text
+    this.readOnly = false,
+    this.type = TextInputType.text,
   });
 
   @override
@@ -33,15 +34,10 @@ class _TextformfieldWidgetState extends State<TextformfieldWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            SizedBox(width: 9,),
-            Text(widget.label),
-          ],
-        ),
-        SizedBox(height: 6),
+        Row(children: [const SizedBox(width: 9), Text(widget.label)]),
+        const SizedBox(height: 6),
         TextFormField(
-          keyboardType: widget.type, 
+          keyboardType: widget.type,
           readOnly: widget.readOnly,
           controller: widget.controller,
           obscureText: !widget.show,
@@ -51,20 +47,18 @@ class _TextformfieldWidgetState extends State<TextformfieldWidget> {
             suffixIcon: widget.sufixIcon
                 ? IconButton(
                     onPressed: () {
-                      
-                        context.read<AuthenticationProvider>().chnageEye();
-                    
+                      context.read<AuthenticationProvider>().chnageEye();
                     },
                     icon: widget.show
-                        ? Icon(Icons.visibility)
-                        : Icon(Icons.visibility_off),
+                        ? const Icon(Icons.visibility)
+                        : const Icon(Icons.visibility_off),
                   )
                 : null,
-        
+
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(30.0),
               borderSide: BorderSide.none,
-            ), 
+            ),
             // enabledBorder: OutlineInputBorder(
             //   borderRadius: BorderRadius.circular(30),
             //   borderSide: BorderSide(color: Colors.black),
@@ -75,7 +69,7 @@ class _TextformfieldWidgetState extends State<TextformfieldWidget> {
             ),
             filled: true,
             //enabled: false,
-        
+
             // fillColor: Colors.white,
             // label: Text(widget.label),
             hint: Text(widget.hint),

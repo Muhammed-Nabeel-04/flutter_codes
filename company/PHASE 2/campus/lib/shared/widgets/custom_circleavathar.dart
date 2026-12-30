@@ -40,14 +40,14 @@ class CustomCircleavathar extends StatelessWidget {
                     padding: const EdgeInsets.all(8),
                     child: Column(
                       children: [
-                        Text(
+                        const Text(
                           'Profile Picture',
                           style: TextStyle(
                             fontSize: 25,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                        SizedBox(height: 30),
+                        const SizedBox(height: 30),
                         CustomListTileWidget(
                           onTap: () {
                             (calling == 'profile')
@@ -59,7 +59,7 @@ class CustomCircleavathar extends StatelessWidget {
                           title: 'Camera',
                           icon: Icons.camera,
                         ),
-                        SizedBox(height: 10),
+                        const SizedBox(height: 10),
                         CustomListTileWidget(
                           onTap: () {
                             (calling == 'profile')
@@ -71,9 +71,10 @@ class CustomCircleavathar extends StatelessWidget {
                           title: 'Gallery',
                           icon: Icons.image,
                         ),
-                        SizedBox(height: 10),
+                        const SizedBox(height: 10),
 
-                        if (profileProviderRead.imagePicked || authenticationProviderRead.imagePicked)
+                        if (profileProviderRead.imagePicked ||
+                            authenticationProviderRead.imagePicked)
                           CustomListTileWidget(
                             onTap: () {
                               (calling == 'profile')
@@ -118,13 +119,13 @@ class CustomCircleavathar extends StatelessWidget {
                     (calling == 'auth' &&
                         !authenticationProviderWatch.imagePicked) ||
                     (calling == 'profile' && !profileProviderWatch.imagePicked)
-                ? Icon(Icons.person_outlined, size: 55)
+                ? const Icon(Icons.person_outlined, size: 55)
                 : null,
           ),
           // Positioned( bottom: 5, right: 5,child: Icon(Icons.edit),)
 
           if (onClick) ...[
-            Positioned(
+            const Positioned(
               bottom: 5,
               right: 5,
               child: CircleAvatar(
