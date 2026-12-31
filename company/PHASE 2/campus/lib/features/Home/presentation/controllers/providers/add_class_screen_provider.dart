@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:campus/features/Home/data/models/model.dart';
 import 'package:campus/features/Home/presentation/screens/add_subjects_screen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -15,7 +17,12 @@ class AddClassScreenProvider extends ChangeNotifier {
 
   int? selectedItx = 0;
 
-  List allDocs = [];
+  List<ClassModel> allDocs = [];
+
+  int calculateSections() {
+    Set sectionSet = allDocs.map((m) => m.section.toLowerCase()).toSet();
+    return sectionSet.length;
+  }
 
   void choiceChipSelection(bool value, int i) {
     selectedItx = value ? i : 0;
@@ -73,6 +80,118 @@ class AddClassScreenProvider extends ChangeNotifier {
     // searchControllerClass.dispose();
     notifyListeners();
   }
+
+  // void addClassBottomSheet(
+  // BuildContext context,
+  // String uuid,
+  // List<String> allClasses,
+  // ) {
+  //   String name = '';
+  //   String section = '';
+
+  //   showModalBottomSheet(
+  //     context: context,
+  //     isScrollControlled: true, // Allows the sheet to resize above the keyboard
+  //     shape: const RoundedRectangleBorder(
+  //       borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+  //     ),
+  //     builder: (ctx) => Padding(
+  //       // Adds padding at the bottom equal to the keyboard's height
+  //       padding: EdgeInsets.only(
+  //         bottom: MediaQuery.of(ctx).viewInsets.bottom + 20,
+  //         top: 20,
+  //         left: 20,
+  //         right: 20,
+  //       ),
+  //       child: Column(
+  //         mainAxisSize: MainAxisSize.min,
+  //         children: [
+  //           // Optional drag handle at the top
+  //           Container(
+  //             width: 40,
+  //             height: 4,
+  //             margin: const EdgeInsets.only(bottom: 16),
+  //             decoration: BoxDecoration(
+  //               color: Colors.grey[300],
+  //               borderRadius: BorderRadius.circular(10),
+  //             ),
+  //           ),
+  //           Image.asset('assets/icons/class.png', height: 100, width: 100),
+  //           const SizedBox(height: 10),
+  //           const Text(
+  //             'Add Class',
+  //             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+  //           ),
+  //           const SizedBox(height: 16),
+  //           TextField(
+  //             decoration: const InputDecoration(
+  //               labelText: 'Enter class Name',
+  //               border: OutlineInputBorder(),
+  //             ),
+  //             onChanged: (value) => name = value.trim(),
+  //           ),
+  //           const SizedBox(height: 12),
+  //           TextField(
+  //             decoration: const InputDecoration(
+  //               labelText: 'Enter Section',
+  //               border: OutlineInputBorder(),
+  //             ),
+  //             onChanged: (value) => section = value.trim(),
+  //           ),
+  //           const SizedBox(height: 20),
+  //           Row(
+  //             mainAxisAlignment: MainAxisAlignment.end,
+  //             children: [
+  //               TextButton(
+  //                 onPressed: () {
+  //                   Navigator.pop(ctx);
+  //                 },
+  //                 child: const Text('Cancel'),
+  //               ),
+  //               const SizedBox(width: 8),
+  //               ElevatedButton(
+  //                 style: ElevatedButton.styleFrom(
+  //                   backgroundColor: Theme.of(context).colorScheme.secondary,
+  //                 ),
+  //                 onPressed: () async {
+  //                   Navigator.pop(ctx);
+  //                   final message = await addClassCollection(
+  //                     context, // Passed parent context instead of popped ctx
+  //                     name,
+  //                     section,
+  //                     uuid,
+  //                     allClasses,
+  //                   );
+  //                   if (context.mounted) {
+  //                     ScaffoldMessenger.of(context).showSnackBar(
+  //                       SnackBar(content: Text(message ?? 'Added successfully')),
+  //                     );
+  //                   }
+  //                 },
+  //                 child: isloading
+  //                     ? const SizedBox(
+  //                         height: 20,
+  //                         width: 20,
+  //                         child: CircularProgressIndicator(
+  //                           color: Colors.white,
+  //                           strokeWidth: 2,
+  //                         ),
+  //                       )
+  //                     : const Text(
+  //                         'Save',
+  //                         style: TextStyle(
+  //                           color: Colors.white,
+  //                           fontWeight: FontWeight.bold,
+  //                         ),
+  //                       ),
+  //               ),
+  //             ],
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
 
   void addClassDialogBox(
     BuildContext context,
@@ -194,5 +313,28 @@ class AddClassScreenProvider extends ChangeNotifier {
       notifyListeners();
     }
     return null;
+  }
+
+  // Stream<QuerySnapshot<Map<String, dynamic>>>
+  // void getStreamClass(String uuid) {
+  // List<dynamic> allDocs =  FirebaseFirestore.instance
+  //       .collection('classes')
+  //       .where('teacherId', isEqualTo: uuid)
+  //       .orderBy('createdAt', descending: true)
+  //       .snapshots()
+  //       .map((snap) {
+  //         return snap.docs.map((doc) => ClassModel.fromMap(doc));
+  //       }).toList();
+  // }
+
+  void getStreamClass(String uuid) {
+    FirebaseFirestore.instance
+        .collection('classes')
+        .where('teacherId', isEqualTo: uuid)
+        .orderBy('createdAt', descending: true)
+        .snapshots()
+        .listen((snap) {
+          allDocs = snap.docs.map((doc) => ClassModel.fromMap(doc)).toList();
+        });
   }
 }

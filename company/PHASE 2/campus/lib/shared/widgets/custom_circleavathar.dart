@@ -10,7 +10,13 @@ import 'package:provider/provider.dart';
 class CustomCircleavathar extends StatelessWidget {
   final bool onClick;
   final String calling;
-  const new({super.key, required this.onClick, required this.calling});
+  final bool small;
+  const new({
+    super.key,
+    required this.onClick,
+    required this.calling,
+    this.small = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -99,9 +105,9 @@ class CustomCircleavathar extends StatelessWidget {
         children: [
           CircleAvatar(
             backgroundColor: Colors.grey.shade300,
-            radius: 67,
+            radius: small ? 33 : 67,
             backgroundImage:
-                (calling == 'home' && homeProviderWatch.userData!.image != null)
+                (calling == 'home' && homeProviderWatch.userData?.image != null)
                 ? FileImage(File(homeProviderWatch.userData!.image!))
                 : (calling == 'auth' &&
                       authenticationProviderWatch.imagePicked &&
@@ -115,15 +121,15 @@ class CustomCircleavathar extends StatelessWidget {
 
             child:
                 (calling == 'home' &&
-                        homeProviderWatch.userData!.image == null) ||
+                        homeProviderWatch.userData?.image == null) ||
                     (calling == 'auth' &&
                         !authenticationProviderWatch.imagePicked) ||
                     (calling == 'profile' && !profileProviderWatch.imagePicked)
-                ? const Icon(Icons.person_outlined, size: 55)
+                ? Icon(Icons.person_outlined, size: small ? 32 : 55)
                 : null,
           ),
-          // Positioned( bottom: 5, right: 5,child: Icon(Icons.edit),)
 
+          // Positioned( bottom: 5, right: 5,child: Icon(Icons.edit),)
           if (onClick) ...[
             const Positioned(
               bottom: 5,

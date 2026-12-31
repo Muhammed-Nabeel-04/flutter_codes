@@ -24,26 +24,26 @@ class _NavigationWidgetState extends State<NavigationWidget> {
     return Scaffold(
       bottomNavigationBar: SafeArea(
         child: Container(
-          height: 65,
+          height: 60,
           margin: const EdgeInsets.only(left: 20, right: 20, bottom: 6),
           decoration: BoxDecoration(
             border: Border.all(color: Colors.teal.shade50),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.shade500,
+                color: Colors.grey.shade400,
                 spreadRadius: 1,
-                blurRadius: 8,
-                offset: const Offset(6, 6),
+                blurRadius: 1,
+                offset: const Offset(1, 1),
               ),
               const BoxShadow(
                 color: Colors.white,
                 spreadRadius: 1,
-                blurRadius: 8,
-                offset: Offset(-6, -6),
+                blurRadius: 1,
+                offset: Offset(-1, -1),
               ),
             ],
             color: Theme.of(context).colorScheme.surface,
-            borderRadius: BorderRadius.circular(40),
+            borderRadius: BorderRadius.circular(30),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -88,9 +88,11 @@ class _NavigationWidgetState extends State<NavigationWidget> {
     void Function()? onPressed,
     // Color color
   ) {
-    return Container(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOut,
       height: 43,
-      width: 70,
+      width: context.read<HomeScreenProvider>().currentIdx == index ? 100 : 65,
       decoration: BoxDecoration(
         color: context.read<HomeScreenProvider>().currentIdx == index
             ? Theme.of(context).colorScheme.secondary
@@ -113,7 +115,7 @@ class _NavigationWidgetState extends State<NavigationWidget> {
           icon,
           color: context.read<HomeScreenProvider>().currentIdx == index
               ? Colors.white
-              : Colors.grey.shade400,
+              : Colors.black,
         ),
       ),
     );

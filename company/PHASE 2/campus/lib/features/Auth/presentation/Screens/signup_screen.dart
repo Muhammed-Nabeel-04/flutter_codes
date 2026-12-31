@@ -5,7 +5,7 @@ import 'package:campus/features/Auth/presentation/Widget/custom_segmented_button
 import 'package:campus/shared/widgets/custom_button_widget.dart';
 import 'package:campus/features/Auth/presentation/Widget/custom_divider_widget.dart';
 import 'package:campus/shared/widgets/custom_circleavathar.dart';
-import 'package:campus/shared/widgets/custom_tiltle_widget.dart';
+import 'package:campus/features/Auth/presentation/Widget/custom_tiltle_widget.dart';
 import 'package:campus/features/Auth/presentation/Widget/o_auth_widget.dart';
 import 'package:campus/shared/widgets/textformfield_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -46,21 +46,21 @@ class _SignupScreenState extends State<SignupScreen> {
           // child: SingleChildScrollView(
           child: SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsetsGeometry.all(20),
+              padding: const EdgeInsetsGeometry.all(20),
               child: Form(
                 key: _form,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    CustomTiltleWidget(
+                    const CustomTiltleWidget(
                       title: 'Create Account',
                       subTitle: 'Sign up to start your journey with Campus',
                     ),
 
-                    SizedBox(height: 30),
+                    const SizedBox(height: 30),
 
-                    CustomCircleavathar(onClick: true, calling: 'auth',),
+                    const CustomCircleavathar(onClick: true, calling: 'auth'),
 
                     Column(
                       children: [
@@ -158,10 +158,9 @@ class _SignupScreenState extends State<SignupScreen> {
                         //     ],
                         //   ),
                         // ),
+                        const SizedBox(height: 20),
 
-                        SizedBox(height: 20),
-
-                        Row(
+                        const Row(
                           children: [SizedBox(width: 9), Text('Select Role')],
                         ),
                         CustomSegmentedButtonWidget(
@@ -169,7 +168,7 @@ class _SignupScreenState extends State<SignupScreen> {
                               authenticationProviderWatch.selectedOption,
                           onChange: authenticationProviderRead.roleTile,
                         ),
-                        SizedBox(height: 15),
+                        const SizedBox(height: 15),
 
                         TextformfieldWidget(
                           controller:
@@ -179,9 +178,8 @@ class _SignupScreenState extends State<SignupScreen> {
                           validator: (value) =>
                               AuthValidation().emailValidation(value),
                         ),
-                        
 
-                        SizedBox(height: 20),
+                        const SizedBox(height: 20),
 
                         TextformfieldWidget(
                           controller:
@@ -192,7 +190,7 @@ class _SignupScreenState extends State<SignupScreen> {
                               AuthValidation().nameValidator(value),
                         ),
 
-                        SizedBox(height: 20),
+                        const SizedBox(height: 20),
                         if (authenticationProviderRead.selectedOption == 1) ...[
                           TextformfieldWidget(
                             controller:
@@ -219,7 +217,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                       AuthValidation().subjectValidation(value),
                                 ),
                               ),
-                              SizedBox(width: 10),
+                              const SizedBox(width: 10),
                             ],
 
                             if (authenticationProviderRead.selectedOption ==
@@ -232,13 +230,13 @@ class _SignupScreenState extends State<SignupScreen> {
                                       .classController,
                                   label: 'Class',
                                   hint: 'Enter Class',
-                                  validator: (value) => AuthValidation()
-                                      .classValidation(value),
+                                  validator: (value) =>
+                                      AuthValidation().classValidation(value),
                                 ),
                               ),
                               if (authenticationProviderRead.selectedOption !=
                                   2) ...[
-                                SizedBox(width: 10),
+                                const SizedBox(width: 10),
                               ],
                             ],
 
@@ -273,7 +271,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           //       AuthValidation().userNameValidation(value),
                           // ),
 
-                          SizedBox(height: 20),
+                          const SizedBox(height: 20),
                           TextformfieldWidget(
                             controller:
                                 authenticationProviderWatch.phoneController,
@@ -285,7 +283,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           ),
                         ],
                         //-----------------------------------------------------------------------------------
-                        SizedBox(height: 20),
+                        const SizedBox(height: 20),
                         TextformfieldWidget(
                           controller:
                               authenticationProviderWatch.passwordController,
@@ -297,7 +295,7 @@ class _SignupScreenState extends State<SignupScreen> {
                           show: authenticationProviderWatch.show,
                         ),
 
-                        SizedBox(height: 20),
+                        const SizedBox(height: 20),
 
                         TextformfieldWidget(
                           controller: authenticationProviderWatch
@@ -318,7 +316,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       ],
                     ),
 
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
                     CustomButtonWidget(
                       text: authenticationProviderWatch.loginIsloading
@@ -327,7 +325,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       onPressed: () async {
                         if (!authenticationProviderRead.imagePicked) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
+                            const SnackBar(
                               content: Text(
                                 'Please add image',
                                 textAlign: TextAlign.center,
@@ -368,7 +366,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       },
                     ),
 
-                    CustomDividerWidget(), // divider ------------- Or ----------------
+                    const CustomDividerWidget(), // divider ------------- Or ----------------
 
                     OauthWidget(
                       image: authenticationProviderWatch.googleIsloading
@@ -388,18 +386,18 @@ class _SignupScreenState extends State<SignupScreen> {
 
                     // SizedBox(height: 10),
                     // OauthWidget(image: 'Apple_logo.png', text: 'Apple'),
-                    SizedBox(height: 3),
+                    const SizedBox(height: 3),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text('Already have Account?'),
+                        const Text('Already have Account?'),
                         TextButton(
                           onPressed: () {
                             // Navigator.pop(context);
                             authenticationProviderRead.authPageNow();
                             authenticationProviderRead.clearControler();
                           },
-                          child: Text('Login'),
+                          child: const Text('Login'),
                         ),
                       ],
                     ),

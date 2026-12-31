@@ -3,7 +3,7 @@ import 'package:campus/features/Auth/presentation/Screens/forget_pass_screen.dar
 import 'package:campus/Core/utils/Validation/auth_validation.dart';
 import 'package:campus/shared/widgets/custom_button_widget.dart';
 import 'package:campus/features/Auth/presentation/Widget/custom_divider_widget.dart';
-import 'package:campus/shared/widgets/custom_tiltle_widget.dart';
+import 'package:campus/features/Auth/presentation/Widget/custom_tiltle_widget.dart';
 import 'package:campus/features/Auth/presentation/Widget/o_auth_widget.dart';
 import 'package:campus/shared/widgets/textformfield_widget.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,7 +44,7 @@ class _LoginScreenState extends State<LoginScreen> {
         child: Center(
           child: SingleChildScrollView(
             child: Padding(
-              padding: EdgeInsetsGeometry.all(20),
+              padding: const EdgeInsetsGeometry.all(20),
               child: Form(
                 key: _form,
                 child: Column(
@@ -61,12 +61,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     //   'Campus',
                     //   style: TextStyle(color: Colors.blue, fontSize: 40),
                     // ),
-                    SizedBox(height: 20),
-                    CustomTiltleWidget(
+                    const SizedBox(height: 20),
+                    const CustomTiltleWidget(
                       title: 'Welcome Back!',
                       subTitle: 'Sign in to continue your journey with Campus',
                     ), // tiltle 'Welcome'
-                    SizedBox(height: 60),
+                    const SizedBox(height: 60),
 
                     TextformfieldWidget(
                       controller: authenticationProviderWatch.emailController,
@@ -77,7 +77,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           AuthValidation().emailValidation(value),
                     ),
 
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
                     TextformfieldWidget(
                       controller:
@@ -90,7 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       show: authenticationProviderWatch.show,
                     ),
 
-                    SizedBox(height: 5),
+                    const SizedBox(height: 5),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -106,7 +106,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (_) => ForgetPassScreen(title: 'Forget',),
+                                builder: (_) =>
+                                    const ForgetPassScreen(title: 'Forget'),
                               ),
                             );
                             authenticationProviderRead.clearControler();
@@ -121,7 +122,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ],
                     ),
 
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
                     CustomButtonWidget(
                       text: authenticationProviderWatch.loginIsloading
@@ -140,7 +141,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
 
-                    CustomDividerWidget(), // divider ------------- Or ----------------
+                    const CustomDividerWidget(), // divider ------------- Or ----------------
 
                     OauthWidget(
                       image: authenticationProviderWatch.googleIsloading
@@ -158,12 +159,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     // SizedBox(height: 10),
                     // OauthWidget(image: 'Apple_logo.png', text: 'Apple'),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text('Dont have Account?'),
+                        const Text('Dont have Account?'),
                         Padding(
                           padding: const EdgeInsets.all(0),
                           child: TextButton(
@@ -178,12 +179,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
                               authenticationProviderRead.clearControler();
                             },
-                            child: Text('Sign Up'),
+                            child: const Text('Sign Up'),
                           ),
                         ),
                       ],
                     ),
-                    SizedBox(height: 100),
+                    const SizedBox(height: 100),
                     // Spacer()
                   ],
                 ),

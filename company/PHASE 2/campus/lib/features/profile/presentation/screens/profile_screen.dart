@@ -4,9 +4,10 @@ import 'package:campus/features/Home/presentation/controllers/providers/home_scr
 import 'package:campus/features/profile/data/datasources/profile_local_data.dart';
 import 'package:campus/features/profile/presentation/controllers/providers/profile_screen_provider.dart';
 import 'package:campus/features/profile/presentation/screens/profile_fill_screen.dart';
+import 'package:campus/features/profile/presentation/widgets/custom_switch_widget.dart';
 import 'package:campus/shared/controllers/main_provider.dart';
+import 'package:campus/shared/widgets/custom_app_bar_widget.dart';
 import 'package:campus/shared/widgets/custom_circleavathar.dart';
-import 'package:campus/shared/widgets/custom_tiltle_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -33,15 +34,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
       appBar: AppBar(
         scrolledUnderElevation: 0,
 
-        title: const CustomTiltleWidget(title: 'My Profile'),
-        // Text(
-        //   'My Profile',
-        //   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
-        // ),
+        // title: const CustomTiltleWidget(title: 'My Profile'),
+        title: const Text(
+          'My Profile',
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: 25,
+            color: Colors.white,
+          ),
+        ),
+        flexibleSpace: const CustomAppBarWidget(),
+
         centerTitle: true,
-        // backgroundColor: Colors.white24,
-        // Color(0xFFD1D8D4),
-        actions: [IconButton(onPressed: () {}, icon: const Icon(Icons.info))],
+        // actions: [
+        //   IconButton(
+        //     onPressed: () {},
+        //     icon: const Icon(Icons.info, color: Colors.white),
+        //   ),
+        // ],
       ),
 
       body: homeProviderWatch.isloading
@@ -200,6 +210,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
 
                     const SizedBox(height: 20),
+                    const Divider(),
 
                     ListView.separated(
                       separatorBuilder: (context, index) =>
@@ -230,76 +241,72 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             //         )
                             //       : null,
                             // child:
-                            ListTile(
+                            Material(
+                              elevation: 1,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadiusGeometry.circular(30),
+                                borderRadius: BorderRadiusGeometry.circular(16),
                               ),
-                              tileColor: Colors.white,
+                              child: ListTile(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadiusGeometry.circular(
+                                    16,
+                                  ),
+                                ),
+                                tileColor: Colors.white,
 
-                              title: Text(
-                                ProfileLocalData().tiles[i].title,
-                                style: i == 5
-                                    ? const TextStyle(color: Colors.red)
+                                title: Text(
+                                  ProfileLocalData().tiles[i].title,
+                                  style: i == 5
+                                      ? const TextStyle(color: Colors.red)
+                                      : null,
+                                ),
+                                leading: Icon(
+                                  ProfileLocalData().tiles[i].icon,
+                                  color: i == 5 ? Colors.red : null,
+                                ),
+                                trailing: i == 0
+                                    ? CustomSwitchWidget(
+                                        value: context
+                                            .watch<ThemeProvider>()
+                                            .swith,
+                                        onChanged: (value) {
+                                          context
+                                              .read<ThemeProvider>()
+                                              .toggle();
+                                          context.read<ThemeProvider>().swith =
+                                              value;
+                                        },
+                                      )
+                                    : i == 1
+                                    ? CustomSwitchWidget(
+                                        value: context
+                                            .watch<MainProvider>()
+                                            .notification,
+                                        onChanged: (value) {
+                                          context
+                                              .read<MainProvider>()
+                                              .notificationToggle(value);
+                                        },
+                                      )
                                     : null,
-                              ),
-                              leading: Icon(
-                                ProfileLocalData().tiles[i].icon,
-                                color: i == 5 ? Colors.red : null,
-                              ),
-                              trailing: i == 0
-                                  ? Switch(
-                                      inactiveThumbColor: Theme.of(context)
-                                          .colorScheme
-                                          .secondary,
-                                      activeThumbColor: Colors.white,
-                                      activeTrackColor: Theme.of(context)
-                                          .colorScheme
-                                          .secondary,
-                                      value: context
-                                          .watch<ThemeProvider>()
-                                          .swith,
-                                      onChanged: (value) {
-                                        context.read<ThemeProvider>().toggle();
-                                        context.read<ThemeProvider>().swith =
-                                            value;
-                                      },
-                                    )
-                                  : i == 1
-                                  ? Switch(
-                                      inactiveThumbColor: Theme.of(context)
-                                          .colorScheme
-                                          .secondary,
-                                      activeThumbColor: Colors.white,
-                                      activeTrackColor: Theme.of(context)
-                                          .colorScheme
-                                          .secondary,
-                                      value: context
-                                          .watch<MainProvider>()
-                                          .notification,
-                                      onChanged: (value) {
-                                        context
-                                            .read<MainProvider>()
-                                            .notificationToggle(value);
-                                      },
-                                    )
-                                  : null,
-                              onTap: () {
-                                if (i == 5) {
-                                  context
-                                      .read<ProfileFillScreenProvider>()
-                                      .showLogoutDialog(context);
-                                }
-                                if (i == 2) {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) => const ForgetPassScreen(
-                                        title: 'Change',
+                                onTap: () {
+                                  if (i == 5) {
+                                    context
+                                        .read<ProfileFillScreenProvider>()
+                                        .showLogoutDialog(context);
+                                  }
+                                  if (i == 2) {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) => const ForgetPassScreen(
+                                          title: 'Change',
+                                        ),
                                       ),
-                                    ),
-                                  );
-                                }
-                              },
+                                    );
+                                  }
+                                },
+                              ),
                             ),
 
                             // ),
@@ -337,7 +344,7 @@ Widget dividers(int i, int j, String title) {
         if (i > 0) ...[
           // SizedBox(height: 3),
           Divider(color: Colors.grey.shade300),
-          const SizedBox(height: 2),
+          // const SizedBox(height: 2),
         ],
         Row(children: [const SizedBox(width: 9), Text(title)]),
         const SizedBox(height: 10),

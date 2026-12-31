@@ -5,11 +5,15 @@ class AppTheme {
   ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     // brightness: Brightness.light,
-    appBarTheme: AppBarTheme(
-      elevation: 0,
+    appBarTheme: const AppBarTheme(
+      centerTitle: true,
+      elevation: 5,
       scrolledUnderElevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadiusGeometry.circular(30),
+        borderRadius: BorderRadiusGeometry.only(
+          bottomLeft: Radius.circular(16),
+          bottomRight: Radius.circular(16),
+        ),
       ),
     ),
     colorScheme: ColorScheme.fromSeed(

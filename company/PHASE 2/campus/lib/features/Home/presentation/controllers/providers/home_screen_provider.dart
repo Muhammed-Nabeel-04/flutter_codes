@@ -1,4 +1,5 @@
 import 'dart:developer';
+
 import 'package:campus/features/Auth/data/models/user_model.dart';
 import 'package:campus/features/Home/data/datasources/home_local_data.dart';
 import 'package:campus/features/Home/data/models/model.dart';
@@ -51,7 +52,6 @@ class HomeScreenProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   List<DashboardGridModel> mainList = [];
 
   void selectRole(String role) {
@@ -63,5 +63,12 @@ class HomeScreenProvider extends ChangeNotifier {
       mainList = HomeLocalData().parent;
     }
     notifyListeners();
+  }
+
+  String greetings() {
+    final hour = DateTime.now().hour;
+    if (hour < 12) return 'Good Morning';
+    if (hour < 17) return 'Good Afternoon';
+    return 'Good Evening';
   }
 }
