@@ -5,17 +5,17 @@ class AppTheme {
   ThemeData lightTheme = ThemeData(
     useMaterial3: true,
     // brightness: Brightness.light,
-    appBarTheme: const AppBarTheme(
-      centerTitle: true,
-      elevation: 5,
-      scrolledUnderElevation: 0,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadiusGeometry.only(
-          bottomLeft: Radius.circular(16),
-          bottomRight: Radius.circular(16),
-        ),
-      ),
-    ),
+    // appBarTheme: const AppBarTheme(
+    //   centerTitle: true,
+    //   elevation: 5,
+    //   scrolledUnderElevation: 0,
+    //   shape: RoundedRectangleBorder(
+    //     borderRadius: BorderRadiusGeometry.only(
+    //       bottomLeft: Radius.circular(16),
+    //       bottomRight: Radius.circular(16),
+    //     ),
+    //   ),
+    // ),
     colorScheme: ColorScheme.fromSeed(
       surface: const Color(0xFFEEEEEE),
       onSurface: Colors.grey.shade800,

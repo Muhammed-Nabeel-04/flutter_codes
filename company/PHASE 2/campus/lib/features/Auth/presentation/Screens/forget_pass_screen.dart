@@ -1,6 +1,6 @@
 import 'package:campus/features/Auth/presentation/controllers/Providers/authentication_provider.dart';
 import 'package:campus/Core/utils/Validation/auth_validation.dart';
-import 'package:campus/shared/widgets/back_button_widget.dart';
+import 'package:campus/shared/widgets/custom_back_button_widget.dart';
 import 'package:campus/shared/widgets/custom_button_widget.dart';
 import 'package:campus/shared/widgets/textformfield_widget.dart';
 import 'package:material_ui/material_ui.dart';

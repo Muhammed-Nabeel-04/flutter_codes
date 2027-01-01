@@ -201,14 +201,14 @@ class _HomeScreenState extends State<HomeScreen> {
                             BoxShadow(
                               color: Colors.grey.shade500,
                               spreadRadius: 1,
-                              blurRadius: 8,
-                              offset: const Offset(6, 6),
+                              blurRadius: 3,
+                              offset: const Offset(1, 1),
                             ),
-                            const BoxShadow(
+                            BoxShadow(
                               color: Colors.white,
                               spreadRadius: 1,
-                              blurRadius: 8,
-                              offset: Offset(-6, -6),
+                              blurRadius: 3,
+                              offset: Offset(-1, -1),
                             ),
                           ],
                         ),
@@ -267,7 +267,7 @@ class _HomeScreenState extends State<HomeScreen> {
             top: 145,
             right: 30,
             left: 30,
-            bottom: 500,
+            bottom: 585,
             child: Container(
               decoration: BoxDecoration(
                 boxShadow: [
@@ -275,7 +275,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: Colors.grey.shade400,
                     spreadRadius: 1,
                     blurRadius: 4,
-                    offset: Offset(0, 6),
+                    offset: Offset(0, 4),
                   ),
                 ],
                 color: Color(0xFFEEEEEE),

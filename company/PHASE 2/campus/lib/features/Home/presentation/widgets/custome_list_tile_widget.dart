@@ -1,6 +1,5 @@
 import 'package:campus/features/Home/presentation/controllers/providers/add_class_screen_provider.dart';
 import 'package:campus/features/Home/presentation/controllers/providers/add_subject_screen_provider.dart';
-import 'package:campus/features/Home/presentation/screens/add_subjects_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -149,9 +148,17 @@ class _CustomeListTileWidgetState extends State<CustomeListTileWidget> {
         // ),
         // const Divider(),
         const SizedBox(height: 10),
-        Text(
-          'Assigned ${widget.title}',
-          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+        Row(
+          children: [
+            Text(
+              'Assigned ${widget.title}',
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+            ),
+            Spacer(),
+            Text(
+              '${context.watch<AddClassScreenProvider>().allDocs.length.toString()} Active',
+            ),
+          ],
         ),
         const SizedBox(height: 10),
         Expanded(

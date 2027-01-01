@@ -1,6 +1,6 @@
 import 'package:campus/Core/utils/Validation/auth_validation.dart';
 import 'package:campus/features/Home/presentation/controllers/providers/home_screen_provider.dart';
-import 'package:campus/shared/widgets/back_button_widget.dart';
+import 'package:campus/shared/widgets/custom_back_button_widget.dart';
 import 'package:campus/shared/widgets/custom_button_widget.dart';
 import 'package:campus/features/profile/presentation/controllers/providers/profile_screen_provider.dart';
 import 'package:campus/shared/widgets/custom_circleavathar.dart';
@@ -26,7 +26,7 @@ class _ProfileFillScreenState extends State<ProfileFillScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.fromWhichScreen == 'auth'){
+    if (widget.fromWhichScreen == 'auth') {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         context.read<ProfileFillScreenProvider>().getProfileDetails(context);
       });
@@ -34,9 +34,11 @@ class _ProfileFillScreenState extends State<ProfileFillScreen> {
 
     if (widget.fromWhichScreen == 'home') {
       final userData = context.read<HomeScreenProvider>().userData;
-      context.read<ProfileFillScreenProvider>().manageTextfield(userData!, widget.fromWhichScreen);
+      context.read<ProfileFillScreenProvider>().manageTextfield(
+        userData!,
+        widget.fromWhichScreen,
+      );
     }
-  
   }
 
   @override
@@ -57,8 +59,12 @@ class _ProfileFillScreenState extends State<ProfileFillScreen> {
           ),
         ),
         centerTitle: true,
-        automaticallyImplyLeading: widget.fromWhichScreen == 'auth' ? false : true,
-        leading: widget.fromWhichScreen == 'auth' ? null : CustomeBackButtonWidget(),
+        automaticallyImplyLeading: widget.fromWhichScreen == 'auth'
+            ? false
+            : true,
+        leading: widget.fromWhichScreen == 'auth'
+            ? null
+            : CustomeBackButtonWidget(),
         // backgroundColor: isDark
         //     ? Colors.black
         //     : const Color.fromARGB(255, 238, 238, 238),
@@ -111,7 +117,6 @@ class _ProfileFillScreenState extends State<ProfileFillScreen> {
                         //     null) ...[
                         //   CircularProgressIndicator(),
                         // ],
-
                         if (profileProviderWatch.userCurrentData?.role ==
                             'teacher') ...[
                           SizedBox(height: 20),
@@ -231,5 +236,3 @@ class _ProfileFillScreenState extends State<ProfileFillScreen> {
     );
   }
 }
-
-

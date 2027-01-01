@@ -2,8 +2,8 @@ import 'dart:developer';
 
 import 'package:campus/features/Home/data/models/model.dart';
 import 'package:campus/features/Home/presentation/controllers/providers/add_class_screen_provider.dart';
+import 'package:campus/features/Home/presentation/widgets/bottom_add_sheet.dart';
 import 'package:campus/features/Home/presentation/widgets/custome_list_tile_widget.dart';
-import 'package:campus/features/Auth/presentation/Widget/custom_tiltle_widget.dart';
 import 'package:campus/shared/widgets/custom_app_bar_widget.dart';
 import 'package:campus/shared/widgets/custom_button_widget.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -29,26 +29,28 @@ class _AddClassScreenState extends State<AddClassScreen> {
     final classScreenProviderRead = context.read<AddClassScreenProvider>();
 
     return Scaffold(
-      appBar: AppBar(
-        scrolledUnderElevation: 0,
-
-        title: const Text(
-          'My Classes',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 25,
-            color: Colors.white,
+      appBar: CustomAppBarWidget(
+        title: 'My Class',
+        actions: [
+          IconButton(
+            onPressed: () {
+              bottomSheetAdd(
+                context,
+                'Class',
+                'classScreen',
+                uuid,
+                allClasses,
+                // classScreenProviderRead.addClassDialogBox(context, uuid, allClasses)
+              );
+            },
+            icon: const Icon(
+              Icons.add,
+              color: Colors.black,
+              fontWeight: FontWeight.bold,
+              size: 28,
+            ),
           ),
-        ),
-        flexibleSpace: const CustomAppBarWidget(),
-
-        centerTitle: true,
-        // actions: [
-        //   IconButton(
-        //     onPressed: () {},
-        //     icon: const Icon(Icons.info, color: Colors.white),
-        //   ),
-        // ],
+        ],
       ),
 
       body: Padding(
@@ -115,127 +117,21 @@ class _AddClassScreenState extends State<AddClassScreen> {
           },
         ),
       ),
+      // floatingActionButtonLocation: FloatingActionButtonLocation.startDocked,
+      // floatingActionButton: FloatingActionButton(
+      //   backgroundColor: Theme.of(context).colorScheme.secondary,
+      //   onPressed: () {
+      //     bottomNavBarAdd(context);
 
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: Theme.of(context).colorScheme.secondary,
-        onPressed: () {
-          showModalBottomSheet(
-            showDragHandle: true,
-            context: context,
-            builder: (context) {
-              return SafeArea(
-                child: SizedBox(
-                  height: 350,
-                  width: double.infinity,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: Column(
-                      // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              width: 50,
-                              height: 50,
-                              decoration: BoxDecoration(
-                                color: Colors.teal.shade100,
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Icon(Icons.school, size: 30),
-                            ),
-                            SizedBox(width: 20),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text('Add New Class'),
-                                Text('Enter Class and Section details'),
-                              ],
-                            ),
-                            Spacer(),
-                            IconButton(
-                              onPressed: () => Navigator.pop(context),
-                              icon: Icon(Icons.close, color: Colors.red),
-                            ),
-                          ],
-                        ),
-                        // Divider(),
-                        SizedBox(height: 30),
-                        Row(children: [Text('Class/Grade')]),
-                        SizedBox(height: 6),
-                        TextField(
-                          decoration: InputDecoration(
-                            hintText: 'Class',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(color: Colors.teal),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(
-                                width: 2,
-                                color: Colors.teal,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(
-                                width: 3,
-                                color: Colors.teal,
-                              ),
-                            ),
-                          ),
-                          // onChanged: (value) => name = value.trim(),
-                        ),
-                        SizedBox(height: 10),
-                        Row(children: [Text('Section')]),
-                        SizedBox(height: 6),
-                        TextField(
-                          decoration: InputDecoration(
-                            hintText: 'Class',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(color: Colors.teal),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(
-                                width: 2,
-                                color: Colors.teal,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(
-                                width: 3,
-                                color: Colors.teal,
-                              ),
-                            ),
-                          ),
-                          // onChanged: (value) => name = value.trim(),
-                        ),
-                        SizedBox(height: 20),
-                        CustomButtonWidget(
-                          text: "Save Class",
-                          onPressed: () {},
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              );
-            },
-          );
-
-          // classScreenProviderRead.addClassDialogBox(context, uuid, allClasses);
-        },
-        child: const Icon(
-          Icons.add,
-          fontWeight: FontWeight.bold,
-          size: 30,
-          color: Colors.white,
-        ),
-      ),
+      //     // classScreenProviderRead.addClassDialogBox(context, uuid, allClasses);
+      //   },
+      //   child: const Icon(
+      //     Icons.add,
+      //     fontWeight: FontWeight.bold,
+      //     size: 30,
+      //     color: Colors.white,
+      //   ),
+      // ),
     );
   }
 }

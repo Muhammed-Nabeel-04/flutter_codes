@@ -34,52 +34,72 @@ class AddSubjectScreenProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void addSubjectDialogBox(
+  // void addSubjectDialogBox(
+  //   BuildContext context,
+  //   String classId,
+  //   List<String> allSubjects,
+  // ) {
+  //   String name = '';
+  //   showDialog(
+  //     context: context,
+  //     builder: (context) => AlertDialog(
+  //       title: Column(
+  //         children: [
+  //           Image.asset('assets/icons/books.png', height: 120, width: 120),
+  //           const Text('Add Subjects', style: TextStyle(fontSize: 20)),
+  //         ],
+  //       ),
+  //       content: TextField(
+  //         decoration: const InputDecoration(label: Text('Enter Subjects')),
+  //         onChanged: (value) => name = value.trim(),
+  //       ),
+  //       actions: [
+  //         TextButton(
+  //           onPressed: () => Navigator.pop(context),
+  //           child: const Text('Cancel'),
+  //         ),
+  //         ElevatedButton(
+  //           onPressed: () async {
+  //             Navigator.pop(context);
+  //             final message = await addSubjectCollection(
+  //               context,
+  //               classId,
+  //               name,
+  //               allSubjects,
+  //             );
+  //             if (context.mounted) {
+  //               ScaffoldMessenger.of(context).showSnackBar(
+  //                 SnackBar(
+  //                   content: Text(message ?? 'Subject added  succesfully'),
+  //                 ),
+  //               );
+  //             }
+  //           },
+  //           child: const Text('Save'),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
+
+  Future<void> submitOnClick(
     BuildContext context,
     String classId,
+    String name,
     List<String> allSubjects,
-  ) {
-    String name = '';
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Column(
-          children: [
-            Image.asset('assets/icons/books.png', height: 120, width: 120),
-            const Text('Add Subjects', style: TextStyle(fontSize: 20)),
-          ],
-        ),
-        content: TextField(
-          decoration: const InputDecoration(label: Text('Enter Subjects')),
-          onChanged: (value) => name = value.trim(),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              Navigator.pop(context);
-              final message = await addSubjectCollection(
-                context,
-                classId,
-                name,
-                allSubjects,
-              );
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(message ?? 'Subject added  succesfully'),
-                  ),
-                );
-              }
-            },
-            child: const Text('Save'),
-          ),
-        ],
-      ),
+  ) async {
+    Navigator.pop(context);
+    final message = await addSubjectCollection(
+      context,
+      classId,
+      name,
+      allSubjects,
     );
+    if (context.mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message ?? 'Added successfully')));
+    }
   }
 
   Future<String?> addSubjectCollection(

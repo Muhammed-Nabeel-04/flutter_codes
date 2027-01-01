@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:campus/features/Home/data/models/model.dart';
 import 'package:campus/features/Home/presentation/screens/add_subjects_screen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -192,6 +190,29 @@ class AddClassScreenProvider extends ChangeNotifier {
   //     ),
   //   );
   // }
+
+  Future<void> submitOnClick(
+    BuildContext context,
+    String uuid,
+    String name,
+    String section,
+
+    List<String> allClasses,
+  ) async {
+    Navigator.pop(context);
+    final message = await addClassCollection(
+      context, // Passed parent context instead of popped ctx
+      name,
+      section,
+      uuid,
+      allClasses,
+    );
+    if (context.mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(message ?? 'Added successfully')));
+    }
+  }
 
   void addClassDialogBox(
     BuildContext context,

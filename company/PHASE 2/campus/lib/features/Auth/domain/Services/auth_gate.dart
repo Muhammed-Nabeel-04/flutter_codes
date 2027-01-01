@@ -1,6 +1,6 @@
 import 'package:campus/features/Auth/data/models/user_model.dart';
 import 'package:campus/features/Auth/presentation/controllers/Providers/authentication_provider.dart';
-import 'package:campus/features/Home/presentation/widgets/navigation_widget.dart';
+import 'package:campus/shared/widgets/navigation_widget.dart';
 import 'package:campus/features/profile/presentation/screens/profile_fill_screen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -59,16 +59,16 @@ class _AuthGateState extends State<AuthGate> {
             if (useWho.role == 'student' && useWho.isProfileFilled) {
               return NavigationWidget(role: 'student');
             } else if (useWho.role == 'student' && !useWho.isProfileFilled) {
-              return ProfileFillScreen(fromWhichScreen: 'auth',);
+              return ProfileFillScreen(fromWhichScreen: 'auth');
             }
             if (useWho.role == 'parent' && useWho.isProfileFilled) {
               return NavigationWidget(role: 'parent');
             } else if (useWho.role == 'parent' && !useWho.isProfileFilled) {
-              return ProfileFillScreen(fromWhichScreen: 'auth',);
+              return ProfileFillScreen(fromWhichScreen: 'auth');
             }
             return useWho.role == 'teacher' && useWho.isProfileFilled
                 ? NavigationWidget(role: 'teacher')
-                : ProfileFillScreen(fromWhichScreen: 'auth',);
+                : ProfileFillScreen(fromWhichScreen: 'auth');
           },
         );
       },

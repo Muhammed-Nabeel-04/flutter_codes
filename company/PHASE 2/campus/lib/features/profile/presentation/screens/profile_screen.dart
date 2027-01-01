@@ -31,27 +31,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final homeProviderWatch = context.watch<HomeScreenProvider>();
 
     return Scaffold(
-      appBar: AppBar(
-        scrolledUnderElevation: 0,
+      appBar: CustomAppBarWidget(title: 'My Profile', actions: [
 
-        // title: const CustomTiltleWidget(title: 'My Profile'),
-        title: const Text(
-          'My Profile',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 25,
-            color: Colors.white,
-          ),
-        ),
-        flexibleSpace: const CustomAppBarWidget(),
-
-        centerTitle: true,
-        // actions: [
-        //   IconButton(
-        //     onPressed: () {},
-        //     icon: const Icon(Icons.info, color: Colors.white),
-        //   ),
-        // ],
+        ],
       ),
 
       body: homeProviderWatch.isloading
@@ -67,90 +49,98 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        // color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                          left: 10,
-                          right: 10,
-                          top: 20,
-                          bottom: 20,
+                    Material(
+                      elevation: 1,
+                      borderRadius: BorderRadius.circular(20),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.grey.shade300),
+                          // color: Colors.white12,
+                          borderRadius: BorderRadius.circular(20),
                         ),
-                        child: Row(
-                          children: [
-                            const CustomCircleavathar(
-                              onClick: false,
-                              calling: 'home',
-                            ),
 
-                            const SizedBox(width: 20),
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                            left: 10,
+                            right: 10,
+                            top: 20,
+                            bottom: 20,
+                          ),
+                          child: Row(
+                            children: [
+                              const CustomCircleavathar(
+                                onClick: false,
+                                calling: 'home',
+                              ),
 
-                            Expanded(
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    homeProviderWatch.userData!.name,
-                                    softWrap: true,
+                              const SizedBox(width: 20),
 
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 18,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    homeProviderWatch.userData!.email,
-                                    style: TextStyle(
-                                      color: Colors.grey.shade600,
-                                    ),
-                                    // softWrap: true,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  const SizedBox(height: 15),
-                                  SizedBox(
-                                    width: 120,
-                                    height: 40,
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Theme.of(context)
-                                            .colorScheme
-                                            .secondary,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadiusGeometry.circular(30),
-                                        ),
+                              Expanded(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      homeProviderWatch.userData!.name,
+                                      softWrap: true,
+
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 18,
                                       ),
-                                      onPressed: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (_) =>
-                                                const ProfileFillScreen(
-                                                  fromWhichScreen: 'home',
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      homeProviderWatch.userData!.email,
+                                      style: TextStyle(
+                                        color: Colors.grey.shade600,
+                                      ),
+                                      // softWrap: true,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    const SizedBox(height: 15),
+                                    SizedBox(
+                                      width: 120,
+                                      height: 40,
+                                      child: ElevatedButton(
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: Theme.of(context)
+                                              .colorScheme
+                                              .secondary,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadiusGeometry.circular(
+                                                  30,
                                                 ),
                                           ),
-                                        );
-                                      },
-                                      child: const Text(
-                                        'Edit Profile',
-                                        style: TextStyle(color: Colors.white),
+                                        ),
+                                        onPressed: () {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (_) =>
+                                                  const ProfileFillScreen(
+                                                    fromWhichScreen: 'home',
+                                                  ),
+                                            ),
+                                          );
+                                        },
+                                        child: const Text(
+                                          'Edit Profile',
+                                          style: TextStyle(color: Colors.white),
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
+                    SizedBox(height: 10),
                     const Row(children: [SizedBox(width: 9), Text('Details')]),
                     const SizedBox(height: 10),
                     Container(

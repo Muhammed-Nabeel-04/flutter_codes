@@ -461,6 +461,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.1.0"
+  liquid_glass_bottom_navigator:
+    dependency: "direct main"
+    description:
+      name: liquid_glass_bottom_navigator
+      sha256: "64d0e2c1d4b28913cf9b0aef34a46d37a7f138397be1ae96bbdb42393d947257"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.2.0"
   listen:
     dependency: transitive
     description:
