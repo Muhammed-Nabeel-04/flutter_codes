@@ -19,7 +19,7 @@ class _NavigationWidgetState extends State<NavigationWidget> {
   Widget build(BuildContext context) {
     List<Widget> pages = [
       HomeScreen(role: widget.role),
-      const AddClassScreen(),
+      if (widget.role == 'teacher') ...[const AddClassScreen()],
       const ProfileScreen(),
     ];
 
@@ -31,9 +31,12 @@ class _NavigationWidgetState extends State<NavigationWidget> {
         onIndexChanged: (value) => setState(
           () => context.read<HomeScreenProvider>().currentIdx = value,
         ),
-        items: const [
+        items: [
           LiquidGlassNavigationItem(icon: Icons.home_rounded, label: 'Home'),
-          LiquidGlassNavigationItem(icon: Icons.school, label: 'Class'),
+
+          if (widget.role == 'teacher') ...[
+            LiquidGlassNavigationItem(icon: Icons.school, label: 'Class'),
+          ],
           LiquidGlassNavigationItem(
             icon: Icons.person_outline_rounded,
             label: 'Profile',
